@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/China-Direct.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 31017
+# Total entries: 31023
 
 DOMAIN,0gr4uqmtt8y41hcjsgrzdrc31.ourdvsss.com,extended-matching
 DOMAIN,0gr4uqmtt8y41hcjsgrzdrc3s.ourdvsss.com,extended-matching
@@ -16101,6 +16101,7 @@ IP-CIDR,112.53.20.0/24
 IP-CIDR,112.64.0.0/14
 IP-CIDR,112.65.92.0/24
 IP-CIDR,112.73.222.0/24
+IP-CIDR,112.73.96.0/19
 IP-CIDR,112.74.0.0/15
 IP-CIDR,112.74.0.0/16
 IP-CIDR,112.80.0.0/12
@@ -24861,6 +24862,9 @@ IP-CIDR6,2406:840:e0d0::/44
 IP-CIDR6,2406:840:e0e4::/48
 IP-CIDR6,2406:840:e0e6::/47
 IP-CIDR6,2406:840:e0e8::/45
+IP-CIDR6,2406:840:e0e9::/48
+IP-CIDR6,2406:840:e0ea::/47
+IP-CIDR6,2406:840:e0ec::/46
 IP-CIDR6,2406:840:e0f0::/44
 IP-CIDR6,2406:840:e100::/45
 IP-CIDR6,2406:840:e108::/46
@@ -25194,6 +25198,8 @@ IP-CIDR6,2406:840:feff::/48
 IP-CIDR6,2406:840:ff20::/43
 IP-CIDR6,2406:840:ff40::/42
 IP-CIDR6,2406:840:ff80::/41
+IP-CIDR6,2406:840:ffa0::/43
+IP-CIDR6,2406:840:ffc0::/42
 IP-CIDR6,2406:8480::/32
 IP-CIDR6,2406:8500::/32
 IP-CIDR6,2406:8580::/32

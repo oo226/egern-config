@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T11:13:10Z",
+  "generated_at": "2026-11-29T11:18:44Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -180,16 +180,26 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "2c3a3d1",
+      "hash": "ff116a9",
       "subject": "chore: sync upstream on sync branch",
-      "date": "2026-11-27"
+      "date": "2026-11-28"
     },
     "summary": [
-      "国内直连 31017 条"
+      "国内直连 31023 条"
     ],
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "9dfd088",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-11-28"
+    },
+    {
+      "hash": "7ae0265",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-11-28"
+    },
     {
       "hash": "a7bf6f3",
       "subject": "chore: publish curated snapshot from sync",
@@ -219,16 +229,6 @@
       "hash": "46ad2fc",
       "subject": "chore: publish curated snapshot from sync",
       "date": "2026-11-25"
-    },
-    {
-      "hash": "e010f48",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-11-24"
-    },
-    {
-      "hash": "2b332da",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-11-24"
     }
   ],
   "local_health": {

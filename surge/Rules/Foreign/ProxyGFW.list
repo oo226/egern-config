@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Foreign/ProxyGFW.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 7953
+# Total entries: 7956
 
 DOMAIN,ai.google.dev,extended-matching
 DOMAIN,aistudio.google.com,extended-matching
@@ -284,6 +284,7 @@ DOMAIN-SUFFIX,ai.azure.com,extended-matching
 DOMAIN-SUFFIX,ai.dev,extended-matching
 DOMAIN-SUFFIX,ai.studio,extended-matching
 DOMAIN-SUFFIX,aicoin.com,extended-matching
+DOMAIN-SUFFIX,aicu.cc,extended-matching
 DOMAIN-SUFFIX,aidc.com.tw,extended-matching
 DOMAIN-SUFFIX,aihub.top,extended-matching
 DOMAIN-SUFFIX,aimoon.com,extended-matching
@@ -1556,6 +1557,7 @@ DOMAIN-SUFFIX,dalailamaworld.com,extended-matching
 DOMAIN-SUFFIX,dalianmeng.org,extended-matching
 DOMAIN-SUFFIX,daliulian.org,extended-matching
 DOMAIN-SUFFIX,danke4china.net,extended-matching
+DOMAIN-SUFFIX,danmakus.com,extended-matching
 DOMAIN-SUFFIX,danwei.org,extended-matching
 DOMAIN-SUFFIX,daolan.net,extended-matching
 DOMAIN-SUFFIX,daozhongxing.org,extended-matching
@@ -6050,6 +6052,7 @@ DOMAIN-SUFFIX,southmongolia.org,extended-matching
 DOMAIN-SUFFIX,southnews.com.tw,extended-matching
 DOMAIN-SUFFIX,sowers.org.hk,extended-matching
 DOMAIN-SUFFIX,soylent.com,extended-matching
+DOMAIN-SUFFIX,spacedesk.net,extended-matching
 DOMAIN-SUFFIX,spaceforce.mil,extended-matching
 DOMAIN-SUFFIX,spacex.com,extended-matching
 DOMAIN-SUFFIX,spankbang.com,extended-matching
