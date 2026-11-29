@@ -8,14 +8,14 @@
 #   Bilibili       — Repcz/Tool — 哔哩哔哩 (21 entries)
 #   AppleCN        — Repcz/Tool — 苹果中国 (167 entries)
 #   ChinaDomain    — Repcz/Tool — 国内域名 (13252 entries)
-#   ChinaIP        — Repcz/Tool — 国内 IP (7337 entries)
+#   ChinaIP        — Repcz/Tool — 国内 IP (7340 entries)
 #   ChinaASN       — Repcz/Tool — 国内 ASN (5076 entries)
 #   Rabbit-China   — Rabbit-Spec — China.list (0 entries)
 #   Rabbit-CIDR    — Rabbit-Spec — ChinaCIDR.list (9759 entries)
 #   ResourceSite   — eulac-dev/Proxy — 视频资源站 (21 entries)
 #   PanVod         — eulac-dev/Proxy — 网盘点播 (47 entries)
-# Overlap removed: 5038
-# Total unique entries: 31017
+# Overlap removed: 5035
+# Total unique entries: 31023
 
 no_resolve: true
 domain_set:
@@ -16120,6 +16120,7 @@ ip_cidr_set:
   - 112.64.0.0/14
   - 112.65.92.0/24
   - 112.73.222.0/24
+  - 112.73.96.0/19
   - 112.74.0.0/15
   - 112.74.0.0/16
   - 112.80.0.0/12
@@ -24881,6 +24882,9 @@ ip_cidr6_set:
   - "2406:840:e0e4::/48"
   - "2406:840:e0e6::/47"
   - "2406:840:e0e8::/45"
+  - "2406:840:e0e9::/48"
+  - "2406:840:e0ea::/47"
+  - "2406:840:e0ec::/46"
   - "2406:840:e0f0::/44"
   - "2406:840:e100::/45"
   - "2406:840:e108::/46"
@@ -25214,6 +25218,8 @@ ip_cidr6_set:
   - "2406:840:ff20::/43"
   - "2406:840:ff40::/42"
   - "2406:840:ff80::/41"
+  - "2406:840:ffa0::/43"
+  - "2406:840:ffc0::/42"
   - "2406:8480::/32"
   - "2406:8500::/32"
   - "2406:8580::/32"
