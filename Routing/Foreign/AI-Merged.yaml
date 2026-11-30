@@ -5,13 +5,14 @@
 # Sources:
 #   Repcz-AI     — Repcz/Tool — AI.yaml (60 entries)
 #   VPSDance     — VPSDance/ai-proxy-rules — egern/all.yaml (386 entries)
-#   Sukka-ai     — Sukka ruleset.skk.moe — non_ip/ai.conf (58 entries)
+#   Sukka-ai     — Sukka ruleset.skk.moe — non_ip/ai.conf (60 entries)
 #   local        — oo226/egern-config — AI-supplement.yaml (94 entries)
-# Overlap removed: 140
-# Total unique entries: 458
+# Overlap removed: 141
+# Total unique entries: 459
 
 no_resolve: true
 domain_set:
+  - 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
   - accountcapabilities-pa.googleapis.com
   - ai.developer.meta.com
   - ai.google.dev
