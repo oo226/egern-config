@@ -68,17 +68,26 @@ def fetch_bytes(url: str) -> bytes:
             return resp.read()
 
 
-def latest_asset_url(repo: str, asset_name: str) -> str:
-    api = f"https://api.github.com/repos/{repo}/releases/latest"
+def release_asset_url(repo: str, asset_name: str, tag: str | None = None) -> str:
+    api = (
+        f"https://api.github.com/repos/{repo}/releases/tags/{tag}"
+        if tag
+        else f"https://api.github.com/repos/{repo}/releases/latest"
+    )
     release = json.loads(fetch_bytes(api))
     for asset in release.get("assets", []):
         if asset.get("name") == asset_name:
             return asset["browser_download_url"]
-    raise RuntimeError(f"asset {asset_name} not found in latest release of {repo}")
+    where = f"tag {tag}" if tag else "latest release"
+    raise RuntimeError(f"asset {asset_name} not found in {where} of {repo}")
 
 
-def download_module(repo: str, asset: str, dest: Path) -> None:
-    url = latest_asset_url(repo, asset)
+def latest_asset_url(repo: str, asset_name: str) -> str:
+    return release_asset_url(repo, asset_name)
+
+
+def download_module(repo: str, asset: str, dest: Path, tag: str | None = None) -> None:
+    url = release_asset_url(repo, asset, tag)
     data = fetch_bytes(url)
     head = data[:256].lstrip()
     if head.startswith(b"<!DOCTYPE") or head.startswith(b"<html"):
@@ -123,7 +132,7 @@ def main() -> None:
     for item in data.get("standalone", []):
         dest = MODULES / item["output"]
         try:
-            download_module(item["repo"], item["asset"], dest)
+            download_module(item["repo"], item["asset"], dest, tag=item.get("tag"))
         except Exception as exc:
             if dest.exists():
                 dest.write_text(

@@ -1,7 +1,7 @@
 # 规则名称: 视频资源站（ResourceSite）
 # 上游: eulac-dev/Proxy Loon/Rules
 # 镜像: Yuanban/zuozhe/eulac/fenliu/ResourceSite.yaml
-# Total unique entries: 22
+# Total unique entries: 21
 
 no_resolve: true
 domain_set:
@@ -9,24 +9,23 @@ domain_set:
   - sd.sduc.site
   - shandian.blog
   - tv.214521.xyz
+  - tvpanpan.site
+  - woggpan.888484.xyz
   - woog.430520.xyz
-  - woog.nxog.eu.org
   - woog.nxog.fun
-  - www.miqk.cc
-  - www.muou.asia
-  - www.muou.site
+  - www.hjzhencai.top
+  - www.huanjuanwp.shop
+  - www.mmpanpan.site
+  - www.muoua.top
 domain_suffix_set:
+  - 333291.xyz
   - 666291.xyz
-  - mihdr.top
+  - woog.nxog.eu.org
   - xiaocgege.shop
 domain_keyword_set:
-  - 2xiaopan
-  - 2xiaozhan
-  - erixaopan
-  - erxiaopan
-  - erxiaozhan
-  - wexwp
   - wogg
+  - xhban
   - yydsys
 ip_cidr_set:
-  - 121.205.88.174/32
+  - 103.40.14.172/32
+  - 38.76.197.172/32

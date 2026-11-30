@@ -111,15 +111,17 @@ def mirror_tools(cache: dict[str, str]) -> None:
         save_text(qlocal / fname, raw)
         print(f"  iringo {label} ok")
 
+    # Pin betas: latest stable WeatherKit 仍是 v3.3.2，缺 WK3/v3 接口；
+    # Maps 正式版仍是 GeoServices v4.6.1，beta 迁到 MapKit + GeoServices v4.7.0-beta1。
     _iringo(
         "weather",
-        "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.sgmodule",
+        "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0-beta4/iRingo.WeatherKit.sgmodule",
         "iringo-weather.sgmodule",
         "WeatherKit",
     )
     _iringo(
         "maps",
-        "https://github.com/NSRingo/GeoServices/releases/latest/download/iRingo.Maps.sgmodule",
+        "https://github.com/NSRingo/MapKit/releases/download/v4.7.0-beta1/iRingo.MapKit.sgmodule",
         "iringo-maps.sgmodule",
         "GeoServices",
     )
