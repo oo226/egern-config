@@ -1,6 +1,6 @@
 # 合集上游说明
 
-构建：2026-09-26 05:45 UTC
+构建：2026-11-30 10:57 UTC
 分支：`guize`
 
 ## zuozhe 作者统计
@@ -86,3 +86,9 @@
 
 - `zuozhe/laoshu` ← https://github.com/jnlaoshu/MySelf/tree/main/Egern/Module
 - Video/Music/YouTube 等进 `heji/quguanggao`（Rule+Map Local 为主）
+
+
+## 近期手更
+
+- iRingo WeatherKit → v4.0.0-beta4；Maps/MapKit → v4.7.0-beta1
+- 奶思 blockAds 同步 fmz200 上游；得力e+ 补 TopOn/Taku + 路径

@@ -195,6 +195,8 @@ domain_suffix_set:
 
 domain_keyword_set:
   - delicloud-operate-manager
+  - delicloud-operate
+  - delicloud-ad
 """
 
 

@@ -1,14 +1,21 @@
 # NSRingo/iRingo standalone modules — NOT merged into adblock/unlock collections.
 # Maps / Weather / Location: separate URLs; TV + TestFlight + News: iringo-others.sgmodule
+#
+# Pin notes (2026-11):
+# - WeatherKit: use v4.0.0-beta4 (WK3 / api.v3.weather). releases/latest is still v3.3.2.
+# - Maps: MapKit v4.7.0-beta1 (scripts still hosted under GeoServices tag).
+# apply-tools-to-jiesuo.py pins the same tags for Yuanban/heji/jiesuo.
 
 standalone:
   - id: maps
-    repo: NSRingo/Maps
-    asset: iRingo.Maps.sgmodule
+    repo: NSRingo/MapKit
+    tag: v4.7.0-beta1
+    asset: iRingo.MapKit.sgmodule
     output: iringo-maps.sgmodule
 
   - id: weather
     repo: NSRingo/WeatherKit
+    tag: v4.0.0-beta4
     asset: iRingo.WeatherKit.sgmodule
     output: iringo-weather.sgmodule
 

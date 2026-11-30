@@ -5,7 +5,7 @@
 #!system=ios
 
 [MITM]
-hostname = %APPEND% static.psbc.com, mcc.psbc.com, static.mobile-bank.psbc.com, d.psbc.com, mobile-bank.psbc.com, nbtool8.com, api.nbtool8.com, www.nbtool8.com, app.nbtool8.com, cesapp.goypzc.cn, 124.222.32.246, 117.72.39.157, 47.243.71.210, qt-api.delicloud.com, *.delicloud.com
+hostname = %APPEND% static.psbc.com, mcc.psbc.com, static.mobile-bank.psbc.com, d.psbc.com, mobile-bank.psbc.com, nbtool8.com, api.nbtool8.com, www.nbtool8.com, app.nbtool8.com, cesapp.goypzc.cn, 124.222.32.246, 117.72.39.157, 47.243.71.210, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com
 
 [Rule]
 # NB助手 / NBToolAds (LYZIOS) — 广告 SDK 域名（# @keep：合集内双层兜底）
@@ -30,8 +30,12 @@ DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT,pre-matching # @keep
 DOMAIN,open.e.kuaishou.cn,REJECT,pre-matching # @keep
 DOMAIN,sdk.zhangyuyidong.cn,REJECT,pre-matching # @keep
 DOMAIN,v66-ad.ndcjl.com,REJECT,pre-matching # @keep
-# 得力e+ / 开屏 SDK
+# 得力e+ / 开屏 SDK（隐私政策：TopOn/Taku + 优量汇/穿山甲）
 DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching # @keep
+DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep
+DOMAIN-KEYWORD,delicloud-ad,REJECT,pre-matching # @keep
+DOMAIN-SUFFIX,takuad.com,REJECT,pre-matching # @keep
+DOMAIN-SUFFIX,toponad.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,hzzfcm.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,66mobi.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,adn-plus.com.cn,REJECT,pre-matching # @keep
@@ -101,8 +105,9 @@ DOMAIN,wxsmw.wxs.qq.com,REJECT,pre-matching # @keep
 ^https?:\/\/cesapp\.goypzc\.cn(:\d+)?\/nb\/telnet data-type=text data="Network OK" status-code=200 header="Content-Type:text/plain"
 
 # 得力e+ 混业务接口（不能整域 REJECT）→ MITM 路径级；百川 SMB 同域淘宝 H5
-^https?:\/\/qt-api\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate) - reject-dict
-^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate) - reject-dict
+^https?:\/\/(qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot) - reject-dict
+^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement) - reject-dict
+^https?:\/\/h5\.delicloud\.com\/.*(ad|splash|banner|promo|operate) - reject-dict
 ^https?:\/\/h5api\.m\.taobao\.com\/h5\/mtop\.taobao\.baichuan\.smb\.get - reject-dict
 
 ^https?:\/\/(mi|v|tv)\.gdt\.qq\.com\/gdt_mview\.fcg - reject-dict
