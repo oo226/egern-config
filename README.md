@@ -1,7 +1,5 @@
 # Surge 配置（`surge` 分支）
 
-> 适用 **Surge iOS / Mac 6.x**（策略组已加 `category=GROUP|SERVER|SPEC`）。
-
 与 **`main`（Egern）完全分开**：不覆盖 `Egern.yaml` / `Routing/*.yaml`。
 
 ## 导入
