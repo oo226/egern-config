@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:18:44Z",
+  "generated_at": "2026-11-30T12:47:51Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -17,7 +17,7 @@
       "name": "按需开启",
       "icon": "🔧",
       "usage_tier": "optional",
-      "count": 1708
+      "count": 1709
     }
   ],
   "quick_start": [
@@ -180,9 +180,9 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "ff116a9",
+      "hash": "e33ef4b",
       "subject": "chore: sync upstream on sync branch",
-      "date": "2026-11-28"
+      "date": "2026-11-29"
     },
     "summary": [
       "国内直连 31023 条"
@@ -190,6 +190,16 @@
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "a83b907",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-11-29"
+    },
+    {
+      "hash": "1928082",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-11-29"
+    },
     {
       "hash": "9dfd088",
       "subject": "chore: publish curated snapshot from sync",
@@ -219,20 +229,10 @@
       "hash": "3eab1e3",
       "subject": "chore: publish curated snapshot from sync",
       "date": "2026-11-26"
-    },
-    {
-      "hash": "32af818",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-11-25"
-    },
-    {
-      "hash": "46ad2fc",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-11-25"
     }
   ],
   "local_health": {
-    "checked": 1639,
+    "checked": 1640,
     "fail": 0,
     "broken_ids": []
   },
@@ -261,7 +261,7 @@
       "id": "upstream",
       "name": "上游单条",
       "icon": "📚",
-      "count": 1541
+      "count": 1542
     },
     {
       "id": "routing",
@@ -300,12 +300,12 @@
     {
       "id": "surge",
       "name": "Surge",
-      "count": 1513
+      "count": 1514
     },
     {
       "id": "egern",
       "name": "Egern",
-      "count": 1513
+      "count": 1514
     },
     {
       "id": "loon",
@@ -372,7 +372,7 @@
     {
       "id": "rabbit-spec",
       "name": "Rabbit-Spec",
-      "count": 37,
+      "count": 38,
       "clients": [
         "surge",
         "egern"
@@ -49257,6 +49257,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-rabbit-spec-Panel-Sub-Sync-Moore-Sub-Sync",
+      "kind": "module",
+      "category": "upstream",
+      "group": "Rabbit-Spec",
+      "name": "Sub-Sync 订阅同步",
+      "desc": "填入机场 Surge 托管链接 (/nodes.list) 与 DoH/Host 模块 (/module.sgmodule)",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/rabbit-spec/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/rabbit-spec/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Frabbit-spec%2FPanel%2FSub-Sync%2FMoore%2FSub-Sync.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "rabbit-spec",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "rabbit-spec",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-rabbit-spec-Panel-Sub-Sync-Moore-Sub-Sync",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-rabbit-spec-Panel-Sub-info-Moore-Sub-info",
       "kind": "module",
       "category": "upstream",
@@ -57059,5 +57092,5 @@
       "health": "ok"
     }
   ],
-  "total": 1750
+  "total": 1751
 }
