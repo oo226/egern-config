@@ -10,6 +10,14 @@
 https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Surge.conf
 ```
 
+同内容别名（以前的名字）：
+
+```
+https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Surge/Conf/Spec/Surge-CN-Plus.conf
+```
+
+> 若配置列表里仍是「本地 / Surge-CN-Plus」，必须 **从 URL 重新下载覆盖**，改远程不会自动进本地副本。
+
 规则目录：
 
 ```
