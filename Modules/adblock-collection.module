@@ -1,5 +1,5 @@
-#!name=广告合集 · 动卡scene v3
-#!desc=2026-12-01 v3：动卡 scene-info 置顶 URL Rewrite - reject（同 /adv）；已移除得力狂跑脚本
+#!name=广告合集 · 动卡scene v4
+#!desc=2026-12-01 v4：补 m.creditcard.citicbank.cn / dkkj-gateway/scene-info（与 ecitic 已拦同机制）
 #!author=奶思[https://github.com/fmz200]
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdblockPlus.png
 #!category=奶思的模块
@@ -1805,6 +1805,12 @@ http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Tee
 
 [URL Rewrite]
 # >>> CRITICAL dongka/deli (pinned top, 2026-12-01 v3)
+# >>> CRITICAL dongka citicbank.cn (v4)
+"^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.*" - reject
+^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* - reject
+^https?:\/\/m\.creditcard\.citicbank\.cn\/citiccard\/mbk\/dkkj-gateway\/.*scene-info.* - reject-dict
+^https?:\/\/m\.creditcard\.(ecitic\.com|citicbank\.cn)\/.*scene-info.* - reject
+
 "^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
@@ -5013,6 +5019,7 @@ http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoo
 
 [Map Local]
 # >>> CRITICAL dongka scene-info (pinned top)
+^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
@@ -7811,6 +7818,7 @@ https://.+\.gamersky.com/v1/statisticAd data-type=text data="{}" status-code=200
 # > 动卡空间开屏图片（szcdn；尺寸脚本，16 Pro）
 动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
 动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
+动卡空间营销scene-citicbank = type=http-request, pattern=^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 # 得力e+：已去掉 http-response 脚本（避免日志簿狂刷）；广告走上方 URL Rewrite reject-dict
 # NBPro /nb/app：墨鱼版解密改广告字段再写回（勿空正文）
 nbpro-ads = type=http-response, pattern=^https?:\/\/(?:[^:/]*nbtool8\.com|124\.222\.32\.246|117\.72\.39\.157|47\.243\.71\.210|cesapp\.goypzc\.cn)(?::\d+)?\/nb\/app, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Scripts/ddgksf2013/nbpro.ads.js, requires-body=true, max-size=-1, timeout=60
