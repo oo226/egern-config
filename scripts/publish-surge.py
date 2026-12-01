@@ -45,6 +45,7 @@ PUBLISH_MODULE_FILES = [
     "Modules/netunlock.sgmodule",
     "Modules/tg-mitm-heat.sgmodule",
     "Modules/app-heat.sgmodule",
+    "Modules/IP-Rewrite-Hairpin.sgmodule",
 ]
 
 PUBLISH_SCRIPT_FILES = [
@@ -73,10 +74,25 @@ PROTECTED_PRESERVE_IF_MISSING = frozenset(
         "Modules/netunlock.sgmodule",
         "Modules/tg-mitm-heat.sgmodule",
         "Modules/app-heat.sgmodule",
+        "Modules/IP-Rewrite-Hairpin.sgmodule",
         "Rules/App-Heat.list",
+        "Rules/Tailscale-Controlplane.list",
+        "Rules/Tailscale-Tailnet.list",
         "Scripts/oil-price.js",
         "Scripts/netunlock.js",
     }
+)
+
+# Hand-tuned Surge.conf markers (CN-Plus parity / Surge 6). If sync factory
+# drops any of these, keep the existing surge-branch conf instead of downgrading.
+REQUIRED_SURGE_CONF_MARKERS = (
+    "udp-policy-not-supported-behaviour = reject",
+    "\n[Tailscale Home]\n",
+    "🛰️ Tailnet = tailscale, section-name=Home",
+    "Tailscale-Tailnet.list",
+    "Tailscale-Controlplane.list",
+    "dns-server = 223.5.5.5, 119.29.29.29",
+    "= smart,",
 )
 
 _HEAT_SCORE_RE = re.compile(r"heat(\d+)", re.IGNORECASE)
@@ -196,14 +212,18 @@ def copy_rules(*, src_root: Path, dest_root: Path, preserved: dict[str, str]) ->
     for rel, needle in (
         ("Rules/ByteDance-Heat.list", "stats.jpush.cn"),
         ("Rules/App-Heat.list", "doudou520.online"),
+        ("Rules/Tailscale-Controlplane.list", "controlplane.tailscale.com"),
+        ("Rules/Tailscale-Tailnet.list", "100.64.0.0/10"),
     ):
         preserved_text = preserved.get(rel)
         if preserved_text is None:
             continue
-        name = Path(rel).name
-        dest = rules_dst / name
-        src_text = read_text(rules_src / name) if rules_src.is_dir() else None
+        # nested paths under Rules/
+        dest = rules_dst / Path(rel).relative_to("Rules")
+        src_path = rules_src / Path(rel).relative_to("Rules")
+        src_text = read_text(src_path) if rules_src.is_dir() else None
         if src_text is None:
+            dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(preserved_text, encoding="utf-8")
             print(f"preserve {rel} (missing in sync Rules/)")
             continue
@@ -244,6 +264,16 @@ def merge_surge_conf(*, src: Path, dest: Path, preserved_text: str | None) -> No
             print("preserve Surge.conf (missing sync source)")
         return
     text = read_text(src) or ""
+    if preserved_text:
+        missing = [m for m in REQUIRED_SURGE_CONF_MARKERS if m not in text]
+        if missing and all(m in preserved_text for m in REQUIRED_SURGE_CONF_MARKERS):
+            dest.write_text(preserved_text, encoding="utf-8")
+            print(
+                "preserve Surge.conf (sync missing markers: "
+                + ", ".join(missing)
+                + "; kept surge branch)"
+            )
+            return
     for heat_line, label in (
         (
             "RULE-SET,https://raw.githubusercontent.com/oo226/egern-config/"
