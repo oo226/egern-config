@@ -5,7 +5,7 @@
 #!system=ios
 
 [MITM]
-hostname = %APPEND% static.psbc.com, mcc.psbc.com, static.mobile-bank.psbc.com, d.psbc.com, mobile-bank.psbc.com, nbtool8.com, api.nbtool8.com, www.nbtool8.com, app.nbtool8.com, cesapp.goypzc.cn, 124.222.32.246, 117.72.39.157, 47.243.71.210, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com
+hostname = %APPEND% m.creditcard.ecitic.com, ump.szcdn.creditcard.ecitic.com, static.psbc.com, mcc.psbc.com, static.mobile-bank.psbc.com, d.psbc.com, mobile-bank.psbc.com, nbtool8.com, api.nbtool8.com, www.nbtool8.com, app.nbtool8.com, cesapp.goypzc.cn, 124.222.32.246, 117.72.39.157, 47.243.71.210, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com
 
 [Rule]
 # NB助手 / NBToolAds (LYZIOS) — 广告 SDK 域名（# @keep：合集内双层兜底）
@@ -36,6 +36,7 @@ DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep
 DOMAIN-KEYWORD,delicloud-ad,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,takuad.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,toponad.com,REJECT,pre-matching # @keep
+DOMAIN-SUFFIX,anythinktech.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,hzzfcm.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,66mobi.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,adn-plus.com.cn,REJECT,pre-matching # @keep
@@ -128,6 +129,11 @@ DOMAIN,wxsmw.wxs.qq.com,REJECT,pre-matching # @keep
 ^https?:\/\/47\.243\.71\.210(:\d+)?\/nb\/telnet data-type=text data="Network OK" status-code=200 header="Content-Type:text/plain"
 ^https?:\/\/cesapp\.goypzc\.cn(:\d+)?\/nb\/telnet data-type=text data="Network OK" status-code=200 header="Content-Type:text/plain"
 [Script]
+
+# - - - - - - - - - - - - - - - - - - - - - - - - 
+# 动卡空间 · 开屏图片（szcdn；尺寸脚本，含 16 Pro Max）
+# - - - - - - - - - - - - - - - - - - - - - - - - 
+动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/guize/Yuanban/zuozhe/local/js/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
 
 
 
