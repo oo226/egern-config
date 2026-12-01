@@ -1,0 +1,27 @@
+#!name=动卡空间·得力e+ 开屏去广告
+#!desc=动卡：szcdn 图片尺寸拦截（含 16 Pro Max）+ adv/init-config；得力e+：operate/TopOn/Taku + 路径 reject-dict。装上后清 App 缓存再开。
+#!category=Ads
+
+[Rule]
+# 得力e+ SDK / 运营域（不能整域拒 *.delicloud.com）
+DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching
+DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching
+DOMAIN-KEYWORD,delicloud-ad,REJECT,pre-matching
+DOMAIN-SUFFIX,takuad.com,REJECT,pre-matching
+DOMAIN-SUFFIX,toponad.com,REJECT,pre-matching
+DOMAIN-SUFFIX,toponadss.com,REJECT,pre-matching
+DOMAIN-SUFFIX,anythinktech.com,REJECT,pre-matching
+
+[URL Rewrite]
+# 动卡空间广告接口
+^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv - reject-dict
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d+\/init-config - reject-200
+# 得力e+ 混业务接口路径级
+^https?:\/\/(qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot) - reject-dict
+^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement) - reject-dict
+
+[Script]
+动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/guize/Yuanban/zuozhe/local/js/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
+
+[MITM]
+hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com

@@ -709,6 +709,15 @@ mitm:
       # PingMe 抓参（签到合集 MITM 也会 APPEND；写进 Profile 避免模块未合并时抓不到）
       - api.pingmeapp.net
       - '*.pingmeapp.net'
+      # 动卡空间开屏（szcdn 图片脚本）+ 接口
+      - ump.szcdn.creditcard.ecitic.com
+      - ump.sz.creditcard.ecitic.com
+      - m.creditcard.ecitic.com
+      # 得力e+ 路径级 MITM（模块也会 %APPEND%）
+      - '*.delicloud.com'
+      - qt-api.delicloud.com
+      - h5.delicloud.com
+      - api.delicloud.com
     excludes:
       # 微信：只排除聊天短链，勿 *.weixin.qq.com 整域
       - short.weixin.qq.com
@@ -787,6 +796,8 @@ widgets:
 modules:
   - name: 去广告合集
     url: https://raw.githubusercontent.com/oo226/egern-config/refs/heads/guize/Yuanban/heji/quguanggao.module
+  - name: 动卡·得力开屏
+    url: https://raw.githubusercontent.com/oo226/egern-config/refs/heads/guize/Yuanban/qita/local/dongka-deli-ads.sgmodule
     update_interval: 86400
     enabled: true
   - name: 解锁增强合集
