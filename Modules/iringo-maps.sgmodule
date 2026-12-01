@@ -1,28 +1,14 @@
-#!name =  iRingo: 🗺️ Maps (Rewrite)
-#!desc = Rewrite→mapkit.pages.dev。测法：冷杀地图后请求里 configuration.ls/gspe35 应为 Modified by URL rewrite；MitM Failed 则证书固定无法增强
-#!author = VirgilClyne[https://github.com/VirgilClyne]
-#!homepage = https://NSRingo.github.io/guide/GeoServices/maps
+#!name =  iRingo: 🗺️ Maps（已停用）
+#!desc = 更新：2026-12-01 12:32｜本机 gspe35 MitM Failed（证书固定），暂无法增强；规则整段注释保留
 #!category =  iRingo
-#!arguments = endpoint:mapkit.pages.dev
-#!arguments-desc = endpoint: mapkit.pages.dev | dev.mapkit.pages.dev | mapkit.nanocat.cloud
 
-[Rule]
-DOMAIN-SUFFIX,is.autonavi.com,DIRECT
-DOMAIN,gspe11-2-cn-ssl.ls.apple.com,DIRECT
-DOMAIN,gspe12-cn-ssl.ls.apple.com,DIRECT
-DOMAIN,gspe19-cn-ssl.ls.apple.com,DIRECT
-DOMAIN,gspe19-2-cn-ssl.ls.apple.com,DIRECT
-DOMAIN,gspe79-cn-ssl.ls.apple.com,DIRECT
-AND,((DOMAIN,configuration.ls.apple.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,gspe35-ssl.ls.apple.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,gspe35-ssl.ls.apple.cn),(PROTOCOL,QUIC)),REJECT
+# 全部规则已注释：证书固定导致 MITM 失败
 
-[URL Rewrite]
-^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults https://{{{endpoint}}}/config/defaults header
-^https?:\/\/gspe35-ssl\.ls\.apple\.com\/config\/announcements https://{{{endpoint}}}/config/announcements header
-^https?:\/\/gspe35-ssl\.ls\.apple\.com\/geo_manifest\/dynamic\/config https://{{{endpoint}}}/geo_manifest/dynamic/config header
-^https?:\/\/gspe35-ssl\.ls\.apple\.cn\/config\/announcements https://{{{endpoint}}}/config/announcements header
-^https?:\/\/gspe35-ssl\.ls\.apple\.cn\/geo_manifest\/dynamic\/config https://{{{endpoint}}}/geo_manifest/dynamic/config header
+# [Rule]
+# DOMAIN-SUFFIX,is.autonavi.com,DIRECT
 
-[MITM]
-hostname = %APPEND% configuration.ls.apple.com, gspe35-ssl.ls.apple.com, gspe35-ssl.ls.apple.cn
+# [URL Rewrite]
+# ^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults https://mapkit.pages.dev/config/defaults header
+
+# [MITM]
+# hostname = %APPEND% configuration.ls.apple.com, gspe35-ssl.ls.apple.com, gspe35-ssl.ls.apple.cn
