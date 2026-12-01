@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Direct-Priority.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 725
+# Total entries: 738
 
 DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,extended-matching
 DOMAIN,beta.apple.com,extended-matching
@@ -607,6 +607,7 @@ DOMAIN-SUFFIX,skype.net,extended-matching
 DOMAIN-SUFFIX,skypeassets.com,extended-matching
 DOMAIN-SUFFIX,skypeassets.net,extended-matching
 DOMAIN-SUFFIX,skypeforbusiness.com,extended-matching
+DOMAIN-SUFFIX,solarcity.com,extended-matching
 DOMAIN-SUFFIX,spoprod-a.akamaihd.net,extended-matching
 DOMAIN-SUFFIX,sprinklesapp.com,extended-matching
 DOMAIN-SUFFIX,sqlserveronlinux.com,extended-matching
@@ -629,6 +630,17 @@ DOMAIN-SUFFIX,techhub.ms,extended-matching
 DOMAIN-SUFFIX,tellmewhygame.com,extended-matching
 DOMAIN-SUFFIX,tenor.com,extended-matching
 DOMAIN-SUFFIX,tenpay.com,extended-matching
+DOMAIN-SUFFIX,tesla-cdn.thron.cn,extended-matching
+DOMAIN-SUFFIX,tesla-cdn.thron.com,extended-matching
+DOMAIN-SUFFIX,tesla.cn,extended-matching
+DOMAIN-SUFFIX,tesla.com,extended-matching
+DOMAIN-SUFFIX,tesla.com.cn,extended-matching
+DOMAIN-SUFFIX,tesla.services,extended-matching
+DOMAIN-SUFFIX,teslaenergy.services,extended-matching
+DOMAIN-SUFFIX,teslamotors.cn,extended-matching
+DOMAIN-SUFFIX,teslamotors.com,extended-matching
+DOMAIN-SUFFIX,teslamotors.com.cn,extended-matching
+DOMAIN-SUFFIX,teslazta.net,extended-matching
 DOMAIN-SUFFIX,tfsallin.net,extended-matching
 DOMAIN-SUFFIX,timelinestoryteller.com,extended-matching
 DOMAIN-SUFFIX,trafficmanager.cn,extended-matching
@@ -636,6 +648,7 @@ DOMAIN-SUFFIX,trafficmanager.net,extended-matching
 DOMAIN-SUFFIX,translatetheweb.com,extended-matching
 DOMAIN-SUFFIX,trustcenter.cn,extended-matching
 DOMAIN-SUFFIX,tryfunctions.com,extended-matching
+DOMAIN-SUFFIX,ts.la,extended-matching
 DOMAIN-SUFFIX,unity3dcloud.cn,extended-matching
 DOMAIN-SUFFIX,unlocklimitlesslearning.com,extended-matching
 DOMAIN-SUFFIX,up-hl.3g.qq.com,extended-matching
