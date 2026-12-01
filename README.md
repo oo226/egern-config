@@ -46,6 +46,9 @@ https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Rules/
 
 ```
 https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Modules/adblock-collection.module
+
+解锁合集（天气/地图）若使用 main：
+https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/unlock-collection.module
 ```
 
 动卡空间 / 得力 e+ 开屏已并进上份大合集（`szcdn` 图片脚本 + TopOn/Taku）。大合集已含动卡 scene-info 置顶 `- reject`（与 `/adv` 同机制）并去掉得力狂跑脚本。更新后名称应显示「广告合集 · 动卡scene v3」。短模块可选。
