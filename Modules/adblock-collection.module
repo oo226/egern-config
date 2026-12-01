@@ -12,7 +12,7 @@
 #!remark=下方的所有规则都标注了对应的hostname，可能存在错误或者遗漏，欢迎反馈。对于无法/可选MITM的hostname都特别做了“如开启可自行添加主机名”提示，如果提示后面没有标注主机名则包含所有主机名，否则只包含提示语后面的主机名。
 #!arguments=12306_enable:true
 
-# UPDATE-MARKER heat15-202611301240
+# UPDATE-MARKER heat15-202612012013
 
 # AUTO-MERGED by scripts/merge-adblock-modules.py
 # 类型: 模块 — MITM / URL Rewrite / Script / Map Local（整域 REJECT 并入 Reject-Merged）
@@ -7692,8 +7692,6 @@ https://.+\.gamersky.com/v1/statisticAd data-type=text data="{}" status-code=200
 # >>> merged from tencent-sports-adblock (unique only)
 # 视频贴片广告请求（lives.l.qq.com 等）本地返回空响应：广告 SDK 立即得到“无广告”，播放器不再等待约 8 秒超时
 ^https?:\/\/[^\/]+\.l\.qq\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig.* data-type=text data="" status-code=200 header="Content-Type:application/proto"
-^https:\/\/config\.ab\.qq\.com\/tab\/GetTabToggle.* data-type=text data="" status-code=200 header="Content-Type:application/proto"
 
 [Script]
 # NBPro /nb/app：墨鱼版解密改广告字段再写回（勿空正文）
@@ -9026,9 +9024,11 @@ alidrive = type=http-response, pattern=^https?:\/\/api\.(aliyundrive|alipan)\.co
 xiaohongshu = type=http-response, pattern=^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d\/(system_service\/splash_config|homefeed\?|system_service\/config\?), script-path=https://cdn.jsdelivr.net/gh/oo226/egern-config@main/Scripts/chxm1023/advertising/xiaohongshu.js, requires-body=true, max-size=-1, timeout=60
 
 # >>> merged from tencent-sports-adblock (unique only)
-TencentSportsAdBlock = type=http-response,pattern=^https:\/\/(?:app\.sports\.qq\.com\/(?:feeds\/list|m\/matchAfter\/stats|match\/adBanner)\?|shequ\.sports\.qq\.com\/topic\/detail\?|film\.video\.qq\.com\/x\/sports-vip-channel\/(?:\?.*)?$),requires-body=1,script-path=https://cdn.jsdelivr.net/gh/oo226/egern-config@main/Scripts/tencent-sports/TencentSportsAdBlock.js,script-update-interval=21600,timeout=10
+TencentSportsABGuard = type=http-request,pattern=^https?:\/\/config\.ab\.qq\.com\/tab\/GetTab(?:RemoteConfig|Toggle)(?:\?.*)?$,script-path=https://cdn.jsdelivr.net/gh/oo226/egern-config@main/Scripts/tencent-sports/TencentSportsFloatBlock.js?v=20261201c,script-update-interval=21600,timeout=5
 
-TencentSportsFloatBlock = type=http-response,pattern=^https:\/\/(?:app\.sports\.qq\.com\/(?:trpc\.sports_resource\.cgi\.ResourceCGI\/MatchWidgets|vaccess\/trpc\.sports_resource\.cgi\.ResourceCGI\/ColumnWidget|vaccess\/trpc\.sportsbasic\.column\.Column\/GetColumn)|sports\.qq\.com\/sapp\/h5msg\.htm|matchweb\.sports\.qq\.com\/trpc\.dorae\.coin\.Coin\/CoinLayer)(?:\?.*)?$,requires-body=1,script-path=https://cdn.jsdelivr.net/gh/oo226/egern-config@main/Scripts/tencent-sports/TencentSportsFloatBlock.js,script-update-interval=21600,timeout=10
+TencentSportsAdBlock = type=http-response,pattern=^https?:\/\/(?:app\.sports\.qq\.com\/(?:init\/config|user\/homePageV2|feeds\/(?:home|list)|m\/matchAfter\/stats|match\/adBanner)|shequ\.sports\.qq\.com\/topic\/detail|film\.video\.qq\.com\/x\/sports-vip-channel\/)(?:\?.*)?$,requires-body=1,max-size=2097152,argument="vip_tab={{{底部会员}}}&rec_service={{{推荐服务}}}",script-path=https://cdn.jsdelivr.net/gh/oo226/egern-config@main/Scripts/tencent-sports/TencentSportsAdBlock.js?v=20261201b,script-update-interval=21600,timeout=10
+
+TencentSportsFloatBlock = type=http-response,pattern=^https?:\/\/(?:app\.sports\.qq\.com\/(?:trpc\.sports_resource\.cgi\.ResourceCGI\/MatchWidgets|vaccess\/trpc\.sports_resource\.cgi\.ResourceCGI\/ColumnWidget|vaccess\/trpc\.sportsbasic\.column\.Column\/GetColumn)|sports\.qq\.com\/sapp\/h5msg\.htm|matchweb\.sports\.qq\.com\/trpc\.dorae\.coin\.Coin\/CoinLayer)(?:\?.*)?$,requires-body=1,script-path=https://cdn.jsdelivr.net/gh/oo226/egern-config@main/Scripts/tencent-sports/TencentSportsFloatBlock.js?v=20261201c,script-update-interval=21600,timeout=10
 
 [MITM]
 

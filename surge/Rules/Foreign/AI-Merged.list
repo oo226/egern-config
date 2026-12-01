@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Foreign/AI-Merged.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 456
+# Total entries: 458
 
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,extended-matching
 DOMAIN,accountcapabilities-pa.googleapis.com,extended-matching
@@ -274,6 +274,7 @@ DOMAIN-SUFFIX,grok.com,extended-matching
 DOMAIN-SUFFIX,grok.x.com,extended-matching
 DOMAIN-SUFFIX,grokbot.com,extended-matching
 DOMAIN-SUFFIX,grokipedia.com,extended-matching
+DOMAIN-SUFFIX,grokusercontent.com,extended-matching
 DOMAIN-SUFFIX,groq.com,extended-matching
 DOMAIN-SUFFIX,h2o.ai,extended-matching
 DOMAIN-SUFFIX,hailuoai.com,extended-matching
@@ -405,6 +406,7 @@ DOMAIN-SUFFIX,siliconflow.com,extended-matching
 DOMAIN-SUFFIX,sillylittleguy.org,extended-matching
 DOMAIN-SUFFIX,sora.com,extended-matching
 DOMAIN-SUFFIX,sourcegraph.com,extended-matching
+DOMAIN-SUFFIX,spacexsi.com,extended-matching
 DOMAIN-SUFFIX,sparkdesk.cn,extended-matching
 DOMAIN-SUFFIX,sso.amazonaws.com,extended-matching
 DOMAIN-SUFFIX,stability.ai,extended-matching

@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Foreign/AI.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 59
+# Total entries: 60
 
 DOMAIN,ai.google.dev,extended-matching
 DOMAIN,aicode.googleapis.com,extended-matching
@@ -55,6 +55,7 @@ DOMAIN-SUFFIX,notebooklm.google,extended-matching
 DOMAIN-SUFFIX,notebooklm.google.com,extended-matching
 DOMAIN-SUFFIX,oaistatic.com,extended-matching
 DOMAIN-SUFFIX,openart.ai,extended-matching
+DOMAIN-SUFFIX,opencode.ai,extended-matching
 DOMAIN-SUFFIX,perplexity.ai,extended-matching
 DOMAIN-SUFFIX,poe.com,extended-matching
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,extended-matching
