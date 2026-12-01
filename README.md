@@ -48,7 +48,7 @@ https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Rules/
 https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Modules/adblock-collection.module
 ```
 
-动卡空间 / 得力 e+ 开屏已并进上份大合集（`szcdn` 图片脚本 + TopOn/Taku）。短模块 `Modules/dongka-deli-ads.sgmodule`（v2）建议装上：用与生效 `/adv` 同款的 URL Rewrite `reject-dict` 拦 `scene-info`；得力已去掉狂跑脚本。大合集也会同步。
+动卡空间 / 得力 e+ 开屏已并进上份大合集（`szcdn` 图片脚本 + TopOn/Taku）。大合集已含动卡 scene-info 置顶 `- reject`（与 `/adv` 同机制）并去掉得力狂跑脚本。更新后名称应显示「广告合集 · 动卡scene v3」。短模块可选。
 
 ## 分流怎么给 Surge 用？
 
