@@ -1,5 +1,7 @@
 # Surge 配置（`surge` 分支）
 
+> 适用 **Surge iOS / Mac 6.x**（`category=` + 地区池 `smart`）。业务组保持精简（ChatGPT / Telegram / GitHub / Spotify / Emby），不对齐有喵大矩阵。
+
 与 **`main`（Egern）完全分开**：不覆盖 `Egern.yaml` / `Routing/*.yaml`。
 
 ## 导入
@@ -13,6 +15,21 @@ https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Surge.conf
 ```
 https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Rules/
 ```
+
+## 导入后必改
+
+1. 订阅：`🐓.` / `🐓B` / `🐓C` 的 `policy-path`
+2. Tailscale：`[Tailscale Home]` 填 `auth-key`（或改 `interactive-login`）；`YOURTAILNET.ts.net` 换成你的 MagicDNS 后缀
+3. 可选回环模块：`Modules/IP-Rewrite-Hairpin.sgmodule`（SideStore 等；主配置勿写 `%INSERT%`）
+
+## Tailscale 分流（勿混用 Egern 导出的 Direct IP 表）
+
+| 规则集 | 策略 |
+| --- | --- |
+| `Rules/Tailscale-Controlplane.list` | DIRECT（控制面 / DERP / STUN） |
+| `Rules/Tailscale-Tailnet.list` | `🛰️ Tailnet`（`100.64/10` + `fd7a::/48`） |
+
+`skip-proxy` **不**含 `100.64/10` 与 `*.ts.net`；`dns-server` **不**含 `system`（防运营商 DNS 泄漏）。
 
 ## 分流怎么给 Surge 用？
 
