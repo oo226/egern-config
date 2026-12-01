@@ -1,9 +1,8 @@
 #!name=动卡空间·得力e+ 开屏去广告
-#!desc=动卡：szcdn 尺寸脚本 + adv/init-config + market-web 营销；得力e+：v2-app 响应清洗 + TopOn/Taku/百川。装上后清 App 缓存再开。
+#!desc=动卡：adv + scene-info（全路径.*）假成功；得力：仅广告路径清洗（避免全站狂跑）。装上后清 App 缓存。
 #!category=Ads
 
 [Rule]
-# 得力e+ SDK / 运营域（不能整域拒 *.delicloud.com）
 DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching
 DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching
 DOMAIN-KEYWORD,delicloud-ad,REJECT,pre-matching
@@ -13,26 +12,27 @@ DOMAIN-SUFFIX,toponadss.com,REJECT,pre-matching
 DOMAIN-SUFFIX,anythinktech.com,REJECT,pre-matching
 DOMAIN,adx-bj.anythinktech.com,REJECT,pre-matching
 DOMAIN,adx-cn.anythinktech.com,REJECT,pre-matching
+# 动卡营销接口（URL-REGEX 兜底）
 
 [URL Rewrite]
-# 动卡空间广告接口
-^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv - reject-dict
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d+\/init-config - reject-200
-# 动卡首页营销 / DSP（与 /adv 同用 Map Local 假成功；勿写 reject-dict 混段）
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-market-web\/scene-info\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-sysmgt-web\/scene-info\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-# 得力e+ 混业务接口路径级（含新主站 v2-app）
-^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot|creative) - reject-dict
-^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot) - reject-dict
-# 百川 SMB（得力开屏链路；需 MITM h5api.m.taobao.com）
-^https?:\/\/h5api\.m\.taobao\.com\/h5\/mtop\.taobao\.baichuan\.smb\.get - reject-dict
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.baichuan\.smb\.get - reject-dict
+# 动卡开屏
+^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d+\/init-config.* data-type=text data=" " status-code=200
+# 动卡 scene-info / DSP（必须 .* 吃掉后续路径，否则全串匹配失败）
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-market-web\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-sysmgt-web\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 得力路径级
+^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot|creative|home_title_ad).* - reject-dict
+^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot|home_title_ad).* - reject-dict
+^https?:\/\/h5api\.m\.taobao\.com\/h5\/mtop\.taobao\.baichuan\.smb\.get.* - reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.baichuan\.smb\.get.* - reject-dict
 
 [Script]
-动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
-得力e+广告清洗 = type=http-response, pattern=^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/deli-eplus.js, requires-body=true, max-size=3145728, timeout=15
+动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/.*, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
+# 得力：只扫广告相关路径，禁止全站 qt-api 狂跑
+得力e+广告清洗 = type=http-response, pattern=^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/), script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/deli-eplus.js, requires-body=true, max-size=3145728, timeout=10
 
 [MITM]
-hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, v2-app.delicloud.com, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com, h5api.m.taobao.com, acs.m.taobao.com
+hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, m.creditcard.citicbank.cn, v2-app.delicloud.com, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com, h5api.m.taobao.com, acs.m.taobao.com
