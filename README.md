@@ -39,6 +39,17 @@ https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Rules/
 
 `skip-proxy` **不**含 `100.64/10` 与 `*.ts.net`；`dns-server` **不**含 `system`（防运营商 DNS 泄漏）。
 
+
+## 日常更新
+
+去广告一般 **只更新大合集模块**，不必重下整份 `Surge.conf`：
+
+```
+https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Modules/adblock-collection.module
+```
+
+动卡空间 / 得力 e+ 开屏已并进上份大合集（`szcdn` 图片脚本 + TopOn/Taku）。单独短模块 `Modules/dongka-deli-ads.sgmodule` 可选，已装大合集则不必再开。
+
 ## 分流怎么给 Surge 用？
 
 手册（[Rule Sets](https://manual.nssurge.com/rules/ruleset.html)）：
