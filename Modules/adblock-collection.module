@@ -1,5 +1,5 @@
-#!name=广告合集 · 动卡安静 v7
-#!desc=2026-12-01 v7：动卡脚本全注释（scene+开屏）停日志；rewrite 仍拦；citicbank 注释保留
+#!name=广告合集 · 动卡开屏rewrite v8
+#!desc=2026-12-01 v8：开屏改 rewrite 拦 ump.szcdn/ump/img（无脚本）；scene 脚本仍注释；citicbank 注释保留
 #!author=奶思[https://github.com/fmz200]
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdblockPlus.png
 #!category=奶思的模块
@@ -1804,14 +1804,16 @@ http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Tee
 # >>> merged from bilibili.sgmodule (unique only)
 
 [URL Rewrite]
-# >>> CRITICAL dongka/deli (pinned top, 2026-12-01 v5 A/B)
-# [测] 下面整段 citicbank.cn scene-info 已注释：金额若恢复 → 再只开 market-web
+# >>> CRITICAL dongka/deli (pinned top, 2026-12-01 v8)
+# [保留注释] citicbank scene-info 通配会拦金额，以后再开
 # "^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.*" - reject
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* - reject
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/citiccard\/mbk\/dkkj-gateway\/.*scene-info.* - reject-dict
 # ^https?:\/\/m\.creditcard\.(ecitic\.com|citicbank\.cn)\/.*scene-info.* - reject
 
 "^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
+"^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/" - reject
+^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/ - reject
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.* - reject-dict
@@ -5019,10 +5021,11 @@ http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoo
 
 [Map Local]
 # >>> CRITICAL dongka scene-info (pinned top)
-# [测] citicbank Map Local 注释
+# [保留注释] citicbank Map Local
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/.* data-type=text data=" " status-code=200
 
 # 微信公众号：兼容 :443 / http(s) / 无 query（对齐 QingRex；Egern 另有原生 map_locals）
 ^https?:\/\/mp\.weixin\.qq\.com(:\d+)?\/mp\/getappmsgad data-type=text data="{\"advertisement_num\":0,\"advertisement_info\":[]}" status-code=200 header="Content-Type:application/json"
