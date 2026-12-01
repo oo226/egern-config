@@ -1,33 +1,54 @@
-const url = $request.url;
-
 /*
  * 腾讯体育浮层 / 活动弹窗清理脚本。
  *
  * 已确认的处理链路：
- *
- * 1. CoinLayer
- *    “做任务免费看比赛 / 看广告得会员”金币任务会员弹层。
- *    返回 data:null，使 H5 页面不设置 visible=true。
- *
- * 2. GetColumn -> forceNotice
- *    世界杯、赛事 PageCard 强制弹窗。
- *    例如：
- *    “7月5日打响世界杯1/8决赛”
- *    “加拿大 vs 摩洛哥”
- *
- * 3. ColumnWidget
- *    首页悬浮运营入口、活动组件。
- *
- * 4. MatchWidgets
- *    比赛页横幅推广。
+ * 1. CoinLayer：“做任务免费看比赛 / 看广告得会员”金币任务会员弹层
+ * 2. GetColumn -> forceNotice：赛事栏目强制弹窗
+ * 3. ColumnWidget：首页悬浮运营入口、活动组件
+ * 4. MatchWidgets：直播间右下角浮窗小广告（如免费公益/小程序推广）与横幅推广，完整保留「竞猜」(guessWidget / quiz)
  */
 
-/*
- * 金币任务会员弹层：
- * “做任务免费看比赛 / 看广告得会员”
- */
-if (
-  /^https:\/\/matchweb\.sports\.qq\.com\/trpc\.dorae\.coin\.Coin\/CoinLayer(?:\?.*)?$/.test(
+function isQuizWidget(item) {
+  if (!item || typeof item !== "object") return false;
+  const widgetType = String(
+    item?.reportTransInfo?.widget_type || ""
+  ).toLowerCase();
+  const innerParam = String(item?.jumpData?.param?.innerParam || "");
+  const jumpUrl = String(item?.jumpData?.param?.url || "");
+
+  return (
+    widgetType === "quiz" ||
+    widgetType === "guess" ||
+    /lottery\/quiz|liveguess/i.test(innerParam) ||
+    /lottery\/quiz|liveguess/i.test(jumpUrl)
+  );
+}
+
+
+const url = ($request && $request.url) || "";
+
+if (typeof $response === "undefined") {
+  const headers = ($request && $request.headers) || {};
+  let ua = "";
+  for (const k of Object.keys(headers)) {
+    if (k.toLowerCase() === "user-agent") {
+      ua = String(headers[k] || "");
+      break;
+    }
+  }
+  if (/QQSports/i.test(ua)) {
+    $done({
+      response: {
+        status: 200,
+        headers: { "Content-Type": "application/proto" },
+        body: ""
+      }
+    });
+  } else {
+    $done({});
+  }
+} else if (
+  /^https?:\/\/matchweb\.sports\.qq\.com\/trpc\.dorae\.coin\.Coin\/CoinLayer(?:\?.*)?$/.test(
     url
   )
 ) {
@@ -43,12 +64,8 @@ if (
     })
   });
 } else if (
-  /^https:\/\/sports\.qq\.com\/sapp\/h5msg\.htm(?:\?.*)?$/.test(url)
+  /^https?:\/\/sports\.qq\.com\/sapp\/h5msg\.htm(?:\?.*)?$/.test(url)
 ) {
-  /*
-   * 通用全屏图片跳转页：
-   * 游戏、运营活动等 H5 整屏推广。
-   */
   closeH5MessagePopup();
 } else {
   try {
@@ -57,15 +74,24 @@ if (
     let removed = 0;
 
     /*
-     * 比赛页横幅推广。
+     * 比赛直播间挂件 MatchWidgets：
+     * - 完整保留 data.guessWidget（「竞猜」入口）
+     * - 清理 data.list 中的右下角浮窗小广告（如 BS_MATCH_BTM_RIGHT_WIDGET_V2 / 免费公益 / 小程序导流），仅放行竞猜类项
+     * - 清空 data.bannerList 横幅推广
      */
     if (
-      /^https:\/\/app\.sports\.qq\.com\/trpc\.sports_resource\.cgi\.ResourceCGI\/MatchWidgets(?:\?.*)?$/.test(
+      /^https?:\/\/app\.sports\.qq\.com\/trpc\.sports_resource\.cgi\.ResourceCGI\/MatchWidgets(?:\?.*)?$/.test(
         url
       )
     ) {
-      if (Array.isArray(data?.bannerList)) {
-        removed = data.bannerList.length;
+      if (Array.isArray(data?.list) && data.list.length > 0) {
+        const beforeLen = data.list.length;
+        data.list = data.list.filter((item) => isQuizWidget(item));
+        removed += beforeLen - data.list.length;
+      }
+
+      if (Array.isArray(data?.bannerList) && data.bannerList.length > 0) {
+        removed += data.bannerList.length;
         data.bannerList = [];
       }
     }
@@ -74,7 +100,7 @@ if (
      * 首页悬浮运营入口、活动组件。
      */
     else if (
-      /^https:\/\/app\.sports\.qq\.com\/vaccess\/trpc\.sports_resource\.cgi\.ResourceCGI\/ColumnWidget(?:\?.*)?$/.test(
+      /^https?:\/\/app\.sports\.qq\.com\/vaccess\/trpc\.sports_resource\.cgi\.ResourceCGI\/ColumnWidget(?:\?.*)?$/.test(
         url
       )
     ) {
@@ -88,18 +114,10 @@ if (
     }
 
     /*
-     * 世界杯、赛事栏目 PageCard 强制弹窗。
-     *
-     * 已实锤接口：
-     * app.sports.qq.com/vaccess/trpc.sportsbasic.column.Column/GetColumn
-     *
-     * 处理内容：
-     * 1. 清空 forceNotice，阻止弹窗；
-     * 2. 删除与 forceNotice 同 ID 的 newRecommend，
-     *    避免首页继续保留同一张赛事推广卡。
+     * 赛事栏目 PageCard 强制弹窗。
      */
     else if (
-      /^https:\/\/app\.sports\.qq\.com\/vaccess\/trpc\.sportsbasic\.column\.Column\/GetColumn(?:\?.*)?$/.test(
+      /^https?:\/\/app\.sports\.qq\.com\/vaccess\/trpc\.sportsbasic\.column\.Column\/GetColumn(?:\?.*)?$/.test(
         url
       )
     ) {
@@ -136,9 +154,6 @@ if (
   }
 }
 
-/*
- * 通用 H5 整屏运营弹窗自动关闭函数。
- */
 function closeH5MessagePopup() {
   const closePage = `<!DOCTYPE html>
 <html>
