@@ -1,5 +1,5 @@
-#!name=广告合集 · 动卡安静 v6
-#!desc=2026-12-01 v6：注释动卡 scene 脚本停日志刷屏（同得力）；citicbank 通配继续注释保留；ecitic rewrite 仍拦广告
+#!name=广告合集 · 动卡安静 v7
+#!desc=2026-12-01 v7：动卡脚本全注释（scene+开屏）停日志；rewrite 仍拦；citicbank 注释保留
 #!author=奶思[https://github.com/fmz200]
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdblockPlus.png
 #!category=奶思的模块
@@ -7817,7 +7817,8 @@ https://.+\.gamersky.com/v1/statisticAd data-type=text data="{}" status-code=200
 [Script]
 
 # > 动卡空间开屏图片（szcdn；尺寸脚本，16 Pro）
-动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
+# [安静] 开屏图片脚本也注释（每张图都会刷脚本日志；/adv+scene rewrite 仍拦）
+# 动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
 # [安静] scene 脚本注释（rewrite 已拦；脚本会每条 scene-info 刷日志）
 # 动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 # [测] citicbank scene 脚本注释（空 JSON 也会让金额变 --）

@@ -1,5 +1,5 @@
-#!name=动卡空间·得力e+ 去广告 v6
-#!desc=v6：无 scene 脚本（停日志）；citicbank scene 注释保留；ecitic rewrite+/adv+得力
+#!name=动卡空间·得力e+ 去广告 v7
+#!desc=v7：动卡无脚本（停日志）；citicbank scene 注释保留；ecitic rewrite+/adv+得力
 #!category=Ads
 
 [URL Rewrite]
@@ -17,7 +17,7 @@
 ^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
+# 动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
 # 动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 # 动卡空间营销scene-citicbank = type=http-request, pattern=^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 
