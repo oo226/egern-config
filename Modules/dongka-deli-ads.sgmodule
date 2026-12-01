@@ -18,9 +18,10 @@ DOMAIN,adx-cn.anythinktech.com,REJECT,pre-matching
 # 动卡空间广告接口
 ^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv - reject-dict
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d+\/init-config - reject-200
-# 动卡首页营销 / DSP（用户抓包 scene-info 仍直连出广告）
-^https?:\/\/m\.creditcard\.ecitic\.com\/.*dkkj-market-web\/scene-info\/ - reject-dict
-^https?:\/\/m\.creditcard\.ecitic\.com\/.*dkkj-market-web\/.*(dsp|advert|banner|popup|promo|splash) - reject-dict
+# 动卡首页营销 / DSP（与 /adv 同用 Map Local 假成功；勿写 reject-dict 混段）
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-market-web\/scene-info\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-sysmgt-web\/scene-info\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # 得力e+ 混业务接口路径级（含新主站 v2-app）
 ^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot|creative) - reject-dict
 ^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot) - reject-dict
@@ -29,6 +30,7 @@ DOMAIN,adx-cn.anythinktech.com,REJECT,pre-matching
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.baichuan\.smb\.get - reject-dict
 
 [Script]
+动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
 得力e+广告清洗 = type=http-response, pattern=^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/deli-eplus.js, requires-body=true, max-size=3145728, timeout=15
 
