@@ -3789,6 +3789,9 @@ hostname - reject
 "^https?:\/\/u\d\.iqiyipic\.com\/image\/[\w\/]+\/oad_" - reject
 "^https?:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query$" - reject
 "^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
+# 动卡 scene-info：与上方 /adv 同机制（URL Rewrite reject-dict），Map Local data-type  alone 不生效
+"^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.*" - reject-dict
+"^https?:\/\/m\.creditcard\.ecitic\.com\/.*\/scene-info\/.*" - reject-dict
 "^https?:\/\/v\.icbc\.com\.cn\/userfiles\/Resources\/WAP\/advertisement\/" - reject
 "^https?:\/\/v\d-api\.miaopai\.com\/miaopai\/advertisement\/" - reject
 "^https?:\/\/video\.dispatch\.tc\.qq\.com\/\w+\.p20\d\.1\.mp4" - reject
@@ -3870,14 +3873,12 @@ hostname - reject
 ^https?:\/\/cesapp\.goypzc\.cn(:\d+)?\/nb\/telnet data-type=text data="Network OK" status-code=200 header="Content-Type:text/plain"
 
 # 得力e+ 混业务接口（不能整域 REJECT）→ MITM 路径级；含 v2-app；百川 SMB
-^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot|creative) - reject-dict
-^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot) - reject-dict
+^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot|creative|home_title_ad) - reject-dict
+^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot|home_title_ad) - reject-dict
 ^https?:\/\/h5api\.m\.taobao\.com\/h5\/mtop\.taobao\.baichuan\.smb\.get - reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.baichuan\.smb\.get - reject-dict
 # 动卡首页营销 / DSP（与生效中的 /adv 同款 Map Local 假成功）
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-market-web\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-sysmgt-web\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 ^https?:\/\/(mi|v|tv)\.gdt\.qq\.com\/gdt_mview\.fcg - reject-dict
 # heat13：api-access 禁止 reject（stats/batch 狂刷）
@@ -5535,9 +5536,7 @@ http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoo
 ^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d+\/init-config data-type=text data=" " status-code=200
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-market-web\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/dkkj-sysmgt-web\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 # > 斗鱼直播
 # hostname = daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn
@@ -7800,8 +7799,8 @@ https://.+\.gamersky.com/v1/statisticAd data-type=text data="{}" status-code=200
 
 # > 动卡空间开屏图片（szcdn；尺寸脚本，16 Pro）
 动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
-动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/[^/]+\/scene-info\/.*, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
-得力e+广告清洗 = type=http-response, pattern=^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/), script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/deli-eplus.js, requires-body=true, max-size=3145728, timeout=10
+动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
+# 得力e+：已去掉 http-response 脚本（避免日志簿狂刷）；广告走上方 URL Rewrite reject-dict
 # NBPro /nb/app：墨鱼版解密改广告字段再写回（勿空正文）
 nbpro-ads = type=http-response, pattern=^https?:\/\/(?:[^:/]*nbtool8\.com|124\.222\.32\.246|117\.72\.39\.157|47\.243\.71\.210|cesapp\.goypzc\.cn)(?::\d+)?\/nb\/app, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Scripts/ddgksf2013/nbpro.ads.js, requires-body=true, max-size=-1, timeout=60
 # heat8：http-request 短路返回有 body 的假成功（比空 reject-200 可靠）
