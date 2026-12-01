@@ -1,12 +1,12 @@
-#!name=动卡空间·得力e+ 去广告 v5测
-#!desc=v5：注释 citicbank.cn/scene-info（测金额）；保留 ecitic.com scene-info + /adv + 得力 reject-dict
+#!name=动卡空间·得力e+ 去广告 v6
+#!desc=v6：无 scene 脚本（停日志）；citicbank scene 注释保留；ecitic rewrite+/adv+得力
 #!category=Ads
 
 [URL Rewrite]
 "^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
-# [测] citicbank 注释
+# [保留注释] citicbank 通配会拦金额，以后看情况再开
 # "^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.*" - reject
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* - reject
 ^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/) - reject-dict
@@ -18,7 +18,7 @@
 
 [Script]
 动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
-动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
+# 动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 # 动卡空间营销scene-citicbank = type=http-request, pattern=^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 
 [MITM]
