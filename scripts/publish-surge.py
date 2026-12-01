@@ -29,6 +29,7 @@ PUBLISH_FILES = [
     "Surge.conf",
     "README.md",
     "Icons.md",
+    "Surge/Conf/Spec/Surge-CN-Plus.conf",
 ]
 
 PUBLISH_MODULE_FILES = [
@@ -257,6 +258,19 @@ def validate_adblock(dest_root: Path) -> None:
     print(f"validate adblock-collection.module heat{score} ok")
 
 
+def sync_cn_plus_alias(src_root: Path) -> None:
+    """Keep legacy Surge-CN-Plus.conf byte-identical to Surge.conf."""
+    conf = src_root / "Surge.conf"
+    alias = src_root / "Surge/Conf/Spec/Surge-CN-Plus.conf"
+    if not conf.is_file():
+        return
+    alias.parent.mkdir(parents=True, exist_ok=True)
+    text = conf.read_text(encoding="utf-8")
+    if not alias.is_file() or alias.read_text(encoding="utf-8") != text:
+        alias.write_text(text, encoding="utf-8")
+        print("sync alias Surge/Conf/Spec/Surge-CN-Plus.conf <- Surge.conf")
+
+
 def merge_surge_conf(*, src: Path, dest: Path, preserved_text: str | None) -> None:
     if not src.is_file():
         if preserved_text:
@@ -337,6 +351,7 @@ def merge_surge_conf(*, src: Path, dest: Path, preserved_text: str | None) -> No
 
 
 def main() -> None:
+    sync_cn_plus_alias(SURGE_SRC)
     if not (SURGE_SRC / "Surge.conf").is_file():
         raise SystemExit(f"missing {SURGE_SRC / 'Surge.conf'}; run export + place conf first")
     if not (SURGE_SRC / "Rules").is_dir():
