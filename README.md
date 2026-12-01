@@ -80,7 +80,7 @@ https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Modules/ad
 
 对照 QingRex：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/皮皮虾去广告.sgmodule
 
-天气 / 地图请装本分支：`Modules/iringo-weather.sgmodule`、`Modules/iringo-maps.sgmodule`。其它 unlock / pingme 等仍可装。皮皮虾短模块一般不必再开（已并进上份大合集）。
+天气 / 地图已并进 **解锁合集**（`Modules/unlock-collection.module`）；短模块 `iringo-weather` / `iringo-maps` 可选。其它 unlock / pingme 等仍可装。皮皮虾短模块一般不必再开（已并进上份大合集）。
 
 `skip-proxy` / `always-real-ip` **只写在本分支 `Surge.conf`**。去广告/解锁合集已剥离这两项，勿再叠装 Fries `General.sgmodule` 或 `skip-proxy-collection`（会截断 + 费内存）。
 
