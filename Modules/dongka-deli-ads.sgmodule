@@ -1,6 +1,19 @@
-#!name=动卡空间·得力e+ 去广告 v2
-#!desc=2026-12-01：动卡 scene-info 用 URL Rewrite - reject-dict（与生效 /adv 同机制）；得力去掉狂跑脚本，只路径 reject。装上后强制更新并清缓存。
+#!name=动卡空间·得力e+ 去广告 v3
+#!desc=置顶 URL Rewrite - reject 拦 scene-info（与 /adv 完全同机制）。得力无脚本。大合集已含相同规则，一般不必单独装。
 #!category=Ads
+
+[URL Rewrite]
+"^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
+"^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
+^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.* - reject-dict
+^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/) - reject-dict
+^https?:\/\/h5api\.m\.taobao\.com\/h5\/mtop\.taobao\.baichuan\.smb\.get.* - reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.baichuan\.smb\.get.* - reject-dict
+
+[Map Local]
+^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Rule]
 DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching
@@ -10,31 +23,10 @@ DOMAIN-SUFFIX,takuad.com,REJECT,pre-matching
 DOMAIN-SUFFIX,toponad.com,REJECT,pre-matching
 DOMAIN-SUFFIX,toponadss.com,REJECT,pre-matching
 DOMAIN-SUFFIX,anythinktech.com,REJECT,pre-matching
-DOMAIN,adx-bj.anythinktech.com,REJECT,pre-matching
-DOMAIN,adx-cn.anythinktech.com,REJECT,pre-matching
-
-[URL Rewrite]
-# 动卡开屏 —— 与已验证生效的 /adv 同款（quoted + reject）
-"^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
-"^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.*" - reject-dict
-# 动卡营销 scene-info / DSP —— 必须走 URL Rewrite reject，不要只靠 Map Local data-type
-"^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.*" - reject-dict
-"^https?:\/\/m\.creditcard\.ecitic\.com\/.*\/scene-info\/.*" - reject-dict
-"^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d+\/init-config.*" - reject-dict
-# 得力：路径级，无脚本
-"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot|creative|home_title_ad).*" - reject-dict
-"^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot|home_title_ad).*" - reject-dict
-"^https?:\/\/h5api\.m\.taobao\.com\/h5\/mtop\.taobao\.baichuan\.smb\.get.*" - reject-dict
-"^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.baichuan\.smb\.get.*" - reject-dict
-
-[Map Local]
-# 兜底假成功（有 body，避免部分接口空 reject 狂重试）
-^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 动卡空间开屏广告 = type=http-response, pattern=^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj.js, requires-body=true, binary-body-mode=true, max-size=5242880, timeout=15
-# 得力：故意不挂 http-response 脚本，避免日志簿狂刷
+动卡空间营销scene = type=http-request, pattern=^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/dkkj-scene.js, timeout=10
 
 [MITM]
 hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, m.creditcard.citicbank.cn, v2-app.delicloud.com, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com, h5api.m.taobao.com, acs.m.taobao.com

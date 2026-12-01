@@ -1,5 +1,5 @@
-#!name=去广告合集（Surge）
-#!desc=heat16 重建合集 202609251715 · 强制更新本模块
+#!name=广告合集 · 动卡scene v3
+#!desc=2026-12-01 v3：动卡 scene-info 置顶 URL Rewrite - reject（同 /adv）；已移除得力狂跑脚本
 #!author=奶思[https://github.com/fmz200]
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdblockPlus.png
 #!category=奶思的模块
@@ -1804,6 +1804,13 @@ http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Tee
 # >>> merged from bilibili.sgmodule (unique only)
 
 [URL Rewrite]
+# >>> CRITICAL dongka/deli (pinned top, 2026-12-01 v3)
+"^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
+"^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
+^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.* - reject-dict
+^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/) - reject-dict
+
 # heat9：排除 log-api / api-access（空 reject-200 狂重试）；其它广告路径仍假空 200
 ^https?:\/\/(?!log-api\.)(?!api-access\.)[-\w]*\.pangolin-sdk-toutiao[-\w]*\.com\/.*(service|api|ad|sdk|batch|config).* - reject-200
 
@@ -5005,6 +5012,10 @@ http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoo
 # >>>>>>>>>>>>>>> 🟣 <<<<<<<<<<<<<<
 
 [Map Local]
+# >>> CRITICAL dongka scene-info (pinned top)
+^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
 # 微信公众号：兼容 :443 / http(s) / 无 query（对齐 QingRex；Egern 另有原生 map_locals）
 ^https?:\/\/mp\.weixin\.qq\.com(:\d+)?\/mp\/getappmsgad data-type=text data="{\"advertisement_num\":0,\"advertisement_info\":[]}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/mp\.weixin\.qq\.com(:\d+)?\/mp\/(cps_product_info|jsmonitor|masonryfeed|relatedarticle|relatedsearchword) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
