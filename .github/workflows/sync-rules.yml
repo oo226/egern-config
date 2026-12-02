@@ -149,6 +149,10 @@ jobs:
       - name: Re-apply NB ads fake-ok patches
         run: python3 scripts/apply-nb-ads-patch.py
 
+      # 每日合并后钉死动卡/得力开屏（勿 MITM 假回广点通；citicbank scene 保持注释）。
+      - name: Re-apply dongka/deli splash pins
+        run: python3 scripts/apply-dongka-deli-pin.py
+
       - name: Publish Egern adblock aliases + jsDelivr Map Local assets
         run: python3 scripts/finalize-egern-adblock.py
 
