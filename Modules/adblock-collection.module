@@ -1,5 +1,5 @@
 #!name=广告合集
-#!desc=更新：2026-12-02 09:48
+#!desc=更新：2026-12-02 12:03
 #!author=奶思[https://github.com/fmz200]
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdblockPlus.png
 #!category=奶思的模块
@@ -999,23 +999,20 @@ DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT,pre-matching # @keep
 DOMAIN,open.e.kuaishou.cn,REJECT,pre-matching # @keep
 DOMAIN,sdk.zhangyuyidong.cn,REJECT,pre-matching # @keep
 DOMAIN,v66-ad.ndcjl.com,REJECT,pre-matching # @keep
-# 得力e+ / 开屏 = 广点通 GDT（截图：pgdt.ugdtimg.com 下了 97KB 素材；sdkquic.e.qq.com HTTPS 仍通）
-DOMAIN-SUFFIX,gdt.qq.com,REJECT,pre-matching
-DOMAIN-SUFFIX,e.qq.com,REJECT,pre-matching
-DOMAIN-SUFFIX,ugdtimg.com,REJECT,pre-matching
-DOMAIN-SUFFIX,gdtimg.com,REJECT,pre-matching
-DOMAIN,pgdt.gtimg.cn,REJECT,pre-matching
-DOMAIN,pgdt.ugdtimg.com,REJECT,pre-matching
-DOMAIN,sdk.e.qq.com,REJECT,pre-matching
-DOMAIN,sdkquic.e.qq.com,REJECT,pre-matching
-DOMAIN-SUFFIX,tuia.cn,REJECT,pre-matching
-DOMAIN,s.tuia.cn,REJECT,pre-matching
-DOMAIN-SUFFIX,1rtb.net,REJECT,pre-matching
-DOMAIN,sdk.1rtb.net,REJECT,pre-matching
-DOMAIN,zlsdk.1rtb.net,REJECT,pre-matching
-DOMAIN,tk.statisticslinks.com,REJECT,pre-matching
-DOMAIN-SUFFIX,fancyapi.com,REJECT,pre-matching
-DOMAIN,api.shanghailingye.cn,REJECT,pre-matching
+# 得力e+ / 开屏秒跳：广点通勿硬 REJECT（会空等超时）；API 走 rewrite reject-200，素材 CDN DROP
+# gdt.qq.com / e.qq.com 不 DOMAIN-REJECT，交给下方 URL Rewrite 假空 200
+DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP,pre-matching
+DOMAIN-SUFFIX,gdtimg.com,REJECT-DROP,pre-matching
+DOMAIN,pgdt.gtimg.cn,REJECT-DROP,pre-matching
+DOMAIN,pgdt.ugdtimg.com,REJECT-DROP,pre-matching
+DOMAIN-SUFFIX,tuia.cn,REJECT-DROP,pre-matching
+DOMAIN,s.tuia.cn,REJECT-DROP,pre-matching
+DOMAIN-SUFFIX,1rtb.net,REJECT-DROP,pre-matching
+DOMAIN,sdk.1rtb.net,REJECT-DROP,pre-matching
+DOMAIN,zlsdk.1rtb.net,REJECT-DROP,pre-matching
+DOMAIN,tk.statisticslinks.com,REJECT-DROP,pre-matching
+DOMAIN-SUFFIX,fancyapi.com,REJECT-DROP,pre-matching
+DOMAIN,api.shanghailingye.cn,REJECT-DROP,pre-matching
 DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching # @keep
 
 DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep
@@ -1833,12 +1830,16 @@ http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Tee
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.* - reject-dict
-# 得力开屏：广点通素材/SDK（HTTPS 域名级 + rewrite 双保险）
-"^https?:\/\/.*\.gdt\.qq\.com\/" - reject
-"^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/" - reject
-"^https?:\/\/.*\.ugdtimg\.com\/" - reject
-"^https?:\/\/.*\.gdtimg\.com\/" - reject
-"^https?:\/\/pgdt\.gtimg\.cn\/" - reject
+# 得力开屏秒跳：广点通/优量汇 API 假空 200（勿用 - reject，否则 SDK 等到超时才进）
+"^https?:\/\/.*\.gdt\.qq\.com\/" - reject-200
+"^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/" - reject-200
+"^https?:\/\/mi\.gdt\.qq\.com\/" - reject-dict
+"^https?:\/\/(v2mi|v3|ipv4|win)\.gdt\.qq\.com\/" - reject-200
+"^https?:\/\/.*\.ugdtimg\.com\/" - reject-img
+"^https?:\/\/.*\.gdtimg\.com\/" - reject-img
+"^https?:\/\/pgdt\.gtimg\.cn\/" - reject-img
+"^https?:\/\/.*\.tuia\.cn\/" - reject-200
+"^https?:\/\/.*\.1rtb\.net\/" - reject-200
 # 得力：路径规则必须加引号（含 | 时否则解析失败）；补 disposal/banner|popup + homepage_config
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query" - reject-dict
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config" - reject-dict
