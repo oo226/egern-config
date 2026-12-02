@@ -107,6 +107,20 @@ ANTI_RETRY_MARKERS = (
     "hostname = %INSERT% -<ip-address>:0",
 )
 
+# Hand-tuned 动卡/得力 pins (apply-dongka-deli-pin.py). If sync factory drops any,
+# keep the existing surge-branch adblock instead of wiping a known-good state.
+REQUIRED_ADBLOCK_PIN_MARKERS = (
+    "# >>> CRITICAL dongka/deli (pinned top",
+    "# >>> CRITICAL deli disposal ads",
+    "# >>> CRITICAL dongka scene-info",
+    "# 得力e+ / 复原昨天秒进",
+    r"v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query",
+    r"ump-net-app\/ump-net-app\/adv",
+    "DOMAIN-SUFFIX,ugdtimg.com,REJECT",
+    "DOMAIN,sdkquic.e.qq.com,REJECT",
+    "DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep",
+)
+
 
 def _load_find_forbidden_active():
     spec = importlib.util.spec_from_file_location(
@@ -134,6 +148,10 @@ def heat_score(text: str) -> int:
 
 def has_anti_retry(text: str) -> bool:
     return all(m in text for m in ANTI_RETRY_MARKERS)
+
+
+def has_dongka_deli_pins(text: str) -> bool:
+    return all(m in text for m in REQUIRED_ADBLOCK_PIN_MARKERS)
 
 
 def read_text(path: Path) -> str | None:
@@ -189,6 +207,14 @@ def copy_file(rel: str, *, src_root: Path, dest_root: Path, preserved: dict[str,
             print(
                 f"preserve {rel} (surge heat{old_score} > sync heat{src_score})"
             )
+        # Prefer surge copy if sync lost 动卡/得力 pins but surge still has them.
+        if (
+            rel == "Modules/adblock-collection.module"
+            and has_dongka_deli_pins(preserved_text)
+            and not has_dongka_deli_pins(src_text)
+        ):
+            use_preserved = True
+            print(f"preserve {rel} (sync missing dongka/deli pins; kept surge)")
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     if use_preserved and preserved_text is not None:
@@ -249,13 +275,18 @@ def validate_adblock(dest_root: Path) -> None:
         raise SystemExit(
             "publish surge: adblock missing anti-retry markers: " + ", ".join(missing)
         )
+    pin_missing = [s for s in REQUIRED_ADBLOCK_PIN_MARKERS if s not in text]
+    if pin_missing:
+        raise SystemExit(
+            "publish surge: adblock missing dongka/deli pins: " + ", ".join(pin_missing)
+        )
     bad = find_forbidden_active(text)
     if bad:
         raise SystemExit(
             "publish surge: adblock still has active anti-heat rules: "
             + "; ".join(bad[:5])
         )
-    print(f"validate adblock-collection.module heat{score} ok")
+    print(f"validate adblock-collection.module heat{score} + dongka/deli pins ok")
 
 
 def sync_cn_plus_alias(src_root: Path) -> None:
