@@ -3,8 +3,10 @@
 
 merge:
   output: unlock-collection.module
+  priority_supplements:
+    - patches-iringo-weather
   primary_name: 解锁合集
-  primary_desc: "多源合并去重：链接解锁 + Spotify + VIP解锁 + 屏蔽更新（tf1：勿拒 xp.apple.com）"
+  primary_desc: "更新：2026-12-02 09:53"
   # 主配置 knobs：模块里不再写（避免叠装 / 改写用户 Surge·Egern 偏好）
   drop_general_keys:
     - skip-proxy
@@ -17,7 +19,7 @@ merge:
     - "# 类型: 模块 — 解锁/增强（链接解锁、Spotify、VIP解锁、屏蔽更新等）"
     - "# Do not edit manually. Updated by GitHub Actions after upstream sync."
     - "#"
-    - "# Sources: QingRex(可莉), chxm1023/ddm1023, Yu9191, miranquil, iEwha, ddgksf2013, WeiGiegie, liul0ng, local patches"
+    - "# Sources: (+ local) iringo-weather | QingRex(可莉), chxm1023/ddm1023, Yu9191, miranquil, iEwha, ddgksf2013, WeiGiegie, liul0ng, local patches"
     - "# Spotify VIP: spotify-unlock.sgmodule (Eevee，仅作合并输入，不单独发布)"
     - "# skip-proxy / always-real-ip：仅主配置；农行探针 Rule 在 patches-unlock"
     - ""
@@ -122,6 +124,12 @@ modules:
     role: supplement
     local: true
     note: "ddgksf2013 gist — 阿里云盘 VIP 倍速码率（替代 script.hub 链接）"
+
+  - name: patches-iringo-weather
+    cache: patches-iringo-weather.sgmodule
+    role: supplement
+    local: true
+    note: "本仓库 — WeatherKit 合入解锁合集；地图增强注释保留"
 
   - name: patches-unlock
     cache: patches-unlock.sgmodule
