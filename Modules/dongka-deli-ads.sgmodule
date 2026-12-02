@@ -1,33 +1,27 @@
 #!name=动卡空间·得力e+ 去广告
-#!desc=更新：2026-12-02 13:03 · 开屏闪退修复
+#!desc=更新：2026-12-02 13:07 · 复原昨天秒进
 #!category=Ads
 
 [URL Rewrite]
 "^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
 "^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/" - reject
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
-"^https?:\/\/.*\.gdt\.qq\.com\/" - reject-dict
-"^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/" - reject-dict
-"^https?:\/\/.*\.tuia\.cn\/" - reject-dict
-"^https?:\/\/.*\.1rtb\.net\/" - reject-dict
-"^https?:\/\/.*\.ugdtimg\.com\/" - reject-img
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query" - reject-dict
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config" - reject-dict
+"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/)" - reject-dict
 
 [Map Local]
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/.*\.gdt\.qq\.com\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/.*\.1rtb\.net\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Rule]
-DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP,pre-matching
-DOMAIN-SUFFIX,gdtimg.com,REJECT-DROP,pre-matching
-DOMAIN-SUFFIX,toponad.com,REJECT,pre-matching
-DOMAIN-SUFFIX,takuad.com,REJECT,pre-matching
-DOMAIN-SUFFIX,anythinktech.com,REJECT,pre-matching
+DOMAIN-SUFFIX,tuia.cn,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN,s.tuia.cn,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
 
 [MITM]
-hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, v2-app.delicloud.com, *.delicloud.com, *.gdt.qq.com, sdk.e.qq.com, sdkquic.e.qq.com, *.1rtb.net, *.tuia.cn, *.ugdtimg.com, *.gdtimg.com
+hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, v2-app.delicloud.com, *.delicloud.com
