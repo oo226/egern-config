@@ -1,25 +1,26 @@
-#!name=动卡空间·得力e+ 去广告 v8
-#!desc=v8：开屏 ump.szcdn/img rewrite（无脚本）；scene rewrite；citicbank 注释保留
+#!name=动卡空间·得力e+ 去广告
+#!desc=更新：2026-12-02 09:29
 #!category=Ads
 
 [URL Rewrite]
 "^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv" - reject
 "^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/" - reject
-^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/ - reject
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
-^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
-# [保留注释] citicbank 通配会拦金额
+# citicbank scene 注释保留（会拦金额）
 # "^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.*" - reject
-# ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* - reject
-^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/) - reject-dict
+"^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query" - reject-dict
+"^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config" - reject-dict
+"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/|homepage_config)" - reject-dict
 
 [Map Local]
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/.* data-type=text data=" " status-code=200
+^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
-[Script]
-# 动卡脚本全注释，避免日志刷屏
+[Rule]
+DOMAIN-SUFFIX,tuia.cn,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
 
 [MITM]
 hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, m.creditcard.citicbank.cn, v2-app.delicloud.com, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com

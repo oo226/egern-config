@@ -1,5 +1,5 @@
 #!name=广告合集
-#!desc=更新：2026-12-01 12:30
+#!desc=更新：2026-12-02 09:29
 #!author=奶思[https://github.com/fmz200]
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdblockPlus.png
 #!category=奶思的模块
@@ -1000,6 +1000,12 @@ DOMAIN,open.e.kuaishou.cn,REJECT,pre-matching # @keep
 DOMAIN,sdk.zhangyuyidong.cn,REJECT,pre-matching # @keep
 DOMAIN,v66-ad.ndcjl.com,REJECT,pre-matching # @keep
 # 得力e+ / 开屏 SDK
+# 得力/开屏三方广告（截图：tuia、ugdtimg 仍通）
+DOMAIN-SUFFIX,tuia.cn,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN,s.tuia.cn,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
 DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching # @keep
 
 DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep
@@ -1817,7 +1823,11 @@ http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Tee
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.* - reject-dict
-^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/) - reject-dict
+# 得力：路径规则必须加引号（含 | 时否则解析失败）；补 disposal/banner|popup + homepage_config
+"^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query" - reject-dict
+"^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config" - reject-dict
+"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/)" - reject-dict
+"^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot|home_title_ad|homepage_config)" - reject-dict
 
 # heat9：排除 log-api / api-access（空 reject-200 狂重试）；其它广告路径仍假空 200
 ^https?:\/\/(?!log-api\.)(?!api-access\.)[-\w]*\.pangolin-sdk-toutiao[-\w]*\.com\/.*(service|api|ad|sdk|batch|config).* - reject-200
@@ -3888,8 +3898,8 @@ hostname - reject
 ^https?:\/\/cesapp\.goypzc\.cn(:\d+)?\/nb\/telnet data-type=text data="Network OK" status-code=200 header="Content-Type:text/plain"
 
 # 得力e+ 混业务接口（不能整域 REJECT）→ MITM 路径级；含 v2-app；百川 SMB
-^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot|creative|home_title_ad) - reject-dict
-^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot|home_title_ad) - reject-dict
+"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|banner|popup|promo|advert|/ad/|/ads/|operate|marketing|placement|adslot|creative|home_title_ad|homepage_config)" - reject-dict
+"^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot|home_title_ad|homepage_config)" - reject-dict
 ^https?:\/\/h5api\.m\.taobao\.com\/h5\/mtop\.taobao\.baichuan\.smb\.get - reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.baichuan\.smb\.get - reject-dict
 # 动卡首页营销 / DSP（与生效中的 /adv 同款 Map Local 假成功）
@@ -5020,6 +5030,9 @@ http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoo
 # >>>>>>>>>>>>>>> 🟣 <<<<<<<<<<<<<<
 
 [Map Local]
+# >>> CRITICAL deli disposal ads
+^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # >>> CRITICAL dongka scene-info (pinned top)
 # [保留注释] citicbank Map Local
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
