@@ -1,5 +1,5 @@
 #!name=广告合集
-#!desc=更新：2026-12-02 12:25
+#!desc=更新：2026-12-02 13:00
 #!author=奶思[https://github.com/fmz200]
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdblockPlus.png
 #!category=奶思的模块
@@ -1004,20 +1004,20 @@ DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP,pre-matching
 DOMAIN-SUFFIX,gdtimg.com,REJECT-DROP,pre-matching
 DOMAIN,pgdt.gtimg.cn,REJECT-DROP,pre-matching
 DOMAIN,pgdt.ugdtimg.com,REJECT-DROP,pre-matching
-# tuia/1rtb/topon/anythink/taku：不 DOMAIN-REJECT，交给 Map Local 无填充 JSON
+# tuia/1rtb：走 rewrite/Map Local；topon/anythink/taku 保持 DOMAIN REJECT（勿假 JSON）
 DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching # @keep
 
 DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep
 DOMAIN-KEYWORD,delicloud-ad,REJECT,pre-matching # @keep
-# DOMAIN-SUFFIX,takuad.com,REJECT,pre-matching # @keep  # 开屏秒跳：改 Map Local 无填充，避免瀑布流超时
-# DOMAIN-SUFFIX,toponad.com,REJECT,pre-matching # @keep  # 开屏秒跳：改 Map Local 无填充，避免瀑布流超时
-# DOMAIN-SUFFIX,anythinktech.com,REJECT,pre-matching # @keep  # 开屏秒跳：改 Map Local 无填充，避免瀑布流超时
+DOMAIN-SUFFIX,takuad.com,REJECT,pre-matching # @keep
+DOMAIN-SUFFIX,toponad.com,REJECT,pre-matching # @keep
+DOMAIN-SUFFIX,anythinktech.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,hzzfcm.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,66mobi.com,REJECT,pre-matching # @keep
 DOMAIN-SUFFIX,adn-plus.com.cn,REJECT,pre-matching # @keep
 # NBPro 墨鱼版补充 SDK（ddgksf2013/NBProAds.conf）
-# DOMAIN,capsinfo.anythink.com,REJECT,pre-matching # @keep  # 开屏秒跳：改 Map Local 无填充，避免瀑布流超时
-# DOMAIN,showtime.anythink.com,REJECT,pre-matching # @keep  # 开屏秒跳：改 Map Local 无填充，避免瀑布流超时
+DOMAIN,capsinfo.anythink.com,REJECT,pre-matching # @keep
+DOMAIN,showtime.anythink.com,REJECT,pre-matching # @keep
 DOMAIN,api.bridgeoos.com,REJECT,pre-matching # @keep
 DOMAIN,pitk.birdgesdk.com,REJECT,pre-matching # @keep
 DOMAIN,aa.birdgesdk.com,REJECT,pre-matching # @keep
@@ -1822,12 +1822,11 @@ http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Tee
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.* - reject-dict
-# 得力开屏秒跳 v2：竞价/聚合返回空 JSON（reject-dict），SDK 立即 no-fill；勿硬 reject/空 200
+# 得力开屏秒跳 v3：GDT/竞价假空 {}（reject-dict）；TopOn/AnyThink 恢复 DOMAIN REJECT（假 JSON 会崩）
 "^https?:\/\/.*\.gdt\.qq\.com\/" - reject-dict
 "^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/" - reject-dict
 "^https?:\/\/.*\.tuia\.cn\/" - reject-dict
 "^https?:\/\/.*\.1rtb\.net\/" - reject-dict
-"^https?:\/\/.*\.(toponad|takuad|anythinktech)\.com\/" - reject-dict
 "^https?:\/\/.*\.ugdtimg\.com\/" - reject-img
 "^https?:\/\/.*\.gdtimg\.com\/" - reject-img
 "^https?:\/\/pgdt\.gtimg\.cn\/" - reject-img
@@ -5042,13 +5041,11 @@ http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoo
 # >>> CRITICAL deli disposal ads
 ^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-# >>> CRITICAL deli/GDT/聚合 开屏无填充（立即回调，避免瀑布流空等）
-^https?:\/\/.*\.gdt\.qq\.com\/.* data-type=text data="{\"ret\":0,\"code\":0,\"data\":[],\"list\":[],\"ads\":[],\"msg\":\"ok\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/.* data-type=text data="{\"ret\":0,\"code\":0,\"data\":[],\"list\":[],\"ads\":[],\"msg\":\"ok\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/.*\.1rtb\.net\/.* data-type=text data="{\"ret\":0,\"code\":0,\"data\":[],\"list\":[],\"ads\":[],\"msg\":\"ok\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/.*\.tuia\.cn\/.* data-type=text data="{\"ret\":0,\"code\":0,\"data\":[],\"list\":[],\"ads\":[],\"msg\":\"ok\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/.*\.(toponad|takuad|anythinktech)\.com\/.* data-type=text data="{\"ret\":0,\"code\":0,\"data\":[],\"list\":[],\"ads\":[],\"msg\":\"ok\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(capsinfo|showtime)\.anythink\.com\/.* data-type=text data="{\"ret\":0,\"code\":0,\"data\":[],\"list\":[],\"ads\":[],\"msg\":\"ok\"}" status-code=200 header="Content-Type:application/json"
+# >>> CRITICAL deli/GDT 开屏无填充（data 必须是对象 {}；数组 [] 会崩 AnyThink）
+^https?:\/\/.*\.gdt\.qq\.com\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/.*\.1rtb\.net\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/.*\.tuia\.cn\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # >>> CRITICAL dongka scene-info (pinned top)
 # [保留注释] citicbank Map Local
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
