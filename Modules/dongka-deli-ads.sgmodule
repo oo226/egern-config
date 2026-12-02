@@ -1,5 +1,5 @@
 #!name=动卡空间·得力e+ 去广告
-#!desc=更新：2026-12-02 09:29
+#!desc=更新：2026-12-02 09:48
 #!category=Ads
 
 [URL Rewrite]
@@ -8,6 +8,12 @@
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 # citicbank scene 注释保留（会拦金额）
 # "^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.*" - reject
+# 得力开屏 = 广点通
+"^https?:\/\/.*\.gdt\.qq\.com\/" - reject
+"^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/" - reject
+"^https?:\/\/.*\.ugdtimg\.com\/" - reject
+"^https?:\/\/.*\.gdtimg\.com\/" - reject
+"^https?:\/\/pgdt\.gtimg\.cn\/" - reject
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query" - reject-dict
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config" - reject-dict
 "^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/|homepage_config)" - reject-dict
@@ -18,9 +24,16 @@
 ^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Rule]
-DOMAIN-SUFFIX,tuia.cn,REJECT
-DOMAIN-SUFFIX,ugdtimg.com,REJECT
-DOMAIN,sdkquic.e.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT,pre-matching
+DOMAIN-SUFFIX,e.qq.com,REJECT,pre-matching
+DOMAIN-SUFFIX,ugdtimg.com,REJECT,pre-matching
+DOMAIN-SUFFIX,gdtimg.com,REJECT,pre-matching
+DOMAIN,pgdt.gtimg.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,tuia.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,1rtb.net,REJECT,pre-matching
+DOMAIN,tk.statisticslinks.com,REJECT,pre-matching
+DOMAIN-SUFFIX,fancyapi.com,REJECT,pre-matching
+DOMAIN,api.shanghailingye.cn,REJECT,pre-matching
 
 [MITM]
-hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, m.creditcard.citicbank.cn, v2-app.delicloud.com, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com
+hostname = %APPEND% ump.szcdn.creditcard.ecitic.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, m.creditcard.citicbank.cn, v2-app.delicloud.com, qt-api.delicloud.com, h5.delicloud.com, api.delicloud.com, *.delicloud.com, *.gdt.qq.com, *.ugdtimg.com, *.gdtimg.com, sdk.e.qq.com, sdkquic.e.qq.com, pgdt.gtimg.cn
