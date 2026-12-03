@@ -32,7 +32,6 @@ DOMAIN,pgdt.gtimg.cn,REJECT-DROP,pre-matching
 DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching # @keep
 DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep
 DOMAIN-KEYWORD,delicloud-ad,REJECT,pre-matching # @keep
-
 # heat5：字节埋点硬 REJECT 会立刻重试（最近请求一直跳）。
 # 先 DIRECT，交给 Map Local / Script 有 body 假成功（勿用空 reject-200）。
 # i-lq / is-lq snssdk settings 放行真实配置，不要假空包。
