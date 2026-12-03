@@ -1,5 +1,5 @@
 #!name=动卡空间·得力e+ 去广告
-#!desc=更新：2026-12-02 13:07 · 复原昨天秒进
+#!desc=更新：2026-12-03 21:29 · 得力恢复主页按钮
 #!category=Ads
 
 [URL Rewrite]
@@ -7,13 +7,11 @@
 "^https?:\/\/ump\.szcdn\.creditcard\.ecitic\.com\/ump\/img\/" - reject
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query" - reject-dict
-"^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config" - reject-dict
-"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/)" - reject-dict
+"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|home_title_ad|adslot|creative|/ad/|/ads/)" - reject-dict
 
 [Map Local]
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Rule]
 DOMAIN-SUFFIX,tuia.cn,REJECT

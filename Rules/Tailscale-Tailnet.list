@@ -1,4 +1,5 @@
-# Tailscale 数据面（CGNAT / ULA）→ 策略挂 🛰️ Tailnet
-# MagicDNS 个人后缀（xxx.ts.net）留主配置 DOMAIN-SUFFIX
+# Tailscale 数据面 → 策略挂 🛰️ Tailnet
+# 含 MagicDNS（*.ts.net）+ CGNAT/ULA；控制面域名见 Tailscale-Controlplane.list（DIRECT）
+DOMAIN-SUFFIX,ts.net
 IP-CIDR,100.64.0.0/10
 IP-CIDR6,fd7a:115c:a1e0::/48
