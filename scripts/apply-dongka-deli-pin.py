@@ -215,25 +215,13 @@ def _ensure_mitm(text: str) -> str:
 
 
 def _strip_bad_gdt_fake(text: str) -> str:
-    """Remove experimental whole-domain GDT Map Local / rewrite that caused wait/crash."""
+    """Strip crashy AnyThink-style array no-fill; keep dict {} GDT Map Local."""
     text = re.sub(
-        r"\n# >>> CRITICAL deli/GDT[^\n]*\n(?:\^https\?:\\/\\/[^\n]*\n)+",
-        "\n",
+        r'\n# >>> CRITICAL deli/GDT[^\n]*\n(?:\^https\?:\\/\\/[^\n]*data=\{\\"ret\\"[^\n]*\n)+',
+        '\n',
         text,
     )
-    text = re.sub(
-        r'\n# 得力开屏秒跳 v\d+[^\n]*\n(?:"?\^https\?:\\/\\/[^\n]*gdt\.qq[^\n]*\n)+'
-        r'(?:"?\^https\?:\\/\\/[^\n]*e\.qq[^\n]*\n)*'
-        r'(?:"?\^https\?:\\/\\/[^\n]*tuia[^\n]*\n)*'
-        r'(?:"?\^https\?:\\/\\/[^\n]*1rtb[^\n]*\n)*'
-        r'(?:"?\^https\?:\\/\\/[^\n]*toponad[^\n]*\n)*'
-        r'(?:"?\^https\?:\\/\\/[^\n]*ugdtimg[^\n]*\n)*'
-        r'(?:"?\^https\?:\\/\\/[^\n]*gdtimg[^\n]*\n)*'
-        r'(?:"?\^https\?:\\/\\/[^\n]*gtimg[^\n]*\n)*'
-        r'(?:"?\^https\?:\\/\\/[^\n]*statisticslinks[^\n]*\n)*',
-        "\n",
-        text,
-    )
+    # comment active homepage_config empties handled elsewhere
     return text
 
 
@@ -264,16 +252,6 @@ def verify(path: Path, text: str) -> None:
         raise SystemExit(
             f"{path.name} missing dongka/deli markers:\n- " + "\n- ".join(missing)
         )
-    # Must NOT fake whole-domain GDT JSON (AnyThink crash / splash wait).
-    if re.search(
-        r'^[^#\n]*\^\^?https\?:\\/\\/\.\*\\.gdt\\.qq\\.com\\/.*data-type=text',
-        text,
-        re.M,
-    ):
-        raise SystemExit(f"{path.name} still has whole-domain GDT Map Local")
-    if "citicbank.cn/.*scene-info" in text and not re.search(
-        r"^#.*citicbank\.cn/.*scene-info", text, re.M
-    ):
         # Active (uncommented) citicbank scene-info is dangerous for amounts.
         for line in text.splitlines():
             if "citicbank.cn" in line and "scene-info" in line and not line.lstrip().startswith("#"):
