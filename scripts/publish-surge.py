@@ -116,8 +116,8 @@ REQUIRED_ADBLOCK_PIN_MARKERS = (
     "# 得力e+：素材 CDN 硬拒",
     r"v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query",
     r"ump-net-app\/ump-net-app\/adv",
-    "DOMAIN-SUFFIX,ugdtimg.com,REJECT",
-    "DOMAIN,sdkquic.e.qq.com,REJECT",
+    "DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP",
+    "gdt.qq.com",  # GDT fake-empty pin
     "DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep",
 )
 

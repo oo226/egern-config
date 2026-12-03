@@ -6,7 +6,7 @@ hand-tuned dongka/deli pins. Wire after apply-nb-ads-patch.py so every sync
 run re-applies the known-good state:
 
 - 动卡：ecitic scene-info / ump adv（citicbank 通配保持注释，避免拦金额）
-- 得力：只假空 disposal/开屏路径（勿空 homepage_config）；素材 CDN REJECT；勿 MITM 假回广点通
+- 得力：假空 disposal/GDT/tuia/开屏（勿空 homepage_config）；素材 CDN REJECT-DROP；GDT 用 {} 秒回
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ REQUIRED_MARKERS = (
     r"ump-net-app\/ump-net-app\/adv",
     r"m\.creditcard\.ecitic\.com",
     "DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP",
-    "DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP",
+    "gdt.qq.com",
     "DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep",
 )
 
