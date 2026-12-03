@@ -6,7 +6,7 @@ hand-tuned dongka/deli pins. Wire after apply-nb-ads-patch.py so every sync
 run re-applies the known-good state:
 
 - 动卡：ecitic scene-info / ump adv（citicbank 通配保持注释，避免拦金额）
-- 得力：只假空自家 disposal/homepage_config；素材 CDN REJECT；勿 MITM 假回广点通
+- 得力：只假空 disposal/开屏路径（勿空 homepage_config）；素材 CDN REJECT；勿 MITM 假回广点通
 """
 
 from __future__ import annotations
@@ -32,7 +32,6 @@ REQUIRED_MARKERS = (
     MARKER_MAP_DONGKA,
     MARKER_RULE_DELI,
     r"v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query",
-    r"v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config",
     r"ump-net-app\/ump-net-app\/adv",
     r"m\.creditcard\.ecitic\.com",
     "DOMAIN-SUFFIX,ugdtimg.com,REJECT",
@@ -53,7 +52,7 @@ DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep
 DOMAIN-KEYWORD,delicloud-ad,REJECT,pre-matching # @keep
 """
 
-REWRITE_BLOCK = r"""# >>> CRITICAL dongka/deli (pinned top, 2026-12-02 pin)
+REWRITE_BLOCK = r"""# >>> CRITICAL dongka/deli (pinned top, 2026-12-03 pin)
 # [保留注释] citicbank scene-info 通配会拦金额，以后再开
 # "^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.*" - reject
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* - reject
@@ -66,16 +65,14 @@ REWRITE_BLOCK = r"""# >>> CRITICAL dongka/deli (pinned top, 2026-12-02 pin)
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.* - reject-dict
-# 得力：只假空自家接口（昨天秒进靠这个）；广点通整域假回已撤
+# 得力：只空开屏/投放；勿空 homepage_config（会吃主页按钮）；勿 MITM 假回广点通
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query" - reject-dict
-"^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config" - reject-dict
-"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|banner|popup|promo|advert|operate|marketing|placement|adslot|creative|home_title_ad|/ad/|/ads/)" - reject-dict
-"^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|banner|popup|advert|/ad/|operate|marketing|placement|adslot|home_title_ad|homepage_config)" - reject-dict
+"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|home_title_ad|adslot|creative|/ad/|/ads/)" - reject-dict
+"^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|home_title_ad|adslot|/ad/|/ads/)" - reject-dict
 """
 
-MAP_LOCAL_BLOCK = r"""# >>> CRITICAL deli disposal ads
+MAP_LOCAL_BLOCK = r"""# >>> CRITICAL deli disposal ads（勿 Map Local homepage_config，会吃主页按钮）
 ^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/product\/homepage_config.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # >>> CRITICAL dongka scene-info (pinned top)
 # [保留注释] citicbank Map Local
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -234,6 +231,13 @@ def _strip_bad_gdt_fake(text: str) -> str:
 
 def patch_module_text(text: str) -> str:
     text = _strip_bad_gdt_fake(text)
+    # Never keep active homepage_config empties (kills home buttons).
+    text = "\n".join(
+        ("# " + line + "  # 勿空：主页按钮") if (
+            "homepage_config" in line and "reject" in line and not line.lstrip().startswith("#")
+        ) else line
+        for line in text.splitlines()
+    ) + ("\n" if text.endswith("\n") else "")
     text = _ensure_rule_block(text)
     text = _ensure_rewrite_block(text)
     text = _ensure_map_local_block(text)
@@ -242,6 +246,11 @@ def patch_module_text(text: str) -> str:
 
 
 def verify(path: Path, text: str) -> None:
+    for line in text.splitlines():
+        if "homepage_config" in line and "reject" in line and not line.lstrip().startswith("#"):
+            raise SystemExit(f"{path.name} still empties homepage_config (kills home buttons)")
+        if "homepage_config" in line and "data-type=text" in line and not line.lstrip().startswith("#"):
+            raise SystemExit(f"{path.name} still Map Locals homepage_config")
     missing = [m for m in REQUIRED_MARKERS if m not in text]
     if missing:
         raise SystemExit(
