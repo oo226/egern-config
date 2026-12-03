@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T20:14:38Z",
+  "generated_at": "2026-12-03T01:20:45Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -17,7 +17,7 @@
       "name": "按需开启",
       "icon": "🔧",
       "usage_tier": "optional",
-      "count": 1709
+      "count": 1710
     }
   ],
   "quick_start": [
@@ -180,16 +180,31 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "426c541",
-      "subject": "Merge: restore Tesla into Direct-Priority for Surge publish Co-authored-by: ShiT <oo226@users.noreply.github.com>",
-      "date": "2026-12-01"
+      "hash": "1a2b51b",
+      "subject": "Merge: 钉死动卡/得力开屏防覆盖",
+      "date": "2026-12-02"
     },
     "summary": [
-      "国内直连 134018 条"
+      "国内直连 134918 条"
     ],
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "83e4a6a",
+      "subject": "fix(main): 解锁合集与 sync 对齐（WeatherKit 固定合入）",
+      "date": "2026-12-02"
+    },
+    {
+      "hash": "822e7a5",
+      "subject": "fix(main): 恢复解锁合集 WeatherKit（sync 发布误覆盖）",
+      "date": "2026-12-02"
+    },
+    {
+      "hash": "fb13924",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-12-01"
+    },
     {
       "hash": "de4ba7f",
       "subject": "Merge: 解锁合集清理（放弃地图）",
@@ -214,25 +229,10 @@
       "hash": "030b6bd",
       "subject": "Merge: Maps re-enable for pre-27.2",
       "date": "2026-12-01"
-    },
-    {
-      "hash": "c531e7e",
-      "subject": "fix(unlock): 27.01 恢复 Maps 脚本（证书固定自 27.2）",
-      "date": "2026-12-01"
-    },
-    {
-      "hash": "c6bdf05",
-      "subject": "Merge: 地图脚本暂注释",
-      "date": "2026-12-01"
-    },
-    {
-      "hash": "1391f16",
-      "subject": "fix(unlock): 地图脚本暂注释（证书固定 MITM 失效）",
-      "date": "2026-12-01"
     }
   ],
   "local_health": {
-    "checked": 1640,
+    "checked": 1641,
     "fail": 0,
     "broken_ids": []
   },
@@ -261,7 +261,7 @@
       "id": "upstream",
       "name": "上游单条",
       "icon": "📚",
-      "count": 1542
+      "count": 1543
     },
     {
       "id": "routing",
@@ -300,12 +300,12 @@
     {
       "id": "surge",
       "name": "Surge",
-      "count": 1514
+      "count": 1515
     },
     {
       "id": "egern",
       "name": "Egern",
-      "count": 1514
+      "count": 1515
     },
     {
       "id": "loon",
@@ -409,7 +409,7 @@
     {
       "id": "local",
       "name": "本仓补丁",
-      "count": 18,
+      "count": 19,
       "clients": [
         "surge",
         "egern"
@@ -52539,6 +52539,40 @@
       "health": "ok"
     },
     {
+      "id": "up-patches-iringo-weather",
+      "kind": "module",
+      "category": "upstream",
+      "group": "本仓补丁",
+      "name": "iRingo WeatherKit（合集补丁） · patches-iringo-weather.sgmodule",
+      "desc": "WeatherKit 解锁；地图增强已注释（证书固定）",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/patches-iringo-weather.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/patches-iringo-weather.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Fpatches-iringo-weather.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "local",
+        "Surge",
+        "Egern",
+        "本仓发布"
+      ],
+      "upstream": true,
+      "author": "local",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-patches-iringo-weather",
+      "health": "ok"
+    },
+    {
       "id": "up-patches-pipixia",
       "kind": "module",
       "category": "upstream",
@@ -52897,7 +52931,7 @@
       "category": "upstream",
       "group": "本仓补丁",
       "name": "解锁合集 · unlock-collection.module",
-      "desc": "多源合并去重：链接解锁 + Spotify + VIP解锁 + 屏蔽更新（tf1：勿拒 xp.apple.com） ⚠️ 体积大易抬内存，建议改挑单条自组。",
+      "desc": "更新：2026-12-02 09:53 ⚠️ 体积大易抬内存，建议改挑单条自组。",
       "icon": "",
       "homepage": "",
       "path": "Modules/unlock-collection.module",
@@ -52933,7 +52967,7 @@
       "category": "upstream",
       "group": "本仓补丁",
       "name": "解锁合集 · unlock-primary.sgmodule",
-      "desc": "多源合并去重：跳过代理检测 + 链接解锁 + Spotify + VIP解锁 + 屏蔽更新（Actions 每日同步）",
+      "desc": "更新：2026-12-02 09:53",
       "icon": "",
       "homepage": "",
       "path": "Modules/unlock-primary.sgmodule",
@@ -57092,5 +57126,5 @@
       "health": "ok"
     }
   ],
-  "total": 1751
+  "total": 1752
 }
