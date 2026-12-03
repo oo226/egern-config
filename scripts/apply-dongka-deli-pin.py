@@ -34,19 +34,16 @@ REQUIRED_MARKERS = (
     r"v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query",
     r"ump-net-app\/ump-net-app\/adv",
     r"m\.creditcard\.ecitic\.com",
-    "DOMAIN-SUFFIX,ugdtimg.com,REJECT",
-    "DOMAIN,sdkquic.e.qq.com,REJECT",
+    "DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP",
+    "DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP",
     "DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep",
 )
 
-RULE_BLOCK = """# 得力e+ / 复原昨天秒进：只拦素材 CDN + 自家配置；勿 MITM 假回广点通（会空等/崩）
-DOMAIN-SUFFIX,tuia.cn,REJECT
-DOMAIN-SUFFIX,ugdtimg.com,REJECT
-DOMAIN-SUFFIX,gdtimg.com,REJECT
-DOMAIN,s.tuia.cn,REJECT
-DOMAIN,pgdt.ugdtimg.com,REJECT
-DOMAIN,pgdt.gtimg.cn,REJECT
-DOMAIN,sdkquic.e.qq.com,REJECT
+RULE_BLOCK = """# 得力e+：素材 CDN 硬拒；GDT/tuia API 勿 DOMAIN-REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT-DROP,pre-matching
+DOMAIN-SUFFIX,gdtimg.com,REJECT-DROP,pre-matching
+DOMAIN,pgdt.ugdtimg.com,REJECT-DROP,pre-matching
+DOMAIN,pgdt.gtimg.cn,REJECT-DROP,pre-matching
 DOMAIN-KEYWORD,delicloud-operate-manager,REJECT,pre-matching # @keep
 DOMAIN-KEYWORD,delicloud-operate,REJECT,pre-matching # @keep
 DOMAIN-KEYWORD,delicloud-ad,REJECT,pre-matching # @keep
@@ -65,14 +62,21 @@ REWRITE_BLOCK = r"""# >>> CRITICAL dongka/deli (pinned top, 2026-12-03 pin)
 "^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.*" - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/.*scene-info.* - reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/dkkj-gateway-h5\/.*scene-info.* - reject-dict
-# 得力：只空开屏/投放；勿空 homepage_config（会吃主页按钮）；勿 MITM 假回广点通
+# 得力：GDT/tuia API 假空 {}；disposal 空；勿空 homepage_config
+"^https?:\/\/.*\.gdt\.qq\.com\/" - reject-dict
+"^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/" - reject-dict
+"^https?:\/\/.*\.tuia\.cn\/" - reject-dict
 "^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query" - reject-dict
-"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|home_title_ad|adslot|creative|/ad/|/ads/)" - reject-dict
-"^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|home_title_ad|adslot|/ad/|/ads/)" - reject-dict
+"^https?:\/\/v2-app\.delicloud\.com\/api\/v[23]\.[0-9]+\/org\/nt\/shouldEnterGuideFlow" - reject-dict
+"^https?:\/\/(v2-app|qt-api|h5|api)\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|home_title_ad|adslot|creative|/ad/|/ads/|shouldEnterGuideFlow)" - reject-dict
+"^https?:\/\/[^/]*\.delicloud\.com\/.*(splash|startup|launch|open[Ss]creen|welcome|home_title_ad|adslot|/ad/|/ads/|shouldEnterGuideFlow)" - reject-dict
 """
 
 MAP_LOCAL_BLOCK = r"""# >>> CRITICAL deli disposal ads（勿 Map Local homepage_config，会吃主页按钮）
 ^https?:\/\/v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/v2-app\.delicloud\.com\/api\/v[23]\.[0-9]+\/org\/nt\/shouldEnterGuideFlow.* data-type=text data="{\\"code\\":0,\\"data\\":false}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/.*\.gdt\.qq\.com\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(sdk|sdkquic)\.e\.qq\.com\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # >>> CRITICAL dongka scene-info (pinned top)
 # [保留注释] citicbank Map Local
 # ^https?:\/\/m\.creditcard\.citicbank\.cn\/.*scene-info.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -84,6 +88,10 @@ MAP_LOCAL_BLOCK = r"""# >>> CRITICAL deli disposal ads（勿 Map Local homepage_
 MITM_HOSTS = (
     "v2-app.delicloud.com",
     "*.delicloud.com",
+    "*.gdt.qq.com",
+    "sdk.e.qq.com",
+    "sdkquic.e.qq.com",
+    "*.tuia.cn",
     "m.creditcard.ecitic.com",
     "ump.sz.creditcard.ecitic.com",
     "ump.szcdn.creditcard.ecitic.com",
