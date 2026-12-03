@@ -113,7 +113,7 @@ REQUIRED_ADBLOCK_PIN_MARKERS = (
     "# >>> CRITICAL dongka/deli (pinned top",
     "# >>> CRITICAL deli disposal ads",
     "# >>> CRITICAL dongka scene-info",
-    "# 得力e+ / 复原昨天秒进",
+    "# 得力e+：素材 CDN 硬拒",
     r"v2-app\.delicloud\.com\/api\/v3\.0\/disposal\/(banner|popup)\/query",
     r"ump-net-app\/ump-net-app\/adv",
     "DOMAIN-SUFFIX,ugdtimg.com,REJECT",

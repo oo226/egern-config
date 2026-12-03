@@ -24,7 +24,7 @@ ADBLOCK_FILES = (
 MARKER_REWRITE = "# >>> CRITICAL dongka/deli (pinned top"
 MARKER_MAP_DELI = "# >>> CRITICAL deli disposal ads"
 MARKER_MAP_DONGKA = "# >>> CRITICAL dongka scene-info"
-MARKER_RULE_DELI = "# 得力e+ / 复原昨天秒进"
+MARKER_RULE_DELI = "# 得力e+：素材 CDN 硬拒"
 
 REQUIRED_MARKERS = (
     MARKER_REWRITE,
