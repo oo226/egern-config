@@ -4,11 +4,11 @@
 #
 # Sources:
 #   Repcz-AI     — Repcz/Tool — AI.yaml (61 entries)
-#   VPSDance     — VPSDance/ai-proxy-rules — egern/all.yaml (388 entries)
+#   VPSDance     — VPSDance/ai-proxy-rules — egern/all.yaml (395 entries)
 #   Sukka-ai     — Sukka ruleset.skk.moe — non_ip/ai.conf (60 entries)
 #   local        — oo226/egern-config — AI-supplement.yaml (94 entries)
 # Overlap removed: 142
-# Total unique entries: 461
+# Total unique entries: 468
 
 no_resolve: true
 domain_set:
@@ -16,10 +16,10 @@ domain_set:
   - accountcapabilities-pa.googleapis.com
   - ai.developer.meta.com
   - ai.google.dev
-  - ai.meta.com
+  - ai.youdao.com
+  - aicloud-fe.ydstatic.com
   - aicode.googleapis.com
   - aida.googleapis.com
-  - aidemos.meta.com
   - aisandbox-pa.googleapis.com
   - alkalicore-pa.clients6.google.com
   - alkalimakersuite-pa.clients6.google.com
@@ -114,6 +114,7 @@ domain_set:
   - openaiassets.blob.core.windows.net
   - openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
   - openaicomproductionae4b.blob.core.windows.net
+  - openapi.youdao.com
   - openrouter.ai
   - people-pa.googleapis.com
   - platform.openai.com
@@ -123,6 +124,8 @@ domain_set:
   - production-copilot-host-westus.webpubsub.azure.com
   - production-openaicom-storage.azureedge.net
   - q-developer-integration.us-east-1.api.aws
+  - qanything.ai
+  - qanything.youdao.com
   - qianfan.baidubce.com
   - qodercn-jb.oss-cn-hangzhou.aliyuncs.com
   - robinfrontend-pa.googleapis.com
@@ -135,6 +138,7 @@ domain_set:
   - storage.googleapis.com
   - subscriptionsfirstparty-pa.googleapis.com
   - sydney.bing.com
+  - tokenplan.youdao.com
   - webchannel-alkalimakersuite-pa.clients6.google.com
   - www.googleapis.com
   - yiyan.baidu.com
@@ -143,9 +147,11 @@ domain_suffix_set:
   - ai.cloudflare.com
   - ai.com
   - ai.google.dev
+  - ai.meta.com
   - ai.studio
   - aicode.googleapis.com
   - aida.googleapis.com
+  - aidemos.meta.com
   - aisandbox-pa.googleapis.com
   - aistudio.google.com
   - algolia.net
@@ -445,6 +451,7 @@ domain_suffix_set:
   - udio.com
   - v0.app
   - v0.dev
+  - vibes.ai
   - volcengine.com
   - windsurf.build
   - windsurf.com

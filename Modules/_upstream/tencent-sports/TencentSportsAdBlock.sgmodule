@@ -4,14 +4,14 @@
 #!arguments-desc=1. 底部会员：0=彻底去掉底部会员栏，底栏精简为4栏（默认）；1=保留会员栏并锁死默认简洁图标（同时清理会员页拍脸弹窗与底部常驻上滑条）。切换此项后请连续划掉后台重启两次腾讯体育生效。\n2. 推荐服务（个人中心底部）：0=全部保留（默认）；1=仅去除「体育商城」；2=整块全部去除。
 
 [MITM]
-hostname = %APPEND%,app.sports.qq.com,config.ab.qq.com,shequ.sports.qq.com,film.video.qq.com,sports.qq.com,matchweb.sports.qq.com,*.l.qq.com
+hostname = %INSERT% -fairplay.l.qq.com, app.sports.qq.com, config.ab.qq.com, shequ.sports.qq.com, film.video.qq.com, sports.qq.com, matchweb.sports.qq.com, *.l.qq.com
 
 [Map Local]
-# 视频贴片广告请求（lives.l.qq.com 等）本地返回空响应：广告 SDK 立即得到“无广告”，播放器不再等待约 8 秒超时
-^https?:\/\/[^\/]+\.l\.qq\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 视频贴片广告请求（lives.l.qq.com 等）本地返回空响应：广告 SDK 立即得到“无广告”，播放器不再等待约 8 秒超时；fairplay.l.qq.com 是 VIP 视频的播放授权，不拦
+^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-TencentSportsABGuard = type=http-request,pattern=^https?:\/\/config\.ab\.qq\.com\/tab\/GetTab(?:RemoteConfig|Toggle)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/TencentSports-Surge/main/TencentSportsFloatBlock.js?v=20261201c,script-update-interval=21600,timeout=5
+TencentSportsABGuard = type=http-request,pattern=^https?:\/\/config\.ab\.qq\.com\/tab\/GetTab(?:RemoteConfig|Toggle)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/TencentSports-Surge/main/TencentSportsFloatBlock.js?v=20261201c,script-update-interval=21600,timeout=5,engine=jsc
 
 TencentSportsAdBlock = type=http-response,pattern=^https?:\/\/(?:app\.sports\.qq\.com\/(?:init\/config|user\/homePageV2|feeds\/(?:home|list)|m\/matchAfter\/stats|match\/adBanner)|shequ\.sports\.qq\.com\/topic\/detail|film\.video\.qq\.com\/x\/sports-vip-channel\/)(?:\?.*)?$,requires-body=1,max-size=2097152,argument="vip_tab={{{底部会员}}}&rec_service={{{推荐服务}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/TencentSports-Surge/main/TencentSportsAdBlock.js?v=20261201b,script-update-interval=21600,timeout=10
 
