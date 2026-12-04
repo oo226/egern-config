@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T01:20:45Z",
+  "generated_at": "2026-12-04T03:57:20Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -180,16 +180,21 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "1a2b51b",
-      "subject": "Merge: 钉死动卡/得力开屏防覆盖",
-      "date": "2026-12-02"
+      "hash": "354cc07",
+      "subject": "Merge: 得力钉死标记对齐，防明日还原误判",
+      "date": "2026-12-03"
     },
     "summary": [
-      "国内直连 134918 条"
+      "国内直连 134941 条"
     ],
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "22214ed",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-12-03"
+    },
     {
       "hash": "83e4a6a",
       "subject": "fix(main): 解锁合集与 sync 对齐（WeatherKit 固定合入）",
@@ -223,11 +228,6 @@
     {
       "hash": "2c6ba69",
       "subject": "fix(unlock): 地图改 Rewrite→mapkit.pages.dev 诊断",
-      "date": "2026-12-01"
-    },
-    {
-      "hash": "030b6bd",
-      "subject": "Merge: Maps re-enable for pre-27.2",
       "date": "2026-12-01"
     }
   ],
