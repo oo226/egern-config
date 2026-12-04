@@ -1,5 +1,0 @@
-# Tailscale 数据面 → 策略挂 🛰️ Tailnet
-# *.ts.net 须配合 Surge.conf [Host]：*.ts.net = server:system
-DOMAIN-SUFFIX,ts.net
-IP-CIDR,100.64.0.0/10
-IP-CIDR6,fd7a:115c:a1e0::/48

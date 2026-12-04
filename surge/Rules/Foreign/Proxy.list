@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Foreign/Proxy.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 17452
+# Total entries: 17453
 
 DOMAIN,api.avax.network,extended-matching
 DOMAIN,api.sprig.com,extended-matching
@@ -12977,6 +12977,7 @@ DOMAIN-SUFFIX,simpletext.ws,extended-matching
 DOMAIN-SUFFIX,simply-hentai.com,extended-matching
 DOMAIN-SUFFIX,sina.com.tw,extended-matching
 DOMAIN-SUFFIX,sinchew.com.my,extended-matching
+DOMAIN-SUFFIX,singaporeair.com,extended-matching
 DOMAIN-SUFFIX,singaporepools.com.sg,extended-matching
 DOMAIN-SUFFIX,singfortibet.com,extended-matching
 DOMAIN-SUFFIX,singlelogin.app,extended-matching

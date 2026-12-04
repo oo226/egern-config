@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Foreign/ProxyGFW.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 7957
+# Total entries: 7958
 
 DOMAIN,ai.google.dev,extended-matching
 DOMAIN,aistudio.google.com,extended-matching
@@ -5897,6 +5897,7 @@ DOMAIN-SUFFIX,simpleswap.io,extended-matching
 DOMAIN-SUFFIX,simplex.chat,extended-matching
 DOMAIN-SUFFIX,sina.com.hk,extended-matching
 DOMAIN-SUFFIX,sinchew.com.my,extended-matching
+DOMAIN-SUFFIX,singaporeair.com,extended-matching
 DOMAIN-SUFFIX,singaporepools.com.sg,extended-matching
 DOMAIN-SUFFIX,singfortibet.com,extended-matching
 DOMAIN-SUFFIX,singlelogin.se,extended-matching
