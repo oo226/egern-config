@@ -4,11 +4,11 @@
 #
 # Sources:
 #   Repcz-AI     — Repcz/Tool — AI.yaml (61 entries)
-#   VPSDance     — VPSDance/ai-proxy-rules — egern/all.yaml (395 entries)
+#   VPSDance     — VPSDance/ai-proxy-rules — egern/all.yaml (397 entries)
 #   Sukka-ai     — Sukka ruleset.skk.moe — non_ip/ai.conf (60 entries)
 #   local        — oo226/egern-config — AI-supplement.yaml (94 entries)
 # Overlap removed: 142
-# Total unique entries: 468
+# Total unique entries: 470
 
 no_resolve: true
 domain_set:
@@ -377,6 +377,7 @@ domain_suffix_set:
   - openai.org
   - openaiapi-site.azureedge.net
   - openaicom.imgix.net
+  - openaimerge.com
   - openart.ai
   - openclaw.ai
   - opencode.ai
@@ -413,6 +414,7 @@ domain_suffix_set:
   - robinfrontend-pa.googleapis.com
   - runway.com
   - runwayml.com
+  - searchgpt.com
   - segment.io
   - sensetime.com
   - sentry.io
