@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T03:57:20Z",
+  "generated_at": "2026-12-05T11:29:38Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -180,16 +180,21 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "354cc07",
-      "subject": "Merge: 得力钉死标记对齐，防明日还原误判",
-      "date": "2026-12-03"
+      "hash": "656c5a4",
+      "subject": "chore: sync upstream on sync branch",
+      "date": "2026-12-04"
     },
     "summary": [
-      "国内直连 134941 条"
+      "国内直连 127629 条"
     ],
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "9241ead",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-12-04"
+    },
     {
       "hash": "22214ed",
       "subject": "chore: publish curated snapshot from sync",
@@ -223,11 +228,6 @@
     {
       "hash": "f29ff6b",
       "subject": "Merge: Maps Rewrite diagnose",
-      "date": "2026-12-01"
-    },
-    {
-      "hash": "2c6ba69",
-      "subject": "fix(unlock): 地图改 Rewrite→mapkit.pages.dev 诊断",
       "date": "2026-12-01"
     }
   ],
