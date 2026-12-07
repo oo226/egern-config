@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T11:19:51Z",
+  "generated_at": "2026-12-07T12:32:33Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -180,16 +180,21 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "ad2b305",
+      "hash": "c0a82d7",
       "subject": "chore: sync upstream on sync branch",
-      "date": "2026-12-05"
+      "date": "2026-12-06"
     },
     "summary": [
-      "国内直连 127628 条"
+      "国内直连 126954 条"
     ],
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "0aefe78",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-12-06"
+    },
     {
       "hash": "05abde2",
       "subject": "chore: publish curated snapshot from sync",
@@ -223,11 +228,6 @@
     {
       "hash": "de4ba7f",
       "subject": "Merge: 解锁合集清理（放弃地图）",
-      "date": "2026-12-01"
-    },
-    {
-      "hash": "6ce6862",
-      "subject": "chore(unlock): 放弃地图增强，名称恢复解锁合集",
       "date": "2026-12-01"
     }
   ],
