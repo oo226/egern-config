@@ -12,7 +12,7 @@
 #!remark=下方的所有规则都标注了对应的hostname，可能存在错误或者遗漏，欢迎反馈。对于无法/可选MITM的hostname都特别做了“如开启可自行添加主机名”提示，如果提示后面没有标注主机名则包含所有主机名，否则只包含提示语后面的主机名。
 #!arguments=12306_enable:true
 
-# UPDATE-MARKER heat15-202612061111
+# UPDATE-MARKER heat15-202612071225
 
 # AUTO-MERGED by scripts/merge-adblock-modules.py
 # 类型: 模块 — MITM / URL Rewrite / Script / Map Local（整域 REJECT 并入 Reject-Merged）
@@ -63,7 +63,6 @@ DOMAIN-SUFFIX,doudou520.online,DIRECT
 
 # > 广告联盟
 # 若有问题自行设置白名单, REJECT
-AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(NOT,((DOMAIN,vod-settings.volcvod.com))),(NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(OR,((DOMAIN-KEYWORD,volc)))),REJECT
 # Ad-Stir, REJECT
 # Adadapted, REJECT
 # AdChina, REJECT
