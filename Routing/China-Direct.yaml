@@ -8,14 +8,14 @@
 #   Bilibili       — Repcz/Tool — 哔哩哔哩 (21 entries)
 #   AppleCN        — Repcz/Tool — 苹果中国 (167 entries)
 #   ChinaDomain    — Repcz/Tool — 国内域名 (13252 entries)
-#   ChinaIP        — Repcz/Tool — 国内 IP (5165 entries)
+#   ChinaIP        — Repcz/Tool — 国内 IP (5151 entries)
 #   ChinaASN       — Repcz/Tool — 国内 ASN (5076 entries)
 #   Rabbit-China   — Rabbit-Spec — China.list (108814 entries)
 #   Rabbit-CIDR    — Rabbit-Spec — ChinaCIDR.list (5426 entries)
 #   ResourceSite   — eulac-dev/Proxy — 视频资源站 (21 entries)
 #   PanVod         — eulac-dev/Proxy — 网盘点播 (47 entries)
-# Overlap removed: 12061
-# Total unique entries: 126303
+# Overlap removed: 12049
+# Total unique entries: 126301
 
 no_resolve: true
 domain_set:
@@ -115837,6 +115837,7 @@ ip_cidr_set:
   - 103.78.60.0/22
   - 103.79.200.0/22
   - 103.79.228.0/23
+  - 103.79.229.0/24
   - 103.79.24.0/22
   - 103.8.220.0/22
   - 103.8.32.0/22
@@ -117279,8 +117280,7 @@ ip_cidr_set:
   - 125.208.36.0/23
   - 125.208.40.0/24
   - 125.208.42.0/24
-  - 125.208.45.0/24
-  - 125.208.46.0/23
+  - 125.208.46.0/24
   - 125.208.49.0/24
   - 125.210.0.0/15
   - 125.213.32.0/20
@@ -117408,10 +117408,6 @@ ip_cidr_set:
   - 14.17.80.0/24
   - 14.204.0.0/15
   - 14.208.0.0/12
-  - 14.226.104.0/21
-  - 14.226.168.0/21
-  - 14.227.192.0/20
-  - 14.227.96.0/20
   - 14.255.16.0/24
   - 14.255.238.0/24
   - 14.255.254.0/24
@@ -118652,6 +118648,7 @@ ip_cidr_set:
   - 218.240.168.0/22
   - 218.240.168.0/24
   - 218.240.176.0/20
+  - 218.241.112.0/22
   - 218.241.113.0/24
   - 218.241.114.0/23
   - 218.241.116.0/23
@@ -118809,6 +118806,7 @@ ip_cidr_set:
   - 220.154.16.0/22
   - 220.154.64.0/20
   - 220.154.80.0/22
+  - 220.154.84.0/23
   - 220.160.0.0/12
   - 220.160.0.0/13
   - 220.165.138.0/24
