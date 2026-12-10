@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T15:59:02Z",
+  "generated_at": "2026-12-10T17:35:53Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -180,16 +180,21 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "758db3d",
+      "hash": "9aaabc6",
       "subject": "chore: sync upstream on sync branch",
-      "date": "2026-12-07"
+      "date": "2026-12-09"
     },
     "summary": [
-      "国内直连 126303 条"
+      "国内直连 126301 条"
     ],
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "712c193",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-12-09"
+    },
     {
       "hash": "259bcb5",
       "subject": "chore: publish curated snapshot from sync",
@@ -224,11 +229,6 @@
       "hash": "822e7a5",
       "subject": "fix(main): 恢复解锁合集 WeatherKit（sync 发布误覆盖）",
       "date": "2026-12-02"
-    },
-    {
-      "hash": "fb13924",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-01"
     }
   ],
   "local_health": {
