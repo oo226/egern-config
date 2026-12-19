@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Direct-Priority.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 738
+# Total entries: 747
 
 DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,extended-matching
 DOMAIN,beta.apple.com,extended-matching
@@ -161,6 +161,13 @@ DOMAIN-SUFFIX,blueaggrestore.com,extended-matching
 DOMAIN-SUFFIX,bluecloudprod.com,extended-matching
 DOMAIN-SUFFIX,bluehatil.com,extended-matching
 DOMAIN-SUFFIX,bluehatnights.com,extended-matching
+DOMAIN-SUFFIX,bmw-connecteddrive.cn,extended-matching
+DOMAIN-SUFFIX,bmw-connecteddrive.com,extended-matching
+DOMAIN-SUFFIX,bmw.com,extended-matching
+DOMAIN-SUFFIX,bmw.com.cn,extended-matching
+DOMAIN-SUFFIX,bmwgroup.cn,extended-matching
+DOMAIN-SUFFIX,bmwgroup.com,extended-matching
+DOMAIN-SUFFIX,bmwgroup.net,extended-matching
 DOMAIN-SUFFIX,boswp.com,extended-matching
 DOMAIN-SUFFIX,botframework.com,extended-matching
 DOMAIN-SUFFIX,brazilpartneruniversity.com,extended-matching
@@ -503,6 +510,8 @@ DOMAIN-SUFFIX,msxiaobing.com,extended-matching
 DOMAIN-SUFFIX,msxiaoice.com,extended-matching
 DOMAIN-SUFFIX,msxiaona.cn,extended-matching
 DOMAIN-SUFFIX,mwf-service.akamaized.net,extended-matching
+DOMAIN-SUFFIX,mybmw.com,extended-matching
+DOMAIN-SUFFIX,mybmw.com.cn,extended-matching
 DOMAIN-SUFFIX,myhomemsn.com,extended-matching
 DOMAIN-SUFFIX,mymicrosoft.com,extended-matching
 DOMAIN-SUFFIX,nextechafrica.net,extended-matching
