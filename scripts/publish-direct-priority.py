@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import re
+
 import sys
 from pathlib import Path
 
@@ -39,10 +41,40 @@ EXTRA_SUFFIXES: tuple[str, ...] = (
     "teslazta.net",
     "ts.la",
     "solarcity.com",
+    # 宝马 My BMW 中国（bmw.com.cn / bmwgroup.cn 被 Proxy+1.1.1.1 DNS 拖死）
+    "bmw.com.cn",
+    "bmwgroup.cn",
+    "bmwgroup.com",
+    "bmwgroup.net",
+    "mybmw.com",
+    "mybmw.com.cn",
+    "bmw-connecteddrive.com",
+    "bmw-connecteddrive.cn",
+    "bmw.com",
 )
 
 
+def strip_extra_from_proxy(suffixes: tuple[str, ...]) -> None:
+    """Daily upstream Proxy.yaml re-adds Tesla/BMW; drop extras so DNS Host map won't force 1.1.1.1."""
+    path = ROUTING_FOREIGN / "Proxy.yaml"
+    if not path.is_file():
+        return
+    text = path.read_text(encoding="utf-8")
+    removed = 0
+    for suf in suffixes:
+        # yaml list items: "  - example.com"
+        pat = re.compile(rf"(?m)^\s*-\s*{re.escape(suf)}\s*$\n?")
+        text2, n = pat.subn("", text)
+        if n:
+            removed += n
+            text = text2
+    if removed:
+        path.write_text(text, encoding="utf-8")
+        print(f"Proxy.yaml: stripped {removed} Direct-Priority extras")
+
+
 def main() -> None:
+
     parts = []
     labels = []
     for path in SOURCES:
@@ -63,10 +95,11 @@ def main() -> None:
         "# AUTO-PUBLISHED by scripts/publish-direct-priority.py",
         "# 类型: 分流规则 — 国内/系统服务优先直连（须在 Proxy 类规则之前匹配）",
         "# Do not edit manually. Updated by GitHub Actions after upstream sync.",
-        f"# Merged: {', '.join(labels)} + Tesla(EXTRA)",
+        f"# Merged: {', '.join(labels)} + Tesla/BMW(EXTRA)",
     ]
     write_egern_sets(DEST, merged, header_lines=header)
     print(f"Direct-Priority total: {count_sets(merged)} entries")
+    strip_extra_from_proxy(EXTRA_SUFFIXES)
 
 
 if __name__ == "__main__":
