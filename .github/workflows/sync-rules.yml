@@ -4,9 +4,6 @@ name: Sync Egern Rules
 # main branch: curated publish only — see publish/manifest.yaml
 
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/sync-rules.yml']
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
