@@ -1,0 +1,388 @@
+{
+  "name": "安卓直装 · 实用软件",
+  "nameEn": "Direct Android Apps",
+  "identifier": "community.android.direct.selection",
+  "subtitle": "直接安装 · 无需第三方商店账号",
+  "subtitleEn": "Direct APK downloads from F-Droid",
+  "description": "使用 F-Droid 发布的 APK，未在 ALink 真机验证。部分应用自身需要联网或登录。",
+  "iconURL": "https://f-droid.org/repo/icons/icon.png",
+  "website": "https://f-droid.org/",
+  "tintColor": "#236DAF",
+  "apps": [
+    {
+      "packageName": "org.fossify.gallery",
+      "bundleIdentifier": "org.fossify.gallery",
+      "name": "相册",
+      "subtitle": "本地图片和视频浏览",
+      "localizedDescription": "本地图片和视频浏览",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.fossify.gallery/en-US/icon_PacTnoui8YxLsg0xPUkfzomGKFZemSHSr4p2qqrTn1Q=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.14.3",
+          "versionCode": 50,
+          "date": "2026-11-25",
+          "downloadURL": "https://f-droid.org/repo/org.fossify.gallery_50.apk",
+          "size": 38543199,
+          "sha256": "2d330eda61579d2ae499bc2accab6e4d6bb77de96d2877ff90e481fac96e1b76",
+          "abi": "universal",
+          "localizedDescription": "本地图片和视频浏览"
+        }
+      ]
+    },
+    {
+      "packageName": "org.fossify.notes",
+      "bundleIdentifier": "org.fossify.notes",
+      "name": "便签",
+      "subtitle": "离线文字笔记",
+      "localizedDescription": "离线文字笔记",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.fossify.notes/en-US/icon_kEEs7KNI8HGTavwTVK1l2bC02mkgB5LAdWTi54Z6Psc=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.7.0",
+          "versionCode": 13,
+          "date": "2026-02-03",
+          "downloadURL": "https://f-droid.org/repo/org.fossify.notes_13.apk",
+          "size": 9528948,
+          "sha256": "5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced",
+          "abi": "universal",
+          "localizedDescription": "离线文字笔记"
+        }
+      ]
+    },
+    {
+      "packageName": "org.fossify.musicplayer",
+      "bundleIdentifier": "org.fossify.musicplayer",
+      "name": "音乐播放器",
+      "subtitle": "播放本地音乐",
+      "localizedDescription": "播放本地音乐",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.fossify.musicplayer/en-US/icon_zzf2uvu5LZyKQfhABXa1teA7OM6nT8AP73RNxobt6xs=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.8.6",
+          "versionCode": 19,
+          "date": "2026-11-25",
+          "downloadURL": "https://f-droid.org/repo/org.fossify.musicplayer_19.apk",
+          "size": 11115855,
+          "sha256": "bdc2adc4e75399838eebda71b53906902ab7db2df8674d9f8700bb85b17c7b92",
+          "abi": "universal",
+          "localizedDescription": "播放本地音乐"
+        }
+      ]
+    },
+    {
+      "packageName": "org.fossify.voicerecorder",
+      "bundleIdentifier": "org.fossify.voicerecorder",
+      "name": "录音机",
+      "subtitle": "记录语音",
+      "localizedDescription": "记录语音",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.fossify.voicerecorder/en-US/icon_KYvcDjpflfCG2E4kPN6ipz-Q9rSdLJfGiU2mJ3MuNlo=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.7.5",
+          "versionCode": 22,
+          "date": "2026-11-25",
+          "downloadURL": "https://f-droid.org/repo/org.fossify.voicerecorder_22.apk",
+          "size": 7309028,
+          "sha256": "4327681aa24a272d85b900344009ea9f4c04f2414e18eb2686c7ebf332a22d78",
+          "abi": "universal",
+          "localizedDescription": "记录语音"
+        }
+      ]
+    },
+    {
+      "packageName": "org.fossify.clock",
+      "bundleIdentifier": "org.fossify.clock",
+      "name": "时钟",
+      "subtitle": "秒表和计时器",
+      "localizedDescription": "秒表和计时器",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.fossify.clock/en-US/icon_I2dYnnRKTH1elfKmd3Ukz-xmCT0kbq2RCMU-ttaQvrg=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.6.0",
+          "versionCode": 10,
+          "date": "2026-02-02",
+          "downloadURL": "https://f-droid.org/repo/org.fossify.clock_10.apk",
+          "size": 9110265,
+          "sha256": "43cf9f0ec45f1f1ff2df47286622e5b8f3acedaeb07b7f7641b5243dbedca079",
+          "abi": "universal",
+          "localizedDescription": "秒表和计时器"
+        }
+      ]
+    },
+    {
+      "packageName": "org.fossify.calendar",
+      "bundleIdentifier": "org.fossify.calendar",
+      "name": "日历",
+      "subtitle": "日程管理",
+      "localizedDescription": "日程管理",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.fossify.calendar/en-US/icon_BAhUc7CcTB0Q-Lko-Vlp3ywXIZoeMf7r2gkDB8fIyRM=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.12.2",
+          "versionCode": 25,
+          "date": "2026-11-11",
+          "downloadURL": "https://f-droid.org/repo/org.fossify.calendar_25.apk",
+          "size": 8228441,
+          "sha256": "2825816d0a972bd85eb289e556221293fadecfd3179a4a2531bde6f89c6f0238",
+          "abi": "universal",
+          "localizedDescription": "日程管理"
+        }
+      ]
+    },
+    {
+      "packageName": "me.zhanghai.android.files",
+      "bundleIdentifier": "me.zhanghai.android.files",
+      "name": "MaterialFiles",
+      "subtitle": "文件管理和远程存储",
+      "localizedDescription": "文件管理和远程存储",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/me.zhanghai.android.files/en-US/icon_BFY8kIAZkrB0kKwXt1uVDgghMociormUlcOIedEh2mA=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.7.5",
+          "versionCode": 40,
+          "date": "2026-09-22",
+          "downloadURL": "https://f-droid.org/repo/me.zhanghai.android.files_40.apk",
+          "size": 10944578,
+          "sha256": "2fe900bf43d725b655008d438f5ca46d0da0f301e3784403b5b96c3fc2df6e8a",
+          "abi": "universal",
+          "localizedDescription": "文件管理和远程存储"
+        }
+      ]
+    },
+    {
+      "packageName": "org.videolan.vlc",
+      "bundleIdentifier": "org.videolan.vlc",
+      "name": "VLC",
+      "subtitle": "本地视频和网络媒体",
+      "localizedDescription": "本地视频和网络媒体",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.videolan.vlc/en-US/icon_yAfSvPRJukZzMMfUzvbYqwaD1XmHXNtiPBtuPVHW-6s=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "3.7.2",
+          "versionCode": 13070206,
+          "date": "2026-10-16",
+          "downloadURL": "https://f-droid.org/repo/org.videolan.vlc_13070206.apk",
+          "size": 49645764,
+          "sha256": "e748c3e0bb9ec447f3e49f71d5c73e0b48c2c0309faa7fb79806d3afb5601b66",
+          "abi": "arm64-v8a",
+          "localizedDescription": "本地视频和网络媒体"
+        }
+      ]
+    },
+    {
+      "packageName": "org.jellyfin.mobile",
+      "bundleIdentifier": "org.jellyfin.mobile",
+      "name": "Jellyfin",
+      "subtitle": "连接个人媒体服务器",
+      "localizedDescription": "连接个人媒体服务器",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.jellyfin.mobile/en-US/icon_WNAOP6fEejq3JZi4eaiyummteKMOE_-M95RYCVQtFro=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2.7.3",
+          "versionCode": 2070399,
+          "date": "2026-09-16",
+          "downloadURL": "https://f-droid.org/repo/org.jellyfin.mobile_2070399.apk",
+          "size": 8964986,
+          "sha256": "f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f",
+          "abi": "universal",
+          "localizedDescription": "连接个人媒体服务器"
+        }
+      ]
+    },
+    {
+      "packageName": "com.nononsenseapps.feeder",
+      "bundleIdentifier": "com.nononsenseapps.feeder",
+      "name": "Feeder",
+      "subtitle": "RSS订阅阅读",
+      "localizedDescription": "RSS订阅阅读",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/com.nononsenseapps.feeder/en-US/icon_Ab31f6rFiG70NRqjyOH87znJd2y38yiEg2Tz_lY791w=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2.26.0",
+          "versionCode": 4243,
+          "date": "2026-12-23",
+          "downloadURL": "https://f-droid.org/repo/com.nononsenseapps.feeder_4243.apk",
+          "size": 65057689,
+          "sha256": "56524056e4888c3bdb8baca4933d241bd3a96b090c7fd712f9d71d34a89ed5b7",
+          "abi": "universal",
+          "localizedDescription": "RSS订阅阅读"
+        }
+      ]
+    },
+    {
+      "packageName": "org.connectbot",
+      "bundleIdentifier": "org.connectbot",
+      "name": "ConnectBot",
+      "subtitle": "SSH远程终端",
+      "localizedDescription": "SSH远程终端",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.connectbot/en-US/icon_Dj_9KaalTR-FRhqQ_JFRxOITvcozxoN_5lnnCmmh-NA=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.12.2-oss",
+          "versionCode": 11202000,
+          "date": "2026-12-28",
+          "downloadURL": "https://f-droid.org/repo/org.connectbot_11202000.apk",
+          "size": 15980637,
+          "sha256": "8847202408389559db373b89ce87813da5484f46603a60ffda50e3cf1a159af3",
+          "abi": "universal",
+          "localizedDescription": "SSH远程终端"
+        }
+      ]
+    },
+    {
+      "packageName": "org.billthefarmer.editor",
+      "bundleIdentifier": "org.billthefarmer.editor",
+      "name": "Editor",
+      "subtitle": "文本编辑器",
+      "localizedDescription": "文本编辑器",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.billthefarmer.editor/en/icon_KYMMWzbk7s3TFBrVa8pnvR822QiKxvUdChddfZwyUeE=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.98",
+          "versionCode": 198,
+          "date": "2026-04-19",
+          "downloadURL": "https://f-droid.org/repo/org.billthefarmer.editor_198.apk",
+          "size": 269122,
+          "sha256": "343d17e11d0914e1a7708df2781580a0413e52501c0a41d91f7ef725d9615fe9",
+          "abi": "universal",
+          "localizedDescription": "文本编辑器"
+        }
+      ]
+    },
+    {
+      "packageName": "com.artifex.mupdf.viewer.app",
+      "bundleIdentifier": "com.artifex.mupdf.viewer.app",
+      "name": "MuPDF",
+      "subtitle": "PDF文档阅读",
+      "localizedDescription": "PDF文档阅读",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/icons/com.artifex.mupdf.viewer.app.270.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.28.5a",
+          "versionCode": 270,
+          "date": "2026-09-27",
+          "downloadURL": "https://f-droid.org/repo/com.artifex.mupdf.viewer.app_270.apk",
+          "size": 17128961,
+          "sha256": "18c1f0b47d89870ddbf3b93d4f4d444e479c686377c696ef54dbe0e73a7b0a0e",
+          "abi": "universal",
+          "localizedDescription": "PDF文档阅读"
+        }
+      ]
+    },
+    {
+      "packageName": "com.google.android.stardroid",
+      "bundleIdentifier": "com.google.android.stardroid",
+      "name": "SkyMap",
+      "subtitle": "星空地图",
+      "localizedDescription": "星空地图",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/com.google.android.stardroid/en-US/icon_qRyqB6kViCsSWMIhK42k_2Y0WxWCULcWkSAJu4e26_I=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2.5.0:Curiosity",
+          "versionCode": 1816,
+          "date": "2026-12-16",
+          "downloadURL": "https://f-droid.org/repo/com.google.android.stardroid_1816.apk",
+          "size": 24819054,
+          "sha256": "d995ce2f3924b1da3fc355b4ff7c85d5751a3e3f4f0af7eb048b51ef2c4f71ec",
+          "abi": "universal",
+          "localizedDescription": "星空地图"
+        }
+      ]
+    },
+    {
+      "packageName": "de.markusfisch.android.binaryeye",
+      "bundleIdentifier": "de.markusfisch.android.binaryeye",
+      "name": "BinaryEye",
+      "subtitle": "条形码和二维码工具",
+      "localizedDescription": "条形码和二维码工具",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/de.markusfisch.android.binaryeye/en-US/icon_JCQAH6daJAEg6038ZyKnweYEAYfbht0wrM_VejEpLxg=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.77.4",
+          "versionCode": 189,
+          "date": "2026-12-26",
+          "downloadURL": "https://f-droid.org/repo/de.markusfisch.android.binaryeye_189.apk",
+          "size": 7603865,
+          "sha256": "70869c78dc91580790b2e838a6efd8e13a24b0fbdc0378905757f0f71d787d9f",
+          "abi": "universal",
+          "localizedDescription": "条形码和二维码工具"
+        }
+      ]
+    },
+    {
+      "packageName": "com.carriez.flutter_hbb",
+      "bundleIdentifier": "com.carriez.flutter_hbb",
+      "name": "RustDesk",
+      "subtitle": "远程桌面",
+      "localizedDescription": "远程桌面",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/com.carriez.flutter_hbb/en-US/icon_Bb-9xE8gZdmNFh3GBMlw1CPUs7u8Xh_PJFmkIYk-uRY=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.5.5",
+          "versionCode": 105050002,
+          "date": "2026-12-13",
+          "downloadURL": "https://f-droid.org/repo/com.carriez.flutter_hbb_105050002.apk",
+          "size": 29253828,
+          "sha256": "1f66a4b40a648b5adac0de66da1bc83638fb8880b8d48cc991fb720ea867d39f",
+          "abi": "arm64-v8a",
+          "localizedDescription": "远程桌面"
+        }
+      ]
+    },
+    {
+      "packageName": "org.kde.kdeconnect_tp",
+      "bundleIdentifier": "org.kde.kdeconnect_tp",
+      "name": "KDEConnect",
+      "subtitle": "电脑与手机互联",
+      "localizedDescription": "电脑与手机互联",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.kde.kdeconnect_tp/en-US/icon_XJXXjUP0BrUH-hGNaCgoKnwUsJ0c2QNgTdISfc_KivI=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.37.8",
+          "versionCode": 13708,
+          "date": "2026-12-26",
+          "downloadURL": "https://f-droid.org/repo/org.kde.kdeconnect_tp_13708.apk",
+          "size": 7364702,
+          "sha256": "0fd00e1fed081b80e5542ecf713207237e84a77c37ed1253929b2c9c3cb0f33d",
+          "abi": "universal",
+          "localizedDescription": "电脑与手机互联"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
