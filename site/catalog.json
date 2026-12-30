@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:44:36Z",
+  "generated_at": "2026-12-30T10:44:57Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -156,16 +156,31 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "c015d0f",
-      "subject": "fix(sync): isolate upstream failures, keep cached files and preserve Surge customizations",
+      "hash": "858fb6b",
+      "subject": "chore: sync upstream on sync branch",
       "date": "2026-12-30"
     },
     "summary": [
+      "分流规则 更新 10 个文件",
+      "模块 更新 72 个文件",
+      "脚本 更新 71 个文件",
+      "模块站 更新 2 个文件",
+      "主配置 更新 1 个文件",
       "国内直连 126434 条"
     ],
-    "files_changed": 0
+    "files_changed": 184
   },
   "changelog": [
+    {
+      "hash": "e81b849",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-12-30"
+    },
+    {
+      "hash": "22c5d90",
+      "subject": "ci: keep the daily schedule and manual dispatch after one-time refresh",
+      "date": "2026-12-30"
+    },
     {
       "hash": "f663e6d",
       "subject": "ci: start one upstream refresh with per-file fallback",
@@ -195,16 +210,6 @@
       "hash": "712c193",
       "subject": "chore: publish curated snapshot from sync",
       "date": "2026-12-09"
-    },
-    {
-      "hash": "259bcb5",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-07"
-    },
-    {
-      "hash": "0aefe78",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-06"
     }
   ],
   "local_health": {
