@@ -731,10 +731,10 @@ http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:4
 
 # Script Hub 正式版 · @小白脸 @xream @keywos @ckyb
 # 镜像说明 https://github.com/oo226/egern-config/tree/surge/Scripts/ScriptHub
-Script Hub: 前端 = type=http-request, pattern=^https?:\/\/script\.hub\/($|edit\/|reload), script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/script-hub.js, timeout=300
-Script Hub: 重写转换 = type=http-request, pattern=^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|shadowrocket-module|loon-plugin|all-module), script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/Rewrite-Parser.js, timeout=300, argument=Notify={{{Notify}}}
-Script Hub: 规则集转换 = type=http-request, pattern=^https?:\/\/script\.hub\/file\/_start_\/.+type=rule-set, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/rule-parser.js, timeout=300, argument=Notify={{{Notify}}}
-Script Hub: 脚本转换 = type=http-request, pattern=^https?:\/\/script\.hub\/convert\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/script-converter.js, timeout=300
+Script Hub: 前端 = type=http-request, pattern=^https?:\/\/script\.hub\/($|edit\/|reload), script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/script-hub.js?v=a9c513f46a40, timeout=300
+Script Hub: 重写转换 = type=http-request, pattern=^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|shadowrocket-module|loon-plugin|all-module), script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/Rewrite-Parser.js?v=a9c513f46a40, timeout=300, argument=Notify={{{Notify}}}
+Script Hub: 规则集转换 = type=http-request, pattern=^https?:\/\/script\.hub\/file\/_start_\/.+type=rule-set, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/rule-parser.js?v=a9c513f46a40, timeout=300, argument=Notify={{{Notify}}}
+Script Hub: 脚本转换 = type=http-request, pattern=^https?:\/\/script\.hub\/convert\/, script-path=https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/script-converter.js?v=a9c513f46a40, timeout=300
 
 # >>> merged from qingrex-unlock (unique only)
 # >>> merged from Official/Spotify Plus.official.sgmodule (unique only)
