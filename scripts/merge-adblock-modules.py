@@ -706,6 +706,10 @@ def main() -> None:
     merged = apply_script_url_fixes(merged, script_url_fixes)
     merged = apply_script_pattern_fixes(merged, script_pattern_fixes)
     merged = mirror_script_paths(merged)
+    if output_path == MODULES / "unlock-collection.module":
+        from sync_script_hub import include_hub
+
+        merged = include_hub(merged)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(merged, encoding="utf-8")
     print(f"wrote {output_path.relative_to(ROOT)} ({len(merged.splitlines())} lines)")

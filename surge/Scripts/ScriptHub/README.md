@@ -9,4 +9,8 @@
 - [可莉图标](https://github.com/luestr/IconResource/tree/173d41fe13f74590ab9449ee1ae1feb7be2f2b5b) 的索引改用本仓库的图片地址。图标集按 [CC BY-NC-SA 4.0](icons/LICENSE) 分享。
 - Loon 和 Stash 输出的随机图标使用 [Toperlock 默认图标集](https://github.com/Toperlock/Quantumult/tree/02d6b4eed022541d88256e3924f4ce531a0e6913/icon/Doraemon)。仅供非商业学习，原作者及权利人保留图标权利。
 
-此目录从 `sync` 分支的 `surge/Scripts/ScriptHub/` 发布，更新镜像时请先更新该目录。
+## 自动同步
+
+[Sync Script Hub](https://github.com/oo226/egern-config/actions/workflows/sync-script-hub.yml) 每小时检查一次正式版。当前镜像版本见 [UPSTREAM](UPSTREAM)。同步覆盖上游正式版的四个入口、转换辅助脚本、网页图标及许可，保留本地第三方图标集。内置资源使用本仓库地址。
+
+主分支与 Surge 分支各自保留原有规则，Script Hub 入口按上游提交更新版本参数。任一校验失败时不发布新版本。
