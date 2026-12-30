@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T17:35:53Z",
+  "generated_at": "2026-12-30T10:44:36Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -17,7 +17,7 @@
       "name": "按需开启",
       "icon": "🔧",
       "usage_tier": "optional",
-      "count": 1710
+      "count": 1756
     }
   ],
   "quick_start": [
@@ -55,30 +55,6 @@
       "name": "微信跳过中间界面",
       "group": "工具",
       "add_url": "http://boxjs.com/#/app/UnblockURLinWeChat"
-    },
-    {
-      "id": "PearVideoSettings",
-      "name": "PearVideo 播放器设置",
-      "group": "播放器",
-      "add_url": "http://boxjs.com/#/app/PearVideoSettings"
-    },
-    {
-      "id": "QiyouShequSettings",
-      "name": "妻友社区 播放器设置",
-      "group": "播放器",
-      "add_url": "http://boxjs.com/#/app/QiyouShequSettings"
-    },
-    {
-      "id": "InsavSettings",
-      "name": "insav 播放器设置",
-      "group": "播放器",
-      "add_url": "http://boxjs.com/#/app/InsavSettings"
-    },
-    {
-      "id": "PorntubeSettings",
-      "name": "porntube 设置",
-      "group": "播放器",
-      "add_url": "http://boxjs.com/#/app/PorntubeSettings"
     },
     {
       "id": "xjh51_player",
@@ -180,16 +156,41 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "9aaabc6",
-      "subject": "chore: sync upstream on sync branch",
-      "date": "2026-12-09"
+      "hash": "c015d0f",
+      "subject": "fix(sync): isolate upstream failures, keep cached files and preserve Surge customizations",
+      "date": "2026-12-30"
     },
     "summary": [
-      "国内直连 126301 条"
+      "国内直连 126434 条"
     ],
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "f663e6d",
+      "subject": "ci: start one upstream refresh with per-file fallback",
+      "date": "2026-12-30"
+    },
+    {
+      "hash": "71e09e5",
+      "subject": "ci: 每小时检查 Script Hub 正式版并保留原合集订阅地址",
+      "date": "2026-12-30"
+    },
+    {
+      "hash": "8235491",
+      "subject": "Merge pull request #178 from oo226/cursor/hub-cname-mi6-f611",
+      "date": "2026-12-22"
+    },
+    {
+      "hash": "6f1c6e4",
+      "subject": "feat(pages): 模块中心自定义域名 mi6.loc.cc",
+      "date": "2026-12-22"
+    },
+    {
+      "hash": "243f475",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-12-10"
+    },
     {
       "hash": "712c193",
       "subject": "chore: publish curated snapshot from sync",
@@ -204,35 +205,10 @@
       "hash": "0aefe78",
       "subject": "chore: publish curated snapshot from sync",
       "date": "2026-12-06"
-    },
-    {
-      "hash": "05abde2",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-05"
-    },
-    {
-      "hash": "9241ead",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-04"
-    },
-    {
-      "hash": "22214ed",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-03"
-    },
-    {
-      "hash": "83e4a6a",
-      "subject": "fix(main): 解锁合集与 sync 对齐（WeatherKit 固定合入）",
-      "date": "2026-12-02"
-    },
-    {
-      "hash": "822e7a5",
-      "subject": "fix(main): 恢复解锁合集 WeatherKit（sync 发布误覆盖）",
-      "date": "2026-12-02"
     }
   ],
   "local_health": {
-    "checked": 1641,
+    "checked": 1692,
     "fail": 0,
     "broken_ids": []
   },
@@ -261,7 +237,7 @@
       "id": "upstream",
       "name": "上游单条",
       "icon": "📚",
-      "count": 1543
+      "count": 1594
     },
     {
       "id": "routing",
@@ -273,7 +249,7 @@
       "id": "boxjs",
       "name": "BoxJS",
       "icon": "📦",
-      "count": 112
+      "count": 107
     },
     {
       "id": "scripts",
@@ -300,12 +276,12 @@
     {
       "id": "surge",
       "name": "Surge",
-      "count": 1515
+      "count": 1532
     },
     {
       "id": "egern",
       "name": "Egern",
-      "count": 1515
+      "count": 1532
     },
     {
       "id": "loon",
@@ -315,7 +291,7 @@
     {
       "id": "quanx",
       "name": "Quantumult X",
-      "count": 28
+      "count": 62
     },
     {
       "id": "shadowrocket",
@@ -327,7 +303,7 @@
     {
       "id": "fmz200",
       "name": "奶思 fmz200",
-      "count": 740,
+      "count": 754,
       "clients": [
         "surge",
         "egern",
@@ -355,6 +331,17 @@
       ]
     },
     {
+      "id": "zenmofeishi",
+      "name": "怎么肥事",
+      "count": 62,
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ]
+    },
+    {
       "id": "ios151",
       "name": "ios151（原 Yu9191）",
       "count": 56,
@@ -372,7 +359,7 @@
     {
       "id": "rabbit-spec",
       "name": "Rabbit-Spec",
-      "count": 38,
+      "count": 39,
       "clients": [
         "surge",
         "egern"
@@ -393,17 +380,6 @@
       "client_labels": [
         "Surge",
         "Egern"
-      ]
-    },
-    {
-      "id": "zenmofeishi",
-      "name": "怎么肥事",
-      "count": 28,
-      "clients": [
-        "quanx"
-      ],
-      "client_labels": [
-        "Quantumult X"
       ]
     },
     {
@@ -515,7 +491,7 @@
     {
       "id": "iringo",
       "name": "iRingo",
-      "count": 4,
+      "count": 6,
       "clients": [
         "surge",
         "egern"
@@ -809,10 +785,10 @@
       "kind": "module",
       "category": "upstream",
       "group": "TencentSportsAdBlock.sgmodule",
-      "name": "腾讯体育去广告 · TencentSportsAdBlock.sgmodule",
-      "desc": "拦截开屏广告，移除首页信息流、会员推广、右上角金币、搜索框滚动热词、个人中心金币与游戏入口、直播间浮窗小广告、赛事页横幅及强制弹窗；支持自定义底部会员栏与推荐服务。已按 User-Agent 隔离 config.ab.qq.com 规则，零误伤腾讯视频。",
+      "name": "Hey腾讯体育！ · TencentSportsAdBlock.sgmodule",
+      "desc": "v1.7.0：优化：不用再装前置模块，单独安装即可，Surge / Egern / Loon / Quantumult X 四端同步。自定义：底部会员栏、推荐服务在模块参数里填。",
       "icon": "",
-      "homepage": "",
+      "homepage": "https://github.com/Hey-sayiwanna/TencentSports-Surge",
       "path": "Modules/_upstream/TencentSportsAdBlock.sgmodule",
       "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/TencentSportsAdBlock.sgmodule",
       "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2FTencentSportsAdBlock.sgmodule",
@@ -3756,6 +3732,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-fmz200-split-partB-BenLaiShengHuo",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "本来生活 · BenLaiShengHuo.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BenLaiShengHuo.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partB/BenLaiShengHuo.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partB/BenLaiShengHuo.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartB%2FBenLaiShengHuo.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partB-BenLaiShengHuo",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-fmz200-split-partB-BettyKitchen",
       "kind": "module",
       "category": "upstream",
@@ -4482,6 +4491,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-fmz200-split-partC-CSDN",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "CSDN",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partC/CSDN.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partC/CSDN.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartC%2FCSDN.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partC-CSDN",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-fmz200-split-partC-CaiJingZaZhi",
       "kind": "module",
       "category": "upstream",
@@ -4644,6 +4686,39 @@
       ],
       "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
       "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partC-CaiYunWeather",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-fmz200-split-partC-Caixin",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "财新网 · Caixin.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partC/Caixin.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partC/Caixin.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartC%2FCaixin.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partC-Caixin",
       "health": "ok"
     },
     {
@@ -7089,6 +7164,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-fmz200-split-partG-AffiliateMarketing",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "广告联盟 · AffiliateMarketing.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AffiliateMarketing.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partG/AffiliateMarketing.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partG/AffiliateMarketing.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartG%2FAffiliateMarketing.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partG-AffiliateMarketing",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-fmz200-split-partG-AutoNavi",
       "kind": "module",
       "category": "upstream",
@@ -7350,6 +7458,39 @@
       ],
       "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
       "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partG-Ganji",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-fmz200-split-partG-GaoDingDesign",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "稿定设计 · GaoDingDesign.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/GaoDingDesign.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partG/GaoDingDesign.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partG/GaoDingDesign.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartG%2FGaoDingDesign.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partG-GaoDingDesign",
       "health": "ok"
     },
     {
@@ -11511,6 +11652,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-fmz200-split-partL-LeKe",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "乐刻 · LeKe.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/LeKe.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partL/LeKe.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partL/LeKe.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartL%2FLeKe.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partL-LeKe",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-fmz200-split-partL-Leju",
       "kind": "module",
       "category": "upstream",
@@ -13026,6 +13200,72 @@
       ],
       "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
       "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partM-Meizu",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-fmz200-split-partM-MiDu",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "米读 · MiDu.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/MiDu.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partM/MiDu.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partM/MiDu.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartM%2FMiDu.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partM-MiDu",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-fmz200-split-partM-MiYouShe",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "米游社 · MiYouShe.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/MiYouShe.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partM/MiYouShe.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partM/MiYouShe.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartM%2FMiYouShe.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partM-MiYouShe",
       "health": "ok"
     },
     {
@@ -15207,6 +15447,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-fmz200-split-partQ-QuanMinShengHuo",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "全民生活 · QuanMinShengHuo.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/QuanMinShengHuo.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partQ/QuanMinShengHuo.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partQ/QuanMinShengHuo.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartQ%2FQuanMinShengHuo.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partQ-QuanMinShengHuo",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-fmz200-split-partQ-QuanNengBrowser",
       "kind": "module",
       "category": "upstream",
@@ -16227,6 +16500,39 @@
       ],
       "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
       "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partS-ShenMa",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-fmz200-split-partS-ShenZhenTong",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "深圳通 · ShenZhenTong.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partS/ShenZhenTong.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partS/ShenZhenTong.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartS%2FShenZhenTong.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partS-ShenZhenTong",
       "health": "ok"
     },
     {
@@ -19729,6 +20035,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-fmz200-split-partW-WeiBo",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "微博去广告&净化 · WeiBo.sgmodule",
+      "desc": "去除常见的广告和部分多余的模块",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Weibo-00.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partW/WeiBo.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partW/WeiBo.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartW%2FWeiBo.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partW-WeiBo",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-fmz200-split-partW-WeiPhone",
       "kind": "module",
       "category": "upstream",
@@ -20419,6 +20758,72 @@
       ],
       "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
       "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partX-Sunflower",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-fmz200-split-partX-Thunder",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "迅雷 · Thunder.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Thunder.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partX/Thunder.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partX/Thunder.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartX%2FThunder.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partX-Thunder",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-fmz200-split-partX-XWebAds",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "X(Twitter)网页版去广告 · XWebAds.sgmodule",
+      "desc": "移除网页版 X (Twitter) 广告。",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/X.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partX/XWebAds.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partX/XWebAds.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartX%2FXWebAds.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partX-XWebAds",
       "health": "ok"
     },
     {
@@ -24778,6 +25183,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-fmz200-split-partZ-ZhangShangJingCai",
+      "kind": "module",
+      "category": "upstream",
+      "group": "奶思 fmz200",
+      "name": "掌上京彩 · ZhangShangJingCai.sgmodule",
+      "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ZhangShangJingCai.png",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "path": "Modules/_upstream/fmz200/split/partZ/ZhangShangJingCai.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/fmz200/split/partZ/ZhangShangJingCai.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ffmz200%2Fsplit%2FpartZ%2FZhangShangJingCai.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "fmz200",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "fmz200",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-split-partZ-ZhangShangJingCai",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-fmz200-split-partZ-ZhangShangLOL",
       "kind": "module",
       "category": "upstream",
@@ -28301,6 +28739,72 @@
       ],
       "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
       "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-ios151-shortcutstudio-ShortcutStudio",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-iringo-iRingo.News",
+      "kind": "module",
+      "category": "upstream",
+      "group": "iRingo",
+      "name": " iRingo: 📰 News · iRingo.News.sgmodule",
+      "desc": "1.自定义解锁News的地区\\n2.Coming Soon…",
+      "icon": "https://developer.apple.com/assets/elements/icons/news/news-128x128.png",
+      "homepage": "https://NSRingo.github.io/guide/apple-news",
+      "path": "Modules/_upstream/iringo/iRingo.News.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/iringo/iRingo.News.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Firingo%2FiRingo.News.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "iringo",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "iringo",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-iringo-iRingo.News",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-iringo-iRingo.TVKit",
+      "kind": "module",
+      "category": "upstream",
+      "group": "iRingo",
+      "name": " iRingo: 📺 TVKit · iRingo.TVKit.sgmodule",
+      "desc": "全面自定义「TV app」功能",
+      "icon": "https://developer.apple.com/assets/elements/icons/apple-tv/apple-tv-128x128.png",
+      "homepage": "https://NSRingo.github.io/guide/apple-tv",
+      "path": "Modules/_upstream/iringo/iRingo.TVKit.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/iringo/iRingo.TVKit.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Firingo%2FiRingo.TVKit.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "iringo",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "iringo",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-iringo-iRingo.TVKit",
       "health": "ok"
     },
     {
@@ -49785,6 +50289,39 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-rabbit-spec-Spec-Siri-LLM-Siri.LLM",
+      "kind": "module",
+      "category": "upstream",
+      "group": "Rabbit-Spec",
+      "name": "Siri 大模型 · Siri.LLM.sgmodule",
+      "desc": "把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。\\n支持 Grok / Claude / GPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。\\n密钥和模型名可以在模块参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。\\n状态看 Surge 的面板。",
+      "icon": "https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/icons/siri-llm.png",
+      "homepage": "",
+      "path": "Modules/_upstream/rabbit-spec/Spec/Siri-LLM/Siri.LLM.sgmodule",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/rabbit-spec/Spec/Siri-LLM/Siri.LLM.sgmodule",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Frabbit-spec%2FSpec%2FSiri-LLM%2FSiri.LLM.sgmodule",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "rabbit-spec",
+        "Surge",
+        "Egern"
+      ],
+      "upstream": true,
+      "author": "rabbit-spec",
+      "clients": [
+        "surge",
+        "egern"
+      ],
+      "client_labels": [
+        "Surge",
+        "Egern"
+      ],
+      "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-rabbit-spec-Spec-Siri-LLM-Siri.LLM",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-rabbit-spec-Spec-Sub-Store-Moore-12hours",
       "kind": "module",
       "category": "upstream",
@@ -50153,7 +50690,7 @@
       "category": "upstream",
       "group": "腾讯体育",
       "name": "广告平台拦截器（腾讯体育兼容版） · AdPlatformBlocker_TencentSports.sgmodule",
-      "desc": "基于 QingRex/LoonKissSurge 的「广告平台拦截器」，仅删除 DOMAIN-SUFFIX,l.qq.com 的 pre-matching REJECT（该规则会让腾讯视频播放器等待约 8 秒广告超时后才起播）。l.qq.com 广告请求改由「腾讯体育去广告」模块本地返回空响应处理。其余规则与原版一致。",
+      "desc": "基于 QingRex/LoonKissSurge 的「广告平台拦截器」，与原版有两处不同：1. 删除 DOMAIN-SUFFIX,l.qq.com 的 pre-matching REJECT（该规则会让腾讯视频播放器等待约 8 秒广告超时后才起播），l.qq.com 广告请求改由「腾讯体育去广告」模块本地返回空响应处理；2. 删除 48 条通用广告联盟与统计规则（穿山甲、广点通、快手、百度联盟等），这些规则会干扰部分 App 启动。其余规则与原版一致。",
       "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png",
       "homepage": "https://hub.kelee.one",
       "path": "Modules/_upstream/tencent-sports/AdPlatformBlocker_TencentSports.sgmodule",
@@ -50188,10 +50725,10 @@
       "kind": "module",
       "category": "upstream",
       "group": "腾讯体育",
-      "name": "腾讯体育去广告 · TencentSportsAdBlock.sgmodule",
-      "desc": "拦截开屏广告，移除首页信息流、会员推广、右上角金币、搜索框滚动热词、个人中心金币与游戏入口、直播间浮窗小广告、赛事页横幅及强制弹窗；支持自定义底部会员栏与推荐服务。已按 User-Agent 隔离 config.ab.qq.com 规则，零误伤腾讯视频。",
+      "name": "Hey腾讯体育！ · TencentSportsAdBlock.sgmodule",
+      "desc": "v1.7.0：优化：不用再装前置模块，单独安装即可，Surge / Egern / Loon / Quantumult X 四端同步。自定义：底部会员栏、推荐服务在模块参数里填。",
       "icon": "",
-      "homepage": "",
+      "homepage": "https://github.com/Hey-sayiwanna/TencentSports-Surge",
       "path": "Modules/_upstream/tencent-sports/TencentSportsAdBlock.sgmodule",
       "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/tencent-sports/TencentSportsAdBlock.sgmodule",
       "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Ftencent-sports%2FTencentSportsAdBlock.sgmodule",
@@ -51123,12 +51660,42 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-zenmofeishi-XClean",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "XClean",
+      "desc": "怎么肥事 · XClean.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/XClean.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/XClean.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2FXClean.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-XClean",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-zenmofeishi-Youtube",
       "kind": "module",
       "category": "upstream",
       "group": "怎么肥事",
-      "name": "YouTube去广告隐藏Shorts版@Aioneas",
-      "desc": "基于稳定版，额外去除首页Shorts，去除首页shorts区块，去除视频播内嵌购推荐卡",
+      "name": "YouTube 自动增强",
+      "desc": "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译",
       "icon": "",
       "homepage": "",
       "path": "Modules/_upstream/zenmofeishi/Youtube.snippet",
@@ -51213,6 +51780,996 @@
       "health": "ok"
     },
     {
+      "id": "up-_upstream-zenmofeishi-cmcc-ad-clean",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "中国移动 App 净化 · cmcc-ad-clean.snippet",
+      "desc": "去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/cmcc-ad-clean.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/cmcc-ad-clean.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fcmcc-ad-clean.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-cmcc-ad-clean",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-alittle",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "一点点奶茶签到 · alittle.snippet",
+      "desc": "怎么肥事 · alittle.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/alittle.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/alittle.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Falittle.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-alittle",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-baidi",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "白帝订奶签到 · baidi.snippet",
+      "desc": "怎么肥事 · baidi.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/baidi.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/baidi.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fbaidi.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-baidi",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-bpzj",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "表盘专辑 解锁会员 · bpzj.snippet",
+      "desc": "怎么肥事 · bpzj.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/bpzj.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/bpzj.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fbpzj.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-bpzj",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-calshot",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "CalShot 每日打卡",
+      "desc": "怎么肥事 · calshot.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/calshot.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/calshot.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fcalshot.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-calshot",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-chenguang",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "晨光牛奶签到 · chenguang.snippet",
+      "desc": "怎么肥事 · chenguang.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/chenguang.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/chenguang.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fchenguang.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-chenguang",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-cmcc-sign",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "中国移动签到 · cmcc-sign.snippet",
+      "desc": "怎么肥事 · cmcc-sign.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/cmcc-sign.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/cmcc-sign.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fcmcc-sign.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-cmcc-sign",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-guoquan",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "锅圈食汇 签到与积分任务 · guoquan.snippet",
+      "desc": "怎么肥事 · guoquan.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/guoquan.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/guoquan.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fguoquan.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-guoquan",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-gyrfalcon",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "GyrfalconVPN 解锁 VIP 节点",
+      "desc": "怎么肥事 · gyrfalcon.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/gyrfalcon.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/gyrfalcon.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fgyrfalcon.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-gyrfalcon",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-hlyl",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "活力伊利签到 · hlyl.snippet",
+      "desc": "怎么肥事 · hlyl.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/hlyl.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/hlyl.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fhlyl.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-hlyl",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-hongze",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "洪泽论坛 签到（多账号） · hongze.snippet",
+      "desc": "怎么肥事 · hongze.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/hongze.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/hongze.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fhongze.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-hongze",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-laichong",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "莱充 签到与视频任务 · laichong.snippet",
+      "desc": "怎么肥事 · laichong.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/laichong.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/laichong.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Flaichong.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-laichong",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-laoniangjiu",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "老娘舅中式快餐 签到与积分商城 · laoniangjiu.snippet",
+      "desc": "怎么肥事 · laoniangjiu.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/laoniangjiu.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/laoniangjiu.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Flaoniangjiu.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-laoniangjiu",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-lbx",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "老百姓大药房 签到 · lbx.snippet",
+      "desc": "怎么肥事 · lbx.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/lbx.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/lbx.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Flbx.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-lbx",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-midea",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "美的服务签到 · midea.snippet",
+      "desc": "怎么肥事 · midea.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/midea.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/midea.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fmidea.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-midea",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-mixc",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "一点万象 签到 · mixc.snippet",
+      "desc": "怎么肥事 · mixc.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/mixc.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/mixc.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fmixc.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-mixc",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-mlnb",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "茉莉奶白 · mlnb.snippet",
+      "desc": "怎么肥事 · mlnb.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/mlnb.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/mlnb.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fmlnb.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-mlnb",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-mtb",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "磨题帮 解锁会员 · mtb.snippet",
+      "desc": "怎么肥事 · mtb.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/mtb.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/mtb.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fmtb.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-mtb",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-ncxs",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "奶茶先生 · ncxs.snippet",
+      "desc": "怎么肥事 · ncxs.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/ncxs.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/ncxs.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fncxs.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-ncxs",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-nio",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "蔚来 签到与惊喜商城 · nio.snippet",
+      "desc": "怎么肥事 · nio.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/nio.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/nio.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fnio.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-nio",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-nodeseek",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "NS论坛 签到 · nodeseek.snippet",
+      "desc": "怎么肥事 · nodeseek.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/nodeseek.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/nodeseek.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fnodeseek.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-nodeseek",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-pdddk",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "拼多多打卡（自动获取 CK） · pdddk.snippet",
+      "desc": "怎么肥事 · pdddk.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/pdddk.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/pdddk.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fpdddk.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-pdddk",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-pingme",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "PingMe 签到+视频奖励",
+      "desc": "怎么肥事 · pingme.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/pingme.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/pingme.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fpingme.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-pingme",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-qqmusic",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "QQ音乐 签到与金币领奖 · qqmusic.snippet",
+      "desc": "怎么肥事 · qqmusic.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/qqmusic.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/qqmusic.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fqqmusic.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-qqmusic",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-suileyoo",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "随乐游 签到 · suileyoo.snippet",
+      "desc": "怎么肥事 · suileyoo.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/suileyoo.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/suileyoo.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fsuileyoo.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-suileyoo",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-t3cx",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "T3打车 签到与福气任务 · t3cx.snippet",
+      "desc": "怎么肥事 · t3cx.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/t3cx.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/t3cx.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Ft3cx.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-t3cx",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-teld",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "特来电签到 · teld.snippet",
+      "desc": "怎么肥事 · teld.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/teld.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/teld.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fteld.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-teld",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-weigang",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "卫岗牛奶签到 · weigang.snippet",
+      "desc": "怎么肥事 · weigang.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/weigang.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/weigang.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fweigang.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-weigang",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-wetalk",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "WeTalk 签到与视频奖励",
+      "desc": "怎么肥事 · wetalk.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/wetalk.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/wetalk.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fwetalk.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-wetalk",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-wxnwhchd",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "皖小能/芜湖充换电 签到 · wxnwhchd.snippet",
+      "desc": "怎么肥事 · wxnwhchd.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/wxnwhchd.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/wxnwhchd.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fwxnwhchd.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-wxnwhchd",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-wytc",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "芜优停车 签到与积分任务 · wytc.snippet",
+      "desc": "怎么肥事 · wytc.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/wytc.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/wytc.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fwytc.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-wytc",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-xxcd",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "星星充电 签到与任务 · xxcd.snippet",
+      "desc": "怎么肥事 · xxcd.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/xxcd.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/xxcd.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fxxcd.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-xxcd",
+      "health": "ok"
+    },
+    {
+      "id": "up-_upstream-zenmofeishi-docs-qx-ymxk",
+      "kind": "module",
+      "category": "upstream",
+      "group": "怎么肥事",
+      "name": "悦马星空 签到 · ymxk.snippet",
+      "desc": "怎么肥事 · ymxk.snippet",
+      "icon": "",
+      "homepage": "",
+      "path": "Modules/_upstream/zenmofeishi/docs/qx/ymxk.snippet",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/_upstream/zenmofeishi/docs/qx/ymxk.snippet",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2F_upstream%2Fzenmofeishi%2Fdocs%2Fqx%2Fymxk.snippet",
+      "usage_tier": "optional",
+      "tags": [
+        "上游",
+        "zenmofeishi",
+        "Quantumult X"
+      ],
+      "upstream": true,
+      "author": "zenmofeishi",
+      "clients": [
+        "quanx"
+      ],
+      "client_labels": [
+        "Quantumult X"
+      ],
+      "hint": "适用：Quantumult X。按需添加，勿一次全开。",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-zenmofeishi-docs-qx-ymxk",
+      "health": "ok"
+    },
+    {
       "id": "up-_upstream-zenmofeishi-helloobike",
       "kind": "module",
       "category": "upstream",
@@ -51248,7 +52805,7 @@
       "category": "upstream",
       "group": "怎么肥事",
       "name": "黑料不打烊净化 · hlwxx_remove_ads.snippet",
-      "desc": "怎么肥事 · hlwxx_remove_ads.snippet",
+      "desc": "heiliao.com 2026-12 改版适配：关闭 SSP 广告层与广告 SDK，清空 PGX 信息流/详情页/悬浮轮播广告，关闭底部弹窗与首页广告弹窗，隐藏「添加到主屏幕」横幅，清空播放器前后贴与暂停广告，关闭双旦悬浮/弹窗，去除底部FAQ与官方入口文案及文章页官网入口推荐块，屏蔽统计与广告埋点",
       "icon": "",
       "homepage": "",
       "path": "Modules/_upstream/zenmofeishi/hlwxx_remove_ads.snippet",
@@ -52406,7 +53963,7 @@
       "kind": "module",
       "category": "upstream",
       "group": "iRingo",
-      "name": " iRingo: 📺 TV app · iringo-others.sgmodule",
+      "name": " iRingo: 📺 TVKit · iringo-others.sgmodule",
       "desc": "全面自定义「TV app」功能",
       "icon": "https://developer.apple.com/assets/elements/icons/apple-tv/apple-tv-128x128.png",
       "homepage": "https://NSRingo.github.io/guide/apple-tv",
@@ -52931,7 +54488,7 @@
       "category": "upstream",
       "group": "本仓补丁",
       "name": "解锁合集 · unlock-collection.module",
-      "desc": "更新：2026-12-02 09:53 ⚠️ 体积大易抬内存，建议改挑单条自组。",
+      "desc": "更新：2026-12-02 09:53 · Script Hub 正式版 https://script.hub/ ⚠️ 体积大易抬内存，建议改挑单条自组。",
       "icon": "",
       "homepage": "",
       "path": "Modules/unlock-collection.module",
@@ -54161,24 +55718,6 @@
       "share_url": "https://oo226.github.io/egern-config/#id=boxjs-pp_parking"
     },
     {
-      "id": "boxjs-PearVideoSettings",
-      "kind": "boxjs-app",
-      "category": "boxjs",
-      "group": "播放器",
-      "name": "PearVideo 播放器设置",
-      "desc": "",
-      "icon": "https://raw.githubusercontent.com/sE7En0908/Icon/refs/heads/master/1818.png",
-      "path": "Modules/egern.boxjs.json#PearVideoSettings",
-      "url": "https://raw.githubusercontent.com/oo226/egern-config/main/Modules/egern.boxjs.json",
-      "add_url": "http://boxjs.com/#/app/PearVideoSettings",
-      "usage_tier": "optional",
-      "tags": [
-        "BoxJS",
-        "播放器"
-      ],
-      "share_url": "https://oo226.github.io/egern-config/#id=boxjs-PearVideoSettings"
-    },
-    {
       "id": "boxjs-pingme_capture",
       "kind": "boxjs-app",
       "category": "boxjs",
@@ -54449,24 +55988,6 @@
       "share_url": "https://oo226.github.io/egern-config/#id=boxjs-iios_checkin"
     },
     {
-      "id": "boxjs-InsavSettings",
-      "kind": "boxjs-app",
-      "category": "boxjs",
-      "group": "播放器",
-      "name": "insav 播放器设置",
-      "desc": "",
-      "icon": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/box.png",
-      "path": "Modules/egern.boxjs.json#InsavSettings",
-      "url": "https://raw.githubusercontent.com/oo226/egern-config/main/Modules/egern.boxjs.json",
-      "add_url": "http://boxjs.com/#/app/InsavSettings",
-      "usage_tier": "optional",
-      "tags": [
-        "BoxJS",
-        "播放器"
-      ],
-      "share_url": "https://oo226.github.io/egern-config/#id=boxjs-InsavSettings"
-    },
-    {
       "id": "boxjs-iMaoTai",
       "kind": "boxjs-app",
       "category": "boxjs",
@@ -54519,24 +56040,6 @@
         "签到 / 抓参"
       ],
       "share_url": "https://oo226.github.io/egern-config/#id=boxjs-fmz200_macat_signin"
-    },
-    {
-      "id": "boxjs-PorntubeSettings",
-      "kind": "boxjs-app",
-      "category": "boxjs",
-      "group": "播放器",
-      "name": "porntube 设置",
-      "desc": "",
-      "icon": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/box.png",
-      "path": "Modules/egern.boxjs.json#PorntubeSettings",
-      "url": "https://raw.githubusercontent.com/oo226/egern-config/main/Modules/egern.boxjs.json",
-      "add_url": "http://boxjs.com/#/app/PorntubeSettings",
-      "usage_tier": "optional",
-      "tags": [
-        "BoxJS",
-        "播放器"
-      ],
-      "share_url": "https://oo226.github.io/egern-config/#id=boxjs-PorntubeSettings"
     },
     {
       "id": "boxjs-xjh51_player",
@@ -54861,24 +56364,6 @@
         "Yuheng"
       ],
       "share_url": "https://oo226.github.io/egern-config/#id=boxjs-yuheng.ncsp"
-    },
-    {
-      "id": "boxjs-QiyouShequSettings",
-      "kind": "boxjs-app",
-      "category": "boxjs",
-      "group": "播放器",
-      "name": "妻友社区 播放器设置",
-      "desc": "",
-      "icon": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/box.png",
-      "path": "Modules/egern.boxjs.json#QiyouShequSettings",
-      "url": "https://raw.githubusercontent.com/oo226/egern-config/main/Modules/egern.boxjs.json",
-      "add_url": "http://boxjs.com/#/app/QiyouShequSettings",
-      "usage_tier": "optional",
-      "tags": [
-        "BoxJS",
-        "播放器"
-      ],
-      "share_url": "https://oo226.github.io/egern-config/#id=boxjs-QiyouShequSettings"
     },
     {
       "id": "boxjs-string_replace",
@@ -55707,24 +57192,6 @@
         "签到 / 抓参"
       ],
       "share_url": "https://oo226.github.io/egern-config/#id=boxjs-yuheng.qdreader"
-    },
-    {
-      "id": "boxjs-video",
-      "kind": "boxjs-app",
-      "category": "boxjs",
-      "group": "播放器",
-      "name": "选择你喜欢的播放器",
-      "desc": "",
-      "icon": "https://raw.githubusercontent.com/ios151/-/main/dingdangmao.jpg",
-      "path": "Modules/egern.boxjs.json#video",
-      "url": "https://raw.githubusercontent.com/oo226/egern-config/main/Modules/egern.boxjs.json",
-      "add_url": "http://boxjs.com/#/app/video",
-      "usage_tier": "optional",
-      "tags": [
-        "BoxJS",
-        "播放器"
-      ],
-      "share_url": "https://oo226.github.io/egern-config/#id=boxjs-video"
     },
     {
       "id": "boxjs-yuheng.kuwo",
@@ -57126,5 +58593,5 @@
       "health": "ok"
     }
   ],
-  "total": 1752
+  "total": 1798
 }

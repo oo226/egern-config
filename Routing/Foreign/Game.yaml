@@ -1,9 +1,11 @@
 # 规则名称: Game
-# 规则统计: 547
+# 规则统计: 628
 
 domain_set:
   - cloudsync-prod.s3.amazonaws.com
   - eaasserts-a.akamaihd.net
+  - gog-cdn-lumen.secure2.footprint.net
+  - lv.queniujq.cn
   - originasserts.akamaized.net
 domain_keyword_set:
   - steambroadcast
@@ -12,14 +14,20 @@ domain_keyword_set:
 domain_suffix_set:
   - 100classicbooks.com
   - ac-pocketcamp.com
+  - aki-game.com
+  - aki-game.net
+  - aki-game2.com
+  - aki-game2.net
   - amiibo.com
   - anthemgame.com
   - anthemthegame.com
   - apexlegends.com
   - api-priconne-redive.cygames.jp
+  - arcane.com
   - avatargarenanow-a.akamaihd.net
   - awayoutgame.com
   - ayudanintendo.com
+  - bandletale.com
   - battle.net
   - battlebreakers.com
   - battlefield.com
@@ -37,10 +45,13 @@ domain_suffix_set:
   - battlenet.com.cn
   - bejeweledstars.com
   - bejewled-stars.com
+  - benghuai.com
   - beth.games
   - bethesda.net
   - bethesdagamestudios.com
   - bethsoft.com
+  - bh3.com
+  - bhsr.com
   - bioware.com
   - biowarestore.com
   - blackboxgames.com
@@ -74,9 +85,11 @@ domain_suffix_set:
   - cdp.cloud.unity3d.com
   - championshipseriesleague.com
   - chillingo.com
+  - client-update.queniuqe.com
   - cloudsync-prod.s3.amazonaws.com
   - cncrivals.com
   - commandandconquer.com
+  - competetft.com
   - conquerwithcharacter.com
   - convrgencegame.com
   - crysis.jp
@@ -88,8 +101,10 @@ domain_suffix_set:
   - dawngatechronicles.com
   - deadspacegame.com
   - di.res.netease.com
+  - diablo.com
   - diablo3.com
   - diablo3.nosdn.127.net
+  - diablo4.com
   - diabloimmortal.com
   - dialga.com
   - dice.se
@@ -101,6 +116,9 @@ domain_suffix_set:
   - dl.steam.ksyna.com
   - dlmobilegarena-a.akamaihd.net
   - donkeykongcountryreturns.com
+  - doom.com
+  - dota2.com
+  - dota2.com.cn
   - dota2.wmsj.cn
   - dragonage.com
   - dragonagekeep.com
@@ -138,8 +156,10 @@ domain_suffix_set:
   - easy.ac
   - easyanticheat.net
   - edge.steam-dns.top.comcast.net
+  - elderscrolls.com
   - electronicarts.com
   - electronicarts.fr
+  - emea-competitiveops.com
   - epicgames.com
   - epicgames.dev
   - excitebots.com
@@ -152,6 +172,7 @@ domain_suffix_set:
   - firesidegatherings.com
   - flipnotestudio.com
   - fortnite.com
+  - forza.net
   - forzamotorsport.net
   - forzaracingchampionship.com
   - forzarc.com
@@ -175,16 +196,20 @@ domain_suffix_set:
   - ghostgames.com
   - giratina.com
   - gloryofheracles.com
+  - gog-services.com
   - gog-statics.com
   - gog.com
   - gog.qtlglb.com
+  - gogalaxy.com
   - gogalaxy.gog-statics.com
+  - gstore.val.manlaxy.com
   - hackyourconsole.com
   - hearthstone.nosdn.127.net
   - helpshift.com
   - heroes.nos.netease.com
   - heroesofdragonage.com
   - heroesofthestorm.com
+  - hextechmayhem.com
   - historyofdota.com
   - historyofdota.net
   - historyofdota.org
@@ -195,11 +220,20 @@ domain_suffix_set:
   - hoyoverse.com
   - humblebundle.com
   - hutpromos.com
+  - hygxbgd.com
   - industrialtoys.com
   - instituteofwar.org
   - juequling.com
   - kirbysepicyarn.com
   - kirbysuperstarultra.com
+  - kurobbs.com
+  - kurogame-service.com
+  - kurogame.com
+  - kurogame.net
+  - kurogame.xyz
+  - kurogames-ads.com
+  - kurogames.com
+  - kurogames.net
   - kyurem.com
   - lcsmerch.com
   - leaguehighschool.com
@@ -217,6 +251,8 @@ domain_suffix_set:
   - learnwithleague.com
   - legendofzelda.cn
   - legendofzelda.com.cn
+  - log-upload-os.hoyoverse.com
+  - log-upload.mihoyo.com
   - lol-europe.com
   - lolclub.org
   - lolespor.com
@@ -246,16 +282,28 @@ domain_suffix_set:
   - maxis.com
   - media-rockstargames-com.akamaized.net
   - menu-static.gog-statics.com
+  - mhystatic.com
+  - mhyurl.cn
+  - mihayo.com
+  - mihayou.com
+  - mihoyo.com
+  - mihoyocg.com
+  - mihoyocloud.com
+  - mihoyogift.com
+  - mihoyomall.com
   - miitomo.com
   - miitomo.com.cn
   - miiverse.com
+  - minecraft-services.net
   - minecraft.net
+  - minecraftservices.com
   - minecraftshop.com
   - mirrorsedge.com
   - mirrorsedge.jp
   - mirrorsedge.net
   - mirrorsedge2.com
   - mirrorsedge2d.com
+  - miyoushe.com
   - mojang.com
   - molesports.com
   - msgamestudios.com
@@ -279,6 +327,7 @@ domain_suffix_set:
   - needforspeedtherun.com
   - needforspeedtimeattack.com
   - needforspeedundergroundeast.com
+  - nentindo.net
   - newsupermariobrosu.com
   - nfsworld.com
   - nintendo-europe-sales.com
@@ -330,6 +379,7 @@ domain_suffix_set:
   - overwatch.nosdn.127.net
   - paragon.com
   - personaltrainermath.com
+  - pjsekai.sega.jp
   - plantsvszombies2.com
   - play4free.com
   - playapex.com
@@ -338,6 +388,8 @@ domain_suffix_set:
   - playnintendo.com
   - playoverwatch.com
   - playparagon.com
+  - playriftbound.com
+  - playruneterra.com
   - playstation.com
   - playstation.net
   - playstationnetwork.com
@@ -349,6 +401,7 @@ domain_suffix_set:
   - pokemon-moon.com
   - pokemon-sun.com
   - pokemon-sunmoon.com
+  - pokemon-unitepgame.com
   - pokemon.com
   - pokemonbank.com
   - pokemonblackwhite.com
@@ -369,29 +422,40 @@ domain_suffix_set:
   - pokemonwifi.net
   - popcap.com
   - prd-priconne-redive.akamaized.net
+  - priconne-redive.jp
   - productcard.gog-statics.com
   - projectapex.com
   - pvp.net
   - pvp.tv
   - pvzgw2.com
   - pvzheroes.com
+  - rdatasrv.net
   - renovacionxboxlive.com
+  - rgmerch.io
   - rgpub.io
   - riot-games.com
+  - riot-store.co.kr
   - riot.com
   - riot.net
+  - riotcdn.com
   - riotcdn.net
+  - riotesports.com
+  - riotesportsdata.com
   - riotforgegames.com
   - riotgames.co.kr
   - riotgames.com
   - riotgames.info
+  - riotgames.io
   - riotgames.jp
   - riotgames.net
   - riotgames.tv
   - riotpin.com
   - riotpoints.com
+  - riotsports.com
   - roborecall.com
   - rockstargames.com
+  - rockstarnorth.com
+  - rsg.ms
   - rsg.sc
   - rstatic.net
   - rtm.tnt-ea.com
@@ -400,10 +464,12 @@ domain_suffix_set:
   - sc2.nosdn.127.net
   - seagroup.com
   - seaofsolitude.com
+  - sekai.colorfulpalette.org
   - shadowcomplex.com
   - simcity-buildit.com
   - simcity.com
   - skate2.com
+  - songofnunu.com
   - sonyentertainmentnetwork.com
   - spearhead.kr
   - speedhunters.com
@@ -438,13 +504,16 @@ domain_suffix_set:
   - steam.tv
   - steambroadcast.akamaized.net
   - steamcdn-a.akamaihd.net
+  - steamchina.com
   - steamcommunity-a.akamaihd.net
   - steamcommunity.com
+  - steamconnecttest.com
   - steamcontent.com
   - steamcontent.tnkjmec.com
   - steamdeck.com
   - steamgames.com
   - steammobile.akamaized.net
+  - steamos.cloud
   - steampipe-kr.akamaized.net
   - steampipe-partner.akamaized.net
   - steampipe.akamaized.net
@@ -475,10 +544,13 @@ domain_suffix_set:
   - swjfo.com
   - swtor.com
   - swtor.net
+  - teamfighttactics.com
   - teamneedforspeed.com
   - tellmewhygame.com
+  - tellstones.com
   - thedreadwolfrises.com
   - thelegendarystarfy.com
+  - themageseeker.com
   - themisweeps.com
   - thesims.com
   - thesims3.com
@@ -493,6 +565,7 @@ domain_suffix_set:
   - ubisoft-orbit-savegames.s3.amazonaws.com
   - ubisoft-uplay-savegames.s3.amazonaws.com
   - ubisoft.com
+  - ubisoftconnect.com
   - ulol.com
   - ultimaforever.com
   - ultimaonline.com
@@ -505,6 +578,8 @@ domain_suffix_set:
   - uoherald.com
   - uplay.com
   - uplaypc-s-ubisoft.cdn.ubi.com
+  - valorantesports.com
+  - valve.net
   - valvesoftware.com
   - videos-rockstargames-com.akamaized.net
   - visceralgames.com
@@ -518,11 +593,14 @@ domain_suffix_set:
   - wiisportsresort.com
   - wiiugamepad.com
   - wiivc.net
+  - wildriftesports.com
   - wmsjsteam.com
   - worldofwarcraft.com
   - wow.nosdn.127.net
   - wowchina.com
+  - wutheringwaves.cn
   - www4-static.gog-statics.com
+  - xbox
   - xbox.co
   - xbox.com
   - xbox.eu
@@ -549,5 +627,9 @@ domain_suffix_set:
   - xn--mts47c3w9b1qr.net
   - yogify.com
   - yoshisnewisland.com
+  - yuanshen.com
+  - zenlesszonezero.com
   - '神奇宝贝.cn'
   - '神奇宝贝.net'
+domain_regex_set:
+  - '^.+-mihayo\.akamaized\.net$'
