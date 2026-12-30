@@ -48,6 +48,18 @@ if (typeof $response === "undefined") {
     $done({});
   }
 } else if (
+  /^https?:\/\/(?:app|matchweb)\.sports\.qq\.com\/trpc\.dorae\.coin\.Coin\/ADTask(?:\?.*)?$/.test(
+    url
+  )
+) {
+  $done({
+    body: JSON.stringify({
+      code: 0,
+      data: { adTasks: [] },
+      traceID: ""
+    })
+  });
+} else if (
   /^https?:\/\/matchweb\.sports\.qq\.com\/trpc\.dorae\.coin\.Coin\/CoinLayer(?:\?.*)?$/.test(
     url
   )

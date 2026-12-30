@@ -7,7 +7,22 @@ function parseArgs(raw) {
     rec_service: "0"
   };
 
+  // Loon 插件 argument=[{vip_tab},{rec_service}] 传进来的是对象 {vip_tab: "…", rec_service: "…"}
+  if (raw && typeof raw === "object") {
+    for (const k of Object.keys(raw)) {
+      if (raw[k] !== undefined && raw[k] !== null && String(raw[k]).trim() !== "") out[k] = String(raw[k]).trim();
+    }
+    return out;
+  }
+
   if (typeof raw !== "string" || !raw.trim()) return out;
+
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+    try {
+      return parseArgs(JSON.parse(trimmed));
+    } catch (_) {}
+  }
 
   for (const part of raw.split("&")) {
     const eqIndex = part.indexOf("=");

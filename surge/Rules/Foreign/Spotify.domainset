@@ -1,10 +1,13 @@
 # AUTO-EXPORTED from Routing/Foreign/Spotify.yaml
 # Format: Surge DOMAIN-SET (leading '.' = suffix). scripts/export-surge-rulesets.py
-# Total entries: 17
+# Total entries: 23
 
+cdn-spotify-experiments.conductrics.com
+spotify.map.fastlylb.net
 .audio-ak-spotify-com.akamaized.net
 .byspotify.com
 .heads4-ak-spotify-com.akamaized.net
+.lifeatspotify.com
 .pscdn.co
 .scdn.co
 .spoti.fi
@@ -13,9 +16,12 @@
 .spotify.app.link
 .spotify.com
 .spotify.design
+.spotify.link
 .spotifycdn.com
 .spotifycdn.net
 .spotifycharts.com
 .spotifycodes.com
 .spotifyforbrands.com
+.spotifyforvendors.com
 .spotifyjobs.com
+.tospotify.com
