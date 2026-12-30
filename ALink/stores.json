@@ -1,0 +1,80 @@
+{
+  "name": "安卓应用商店 · 三合一",
+  "nameEn": "Android App Stores",
+  "identifier": "community.android.stores.trio",
+  "subtitle": "Uptodown · Aptoide · Google Play",
+  "subtitleEn": "Uptodown · Aptoide · Google Play",
+  "description": "第三方测试源，安装包来自 Aptoide 公共仓库。未在 ALink 真机测试。",
+  "iconURL": "https://pool.img.aptoide.com/carolyne-silva/a4a27be4bb6f17cd3fbb159dd7344146_icon.png",
+  "website": "https://github.com/oo226/egern-config/tree/main/ALink",
+  "tintColor": "#266FAE",
+  "apps": [
+    {
+      "packageName": "com.uptodown",
+      "bundleIdentifier": "com.uptodown",
+      "name": "Uptodown App Store",
+      "subtitle": "旧版 5.94，可尝试应用内更新。新版见 https://uptodown-android.cn.uptodown.com/android",
+      "localizedDescription": "旧版 5.94，可尝试应用内更新。新版见 https://uptodown-android.cn.uptodown.com/android 安装包来源为 Aptoide 公共仓库。",
+      "category": "utilities",
+      "iconURL": "https://pool.img.aptoide.com/morticiasstore/91b4c704e4caf62ed24f093dcca32295_icon.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "5.94",
+          "versionCode": 594,
+          "date": "2024-04-30",
+          "downloadURL": "https://pool.apk.aptoide.com/morticiasstore/com-uptodown-594-67532386-11b623860e2f52ccb53564ebf5c6496b.apk",
+          "size": 7533645,
+          "sha256": "1b91d91f4775e33b7f02bac8642e1fdcfcebeb05fa2ee36f672cde5f46399914",
+          "abi": "universal",
+          "localizedDescription": "旧版 5.94，可尝试应用内更新。新版见 https://uptodown-android.cn.uptodown.com/android"
+        }
+      ]
+    },
+    {
+      "packageName": "cm.aptoide.pt",
+      "bundleIdentifier": "cm.aptoide.pt",
+      "name": "Aptoide",
+      "subtitle": "安卓应用与游戏商店",
+      "localizedDescription": "安卓应用与游戏商店 安装包来源为 Aptoide 公共仓库。",
+      "category": "utilities",
+      "iconURL": "https://pool.img.aptoide.com/carolyne-silva/a4a27be4bb6f17cd3fbb159dd7344146_icon.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "10.0.9",
+          "versionCode": 13017,
+          "date": "2026-12-29",
+          "downloadURL": "https://pool.apk.aptoide.com/carolyne-silva/cm-aptoide-pt-13017-78191547-adccab4d22d4d6d1197b79259daf0e8a.apk",
+          "size": 24357690,
+          "sha256": "923e1254f424ac03f62c347130f308c8fb25fcf0d2bee527a18861b083119352",
+          "abi": "universal",
+          "localizedDescription": "安卓应用与游戏商店"
+        }
+      ]
+    },
+    {
+      "packageName": "com.android.vending",
+      "bundleIdentifier": "com.android.vending",
+      "name": "Google Play 商店",
+      "subtitle": "仅含商店客户端，登录和下载依赖谷歌服务及设备认证。",
+      "localizedDescription": "仅含商店客户端，登录和下载依赖谷歌服务及设备认证。 安装包来源为 Aptoide 公共仓库。",
+      "category": "utilities",
+      "iconURL": "https://pool.img.aptoide.com/appupdaterx/693af774c26d566664466ff266899705_icon.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "52.9.21-24 [0] [PR] 968642861",
+          "versionCode": 85292100,
+          "date": "2026-12-15",
+          "downloadURL": "https://pool.apk.aptoide.com/appupdaterx/com-android-vending-85292100-77920670-37934eedbb35fa4737fcfb1f70c4fc93.apk",
+          "size": 106020565,
+          "sha256": "444e41ee8ef6ec8c55815087c51c28e516ea32f93d856f8bdd0025bb6fc36bc2",
+          "abi": "universal",
+          "localizedDescription": "仅含商店客户端，登录和下载依赖谷歌服务及设备认证。"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
