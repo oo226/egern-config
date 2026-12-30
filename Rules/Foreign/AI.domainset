@@ -1,6 +1,6 @@
 # AUTO-EXPORTED from Routing/Foreign/AI.yaml
 # Format: Surge DOMAIN-SET (leading '.' = suffix). scripts/export-surge-rulesets.py
-# Total entries: 57
+# Total entries: 59
 
 ai.google.dev
 aicode.googleapis.com
@@ -18,6 +18,7 @@ daily-cloudcode-pa.googleapis.com
 daily-cloudcode-pa.sandbox.googleapis.com
 file.oaiusercontent.com
 gateway.ai.cloudflare.com
+geminiweb-pa.clients6.google.com
 jules.google.com
 openrouter.ai
 robinfrontend-pa.googleapis.com
@@ -54,6 +55,7 @@ server.self-serve.windsurf.com
 .notebooklm.google.com
 .oaistatic.com
 .openart.ai
+.opencode.ai
 .perplexity.ai
 .poe.com
 .proactivebackend-pa.googleapis.com
