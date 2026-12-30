@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import ssl
 import sys
 import urllib.request
@@ -31,16 +32,15 @@ def fetch_bytes(url: str) -> bytes:
 def main() -> None:
     try:
         data = fetch_bytes(URL)
-        if not data or data[:1] != b"{":
-            raise ValueError("invalid json")
-        DEST.parent.mkdir(parents=True, exist_ok=True)
-        DEST.write_bytes(data)
-        print(f"ok: {DEST}")
+        if not isinstance(json.loads(data), dict):
+            raise ValueError("invalid JSON object")
     except Exception as exc:
-        if DEST.is_file():
-            print(f"keep: {DEST} ({exc})")
-        else:
-            raise SystemExit(f"fail: {exc}") from exc
+        action = "KEEP" if DEST.is_file() else "SKIP"
+        print(f"::warning::{action} {DEST.name}: {exc}")
+        return
+    DEST.parent.mkdir(parents=True, exist_ok=True)
+    DEST.write_bytes(data)
+    print(f"ok: {DEST}")
 
 
 if __name__ == "__main__":

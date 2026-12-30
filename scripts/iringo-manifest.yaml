@@ -1,9 +1,9 @@
 # NSRingo/iRingo standalone modules — NOT merged into adblock/unlock collections.
-# Maps / Weather / Location: separate URLs; TV + TestFlight + News: iringo-others.sgmodule
+# Maps / Weather / Location: separate URLs; TV + News: iringo-others.sgmodule
 
 standalone:
   - id: maps
-    repo: NSRingo/Maps
+    repo: NSRingo/MapKit
     asset: iRingo.Maps.sgmodule
     output: iringo-maps.sgmodule
 
@@ -22,7 +22,7 @@ others_merge:
   # TestFlight 不再并入：MitM testflight.apple.com 会令 join 页转圈；需要换区请单独装 NSRingo/TestFlight
   title: " iRingo 其他（TV / News；不含 TestFlight）"
   repos:
-    - repo: NSRingo/TV
-      asset: iRingo.TV.sgmodule
+    - repo: NSRingo/TVKit
+      asset: iRingo.TVKit.sgmodule
     - repo: NSRingo/News
       asset: iRingo.News.sgmodule

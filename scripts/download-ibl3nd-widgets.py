@@ -43,6 +43,8 @@ def raw_url(path: str) -> str:
 def list_repo_files() -> list[str]:
     api = f"https://api.github.com/repos/{REPO}/git/trees/{BRANCH}?recursive=1"
     payload = json.loads(fetch_bytes(api))
+    if not payload.get("tree") or payload.get("truncated"):
+        raise ValueError("incomplete repository tree")
     files: list[str] = []
     for item in payload.get("tree", []):
         if item.get("type") != "blob":
@@ -63,15 +65,15 @@ def mirror_file(rel_path: str) -> str:
     url = raw_url(rel_path)
     try:
         data = fetch_bytes(url)
-        if not data or data[:200].lstrip().startswith(b"<!DOCTYPE"):
+        if not data.strip() or data[:512].lstrip().lower().startswith((b"<!doctype", b"<html")):
             raise ValueError("invalid payload")
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-        return "ok"
     except Exception as exc:
         if dest.is_file() and dest.stat().st_size > 0:
             return f"keep ({exc})"
         return f"fail ({exc})"
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return "ok"
 
 
 def write_manifest(files: list[str]) -> None:
@@ -103,7 +105,11 @@ def write_manifest(files: list[str]) -> None:
 
 
 def main() -> None:
-    files = list_repo_files()
+    try:
+        files = list_repo_files()
+    except Exception as exc:
+        print(f"::warning::SKIP {REPO} tree, retaining existing widgets and manifest: {exc}")
+        return
     ok = keep = fail = 0
     mirrored: list[str] = []
     print(f"found {len(files)} widget scripts in {REPO}")
@@ -116,11 +122,14 @@ def main() -> None:
         elif status.startswith("keep"):
             keep += 1
             mirrored.append(rel)
-            print(f"KEEP {Path(rel).name} {status}")
+            print(f"::warning::KEEP {Path(rel).name} {status}")
         else:
             fail += 1
-            print(f"FAIL {rel} {status}")
-    write_manifest(mirrored)
+            print(f"::warning::SKIP {rel} {status}")
+    if mirrored:
+        write_manifest(mirrored)
+    else:
+        print("::warning::No usable widgets, retaining previous manifest")
     print(f"ibl3nd summary ok={ok} keep={keep} fail={fail} manifest={MANIFEST.name}")
 
 

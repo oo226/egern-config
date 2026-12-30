@@ -23,7 +23,7 @@ def main() -> None:
     header = (
         "# AUTO-PUBLISHED by scripts/publish-unbreak-rules.py\n"
         "# 类型: 分流规则 — 规则修正（避免误杀，强制 DIRECT）\n"
-        "# Source: Centralmatrix3/Matrix-io Egern/Ruleset/Unbreak.yaml\n"
+        "# Source: Centralmatrix3/Matrix-io Ruleset/Egern/Unbreak.yaml\n"
         "# Do not edit manually. Updated by GitHub Actions after upstream sync.\n\n"
     )
     if text.startswith("# 规则名称:"):

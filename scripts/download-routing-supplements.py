@@ -9,14 +9,14 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ROUTING_FOREIGN, ROUTING_UPSTREAM
+from paths import ROUTING_UPSTREAM
 
 CTX = ssl.create_default_context()
 MIRROR = "https://ghproxy.net/"
 
 RABBIT_BASE = "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules"
 MATRIX_UNBREAK = (
-    "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Egern/Ruleset/Unbreak.yaml"
+    "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Egern/Unbreak.yaml"
 )
 
 EULAC_BASE = "https://raw.githubusercontent.com/eulac-dev/Proxy/refs/heads/main/Loon/Rules"
@@ -54,68 +54,36 @@ def fetch_bytes(url: str) -> bytes:
 def mirror_file(url: str, dest: Path) -> str:
     try:
         data = fetch_bytes(url)
-        if not data or data[:200].lstrip().startswith(b"<!DOCTYPE"):
+        head = data.decode("utf-8-sig").lstrip().lower()
+        if not head or head.startswith(("<!doctype", "<html", "404: not found")):
             raise ValueError("invalid payload")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-        return "ok"
     except Exception as exc:
         if dest.is_file() and dest.stat().st_size > 0:
             return f"keep ({exc})"
-        return f"fail ({exc})"
+        return f"skip ({exc})"
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    temp = dest.with_name(dest.name + ".tmp")
+    temp.write_bytes(data)
+    temp.replace(dest)
+    return "ok"
 
 
 def main() -> None:
-    rabbit_dir = ROUTING_UPSTREAM / "rabbit"
-    app_dir = ROUTING_UPSTREAM / "app-lists"
-    ok = keep = fail = 0
-
-    for name in ("China.list", "ChinaCIDR.list"):
-        dest = rabbit_dir / name
-        status = mirror_file(f"{RABBIT_BASE}/{name}", dest)
-        _tally(status, name, ok, keep, fail)
-
-    eulac_dir = ROUTING_UPSTREAM / "eulac"
-    for name, url in EULAC_LISTS.items():
-        dest = eulac_dir / f"{name}.lsr"
-        status = mirror_file(url, dest)
-        if status == "ok":
-            ok += 1
-            print(f"OK eulac/{name}.lsr")
-        elif status.startswith("keep"):
-            keep += 1
-            print(f"KEEP eulac/{name}.lsr {status}")
-        else:
-            fail += 1
-            print(f"FAIL eulac/{name}.lsr {status}")
-
-    dest = ROUTING_UPSTREAM / "matrix" / "Unbreak.yaml"
-    status = mirror_file(MATRIX_UNBREAK, dest)
-    print(f"{status}: matrix/Unbreak.yaml")
-
-    for name, url in APP_LISTS.items():
-        dest = app_dir / f"{name}.list"
-        status = mirror_file(url, dest)
-        if status == "ok":
-            ok += 1
-            print(f"OK app-lists/{name}.list")
-        elif status.startswith("keep"):
-            keep += 1
-            print(f"KEEP app-lists/{name}.list {status}")
-        else:
-            fail += 1
-            print(f"FAIL app-lists/{name}.list {status}")
-
-    print(f"routing supplements summary ok={ok} keep={keep} fail={fail}")
-
-
-def _tally(status: str, name: str, ok: int, keep: int, fail: int) -> None:
-    if status == "ok":
-        print(f"OK rabbit/{name}")
-    elif status.startswith("keep"):
-        print(f"KEEP rabbit/{name} {status}")
-    else:
-        print(f"FAIL rabbit/{name} {status}")
+    sources = {
+        "rabbit/China.list": f"{RABBIT_BASE}/China.list",
+        "rabbit/ChinaCIDR.list": f"{RABBIT_BASE}/ChinaCIDR.list",
+        **{f"eulac/{name}.lsr": url for name, url in EULAC_LISTS.items()},
+        "matrix/Unbreak.yaml": MATRIX_UNBREAK,
+        **{f"app-lists/{name}.list": url for name, url in APP_LISTS.items()},
+    }
+    totals = {"ok": 0, "keep": 0, "skip": 0}
+    for name, url in sources.items():
+        status = mirror_file(url, ROUTING_UPSTREAM / name)
+        totals[status.split()[0]] += 1
+        prefix = "" if status == "ok" else "::warning::"
+        print(f"{prefix}{status}: {name}")
+    print("routing supplements summary", " ".join(f"{k}={v}" for k, v in totals.items()))
 
 
 if __name__ == "__main__":

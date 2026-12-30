@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exit non-zero when catalog health checks find broken links."""
+"""Report upstream warnings and fail strict checks for broken local artifacts."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ CATALOG = ROOT / "site" / "catalog.json"
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--strict", action="store_true", help="Exit 1 on any failure")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 on broken local links")
     parser.add_argument("--report", action="store_true", help="Print markdown report")
     args = parser.parse_args()
 
@@ -33,25 +33,24 @@ def main() -> None:
         for item in local_broken[:20]:
             lines.append(f"- `{item.get('id')}` — {item.get('url')}")
         lines.append("")
-    if upstream_broken:
-        lines.append(f"### Upstream script-path failed ({upstream.get('fail', 0)})")
+    upstream_failed = upstream.get("fail") or len(upstream_broken)
+    if upstream_failed:
+        lines.append(f"### Upstream script-path warnings ({upstream_failed})")
         for row in upstream_broken:
             lines.append(f"- {row.get('url')}")
         lines.append("")
-    if not local_broken and not upstream_broken:
+    if not local_broken and not upstream_failed:
         lines.append("All checked links OK.")
 
     report = "\n".join(lines)
     if args.report:
         print(report)
 
-    failed = bool(local_broken or upstream_broken)
-    if failed:
-        print(f"health: FAIL local={len(local_broken)} upstream={upstream.get('fail', 0)}")
-    else:
-        print("health: OK")
-
-    if args.strict and failed:
+    if upstream_failed:
+        print(f"::warning::{upstream_failed} upstream script URL(s) unavailable. See catalog health report.")
+    status = "FAIL" if local_broken else "WARN" if upstream_failed else "OK"
+    print(f"health: {status} local={len(local_broken)} upstream={upstream_failed}")
+    if args.strict and local_broken:
         raise SystemExit(1)
 
 

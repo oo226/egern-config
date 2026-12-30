@@ -65,8 +65,8 @@ def fetch(url: str) -> bytes:
 def list_tree() -> list[str]:
     url = f"https://api.github.com/repos/{REPO}/git/trees/{BRANCH}?recursive=1"
     data = json.loads(fetch(url).decode("utf-8"))
-    if data.get("truncated"):
-        print("WARN: yuheng tree truncated")
+    if not data.get("tree") or data.get("truncated"):
+        raise ValueError("incomplete repository tree")
     return [t["path"] for t in data.get("tree") or [] if t.get("type") == "blob" and t.get("path")]
 
 
@@ -122,7 +122,11 @@ def module_out_name(rel: str) -> str:
 
 
 def main() -> None:
-    paths = list_tree()
+    try:
+        paths = list_tree()
+    except Exception as exc:
+        print(f"::warning::SKIP {REPO} tree, retaining existing files: {exc}")
+        return
     scripts = [p for p in paths if keep_script(p)]
     modules = [p for p in paths if keep_module(p)]
     OUTPUT_SCRIPTS.mkdir(parents=True, exist_ok=True)
@@ -136,17 +140,18 @@ def main() -> None:
             data = fetch(url)
             if not is_valid_script(data):
                 raise ValueError("invalid script payload")
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(data)
-            print(f"OK script {rel} ({len(data)} bytes)")
-            ok += 1
         except Exception as exc:
             if out.is_file() and out.stat().st_size > 0:
-                print(f"KEEP script {rel}: {exc}")
+                print(f"::warning::KEEP script {rel}: {exc}")
                 skip += 1
             else:
-                print(f"FAIL script {rel}: {exc}")
+                print(f"::warning::SKIP script {rel}: {exc}")
                 fail += 1
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
+        print(f"OK script {rel} ({len(data)} bytes)")
+        ok += 1
 
     # shortcut copy for cookie-collection / legacy catalog
     src_qd = OUTPUT_SCRIPTS / "Tasks/QDReader/qdreader.js"
@@ -169,26 +174,34 @@ def main() -> None:
             continue
         out = OUTPUT_MODULES / out_name
         try:
-            text = fetch(url).decode("utf-8", errors="replace")
-            text = rewrite_module_text(text)
-            out.write_text(text, encoding="utf-8")
-            published_names.append(out_name)
-            print(f"OK module {rel} -> Modules/yuheng/{out_name}")
-            mod_ok += 1
+            data = fetch(url)
+            if not is_valid_script(data):
+                raise ValueError("invalid module payload")
+            text = data.decode("utf-8")
         except Exception as exc:
-            print(f"FAIL module {rel}: {exc}")
+            action = "KEEP" if out.is_file() else "SKIP"
+            print(f"::warning::{action} module {rel}: {exc}")
             mod_fail += 1
+            continue
+        text = rewrite_module_text(text)
+        out.write_text(text, encoding="utf-8")
+        published_names.append(out_name)
+        print(f"OK module {rel} -> Modules/yuheng/{out_name}")
+        mod_ok += 1
 
     # also mirror boxjs.json
     try:
         box = fetch(
             f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/Tasks/boxjs.json"
         )
+        if not isinstance(json.loads(box), dict):
+            raise ValueError("invalid BoxJS JSON object")
+    except Exception as exc:
+        print(f"::warning::SKIP boxjs.json: {exc}")
+    else:
         (OUTPUT_SCRIPTS / "Tasks" / "boxjs.json").parent.mkdir(parents=True, exist_ok=True)
         (OUTPUT_SCRIPTS / "Tasks" / "boxjs.json").write_bytes(box)
         print(f"OK Tasks/boxjs.json ({len(box)} bytes)")
-    except Exception as exc:
-        print(f"FAIL boxjs.json: {exc}")
 
     print(
         f"summary scripts ok={ok} kept={skip} fail={fail} "

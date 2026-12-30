@@ -88,8 +88,10 @@ def list_repo_tree(github: str, branch: str) -> list[str]:
     url = f"https://api.github.com/repos/{github}/git/trees/{quote(branch, safe='')}?recursive=1"
     try:
         data = json.loads(fetch(url).decode("utf-8"))
+        if not isinstance(data, dict) or not isinstance(data.get("tree"), list):
+            raise ValueError("invalid repository tree")
     except Exception as exc:
-        print(f"WARN tree {github}@{branch}: {exc}")
+        print(f"::warning::SKIP tree {github}@{branch}: {exc}")
         return []
     if data.get("truncated"):
         print(f"WARN tree truncated: {github}")
@@ -167,7 +169,8 @@ def discover_from_repos(cfg: dict, keywords: re.Pattern[str]) -> list[dict]:
                     continue
                 try:
                     text_head = fetch_text(url)[:4000]
-                except Exception:
+                except Exception as exc:
+                    print(f"::warning::SKIP fetch {url}: {exc}")
                     continue
                 if not looks_relevant(path, keywords, text_head):
                     continue
@@ -175,7 +178,7 @@ def discover_from_repos(cfg: dict, keywords: re.Pattern[str]) -> list[dict]:
                 try:
                     text_head = fetch_text(url)[:4000]
                 except Exception as exc:
-                    print(f"KEEP skip fetch {url}: {exc}")
+                    print(f"::warning::SKIP fetch {url}: {exc}")
                     text_head = ""
 
             if url in seen_urls:
@@ -284,7 +287,7 @@ def merge_general_snippets(entries: list[dict]) -> tuple[str, str]:
         try:
             text = fetch_text(url)
         except Exception as exc:
-            print(f"skip merge fetch {url}: {exc}")
+            print(f"::warning::SKIP merge fetch {url}: {exc}")
             continue
         sources.append(entry.get("id") or url)
         section = None
@@ -417,8 +420,8 @@ def main() -> None:
                     e["name"] = header["name"]
                 if header.get("desc"):
                     e["desc"] = header["desc"]
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"::warning::SKIP seed header {e['url']}: {exc}")
 
     OUT_INDEX.parent.mkdir(parents=True, exist_ok=True)
     payload = {

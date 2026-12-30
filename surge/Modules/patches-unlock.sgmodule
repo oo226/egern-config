@@ -1,5 +1,5 @@
 #!name=本地解锁补全
-#!desc=屏蔽系统更新；点进更新页会「无法检查」属预期。勿拒 xp.apple.com（会卡 TestFlight）。不含 P12/OCSP 屏蔽（避免企业证书掉签）
+#!desc=屏蔽系统更新；点进更新页会「无法检查」属预期。勿拒 xp.apple.com（会卡 TestFlight）。不含 P12/OCSP 屏蔽（避免企业证书掉签）。天气/地图已并进解锁合集，本模块不再重复。
 #!author=oo226/egern-config (规则源自 BlueGrave/Surge、社区惯例)
 #!category=解锁补全
 #!system=ios
@@ -19,6 +19,10 @@ DOMAIN-SUFFIX,mesu-cdn.apple.com.akadns.net,REJECT
 DOMAIN,swscan.apple.com,REJECT
 DOMAIN,swdist.apple.com,REJECT
 DOMAIN,swdownload.apple.com,REJECT
+# Weather analytics（与解锁合集一致，无脚本参数依赖）
+DOMAIN,weather-analytics-events.apple.com,REJECT-DROP
+DOMAIN-SUFFIX,tthr.apple.com,REJECT-DROP,extended-matching
+DOMAIN,tether.edge.apple,REJECT-DROP,extended-matching
 
 [MITM]
 skip-server-cert-verify = true

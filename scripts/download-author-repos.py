@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import os
 import re
@@ -37,36 +39,38 @@ def _request_headers() -> dict[str, str]:
         "User-Agent": "egern-config-sync/1.0",
         "Accept": "application/vnd.github+json",
     }
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
     return headers
 
 
 def fetch_bytes(url: str) -> bytes:
     req = urllib.request.Request(url, headers=_request_headers())
-    try:
-        with urllib.request.urlopen(req, context=CTX, timeout=120) as resp:
+    if url.startswith("https://api.github.com/"):
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if token:
+            req.add_unredirected_header("Authorization", f"Bearer {token}")
+        with urllib.request.urlopen(req, context=CTX, timeout=45) as resp:
             return resp.read()
-    except Exception:
-        mirror_url = MIRROR + url if not url.startswith(MIRROR) else url
-        req = urllib.request.Request(mirror_url, headers=_request_headers())
-        with urllib.request.urlopen(req, context=CTX, timeout=120) as resp:
+    try:
+        with urllib.request.urlopen(req, context=CTX, timeout=45) as resp:
+            return resp.read()
+    except OSError:
+        req = urllib.request.Request(MIRROR + url, headers=_request_headers())
+        with urllib.request.urlopen(req, context=CTX, timeout=45) as resp:
             return resp.read()
 
 
 def is_valid_payload(data: bytes) -> bool:
     if len(data) < 8:
         return False
-    head = data[:512].lstrip()
-    return not (head.startswith(b"<!DOCTYPE") or head.startswith(b"<html"))
+    head = data[:512].lstrip().lower()
+    return not (head.startswith((b"<!doctype", b"<html", b"404: not found")))
 
 
 def list_tree(github: str, branch: str) -> list[dict]:
     api = f"https://api.github.com/repos/{github}/git/trees/{branch}?recursive=1"
     payload = json.loads(fetch_bytes(api))
-    if "tree" not in payload:
-        raise RuntimeError(f"tree fetch failed for {github}@{branch}: {payload}")
+    if not isinstance(payload.get("tree"), list) or payload.get("truncated"):
+        raise RuntimeError(f"incomplete tree for {github}@{branch}")
     return payload["tree"]
 
 
@@ -99,18 +103,30 @@ def dest_module_path(repo: dict, upstream_path: str) -> Path:
     return UPSTREAM_CACHE / repo["id"] / PurePosixPath(rel)
 
 
-def mirror_file(url: str, dest: Path) -> str:
+def blob_id(data: bytes) -> str:
+    # Compare the bytes with the Git tree, including the Git blob header.
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def mirror_file(url: str, dest: Path, github: str, expected: str) -> str:
+    cached = dest.is_file() and dest.stat().st_size > 0
+    if cached and blob_id(dest.read_bytes()) == expected:
+        return "ok"
     try:
         data = fetch_bytes(url)
-        if not is_valid_payload(data):
-            raise ValueError("invalid payload")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-        return "ok"
+        if blob_id(data) != expected:
+            # Raw branch URLs may still serve an earlier commit from the CDN.
+            blob = json.loads(fetch_bytes(f"https://api.github.com/repos/{github}/git/blobs/{expected}"))
+            data = base64.b64decode(blob["content"])
+        if blob_id(data) != expected or not is_valid_payload(data):
+            raise ValueError("invalid or mismatched Git blob")
     except Exception as exc:
-        if dest.exists():
-            return f"keep ({exc})"
-        return f"fail ({exc})"
+        return f"keep ({exc})" if cached else f"skip ({exc})"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(dest.name + ".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(dest)
+    return "ok"
 
 
 def mirror_repo(repo: dict) -> tuple[int, int, int]:
@@ -124,7 +140,7 @@ def mirror_repo(repo: dict) -> tuple[int, int, int]:
     except Exception as exc:
         # Dead/private upstream (404) or API/mirror 403 must not kill daily sync.
         # Keep previously mirrored Scripts/<id>/ and Modules/_upstream/<id>/.
-        print(f"repo {repo['id']}: SKIP tree ({github}@{branch}): {exc}")
+        print(f"::warning::repo {repo['id']}: SKIP tree ({github}@{branch}): {exc}")
         return 0, 0, 0
 
     ok = keep = fail = 0
@@ -141,15 +157,15 @@ def mirror_repo(repo: dict) -> tuple[int, int, int]:
         if dest is None:
             continue
 
-        result = mirror_file(raw_url(github, branch, path), dest)
+        result = mirror_file(raw_url(github, branch, path), dest, github, entry["sha"])
         if result == "ok":
             ok += 1
         elif result.startswith("keep"):
             keep += 1
-            print(f"KEEP {dest} {result}")
+            print(f"::warning::KEEP {dest} {result}")
         else:
             fail += 1
-            print(f"FAIL {dest} {result}")
+            print(f"::warning::SKIP {dest} {result}")
 
     print(f"repo {repo['id']}: ok={ok} kept={keep} fail={fail}")
     return ok, keep, fail

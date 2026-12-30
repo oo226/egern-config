@@ -115,6 +115,12 @@ def write_output(
 
 def main() -> None:
     merged, source_stats, raw_total = merge_sources()
+    if not raw_total:
+        print("::warning::no China routing sources, skipping merge")
+        return
+    if not any(name in SOURCES and count for name, count in source_stats) and OUTPUT.is_file():
+        print(f"::warning::no primary China routing sources, keeping {OUTPUT.name}")
+        return
     write_output(merged, source_stats, raw_total)
 
 

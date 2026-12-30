@@ -207,6 +207,10 @@ def main() -> None:
         bits = ", ".join(f"{k}={v}" for k, v in counts.items() if k != "total")
         print(f"  {rel} -> {bits}")
 
+    if not written:
+        print("::warning::no routing sources, keeping existing Surge rules")
+        return
+
     (STAGING / "README.md").write_text(
         "\n".join(
             [

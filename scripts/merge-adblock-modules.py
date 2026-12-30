@@ -137,8 +137,8 @@ def fetch(url: str) -> str:
         with urllib.request.urlopen(req, context=CTX, timeout=120) as resp:
             data = resp.read()
     text = data.decode("utf-8", errors="replace")
-    if text.lstrip().startswith("<!DOCTYPE") or text.lstrip().startswith("<html"):
-        raise ValueError("upstream returned HTML instead of module content")
+    if not text.strip() or text.lstrip().lower().startswith(("<!doctype", "<html", "404: not found")):
+        raise ValueError("upstream returned invalid module content")
     return text
 
 
@@ -659,8 +659,9 @@ def main() -> None:
         cache_name = item.get("cache") or item.get("file") or f"{name}.module"
         if item.get("local"):
             local_path = MODULES / cache_name
-            if not local_path.exists():
-                raise SystemExit(f"missing local module {local_path}")
+            if not local_path.is_file() or not local_path.stat().st_size:
+                print(f"::warning::SKIP missing local module {local_path}")
+                continue
             text = local_path.read_text(encoding="utf-8")
             text = apply_script_pattern_fixes(text, script_pattern_fixes)
             print(f"OK local {name} <- {local_path.name}")
@@ -668,20 +669,26 @@ def main() -> None:
             cache_path = UPSTREAM_CACHE / cache_name
             try:
                 text = fetch(item["upstream"])
+            except Exception as exc:
+                if not cache_path.is_file() or not cache_path.stat().st_size:
+                    print(f"::warning::SKIP upstream {name} without cache: {exc}")
+                    continue
+                text = cache_path.read_text(encoding="utf-8")
+                text = apply_script_pattern_fixes(text, script_pattern_fixes)
+                print(f"::warning::KEEP upstream {name} <- cache ({exc})")
+            else:
                 text = apply_script_url_fixes(text, script_url_fixes)
                 text = apply_script_pattern_fixes(text, script_pattern_fixes)
                 text = mirror_script_paths(text)
                 cache_path.write_text(text, encoding="utf-8")
                 print(f"OK upstream {name} -> {cache_path.name}")
-            except Exception as exc:
-                if cache_path.is_file():
-                    text = cache_path.read_text(encoding="utf-8")
-                    text = apply_script_pattern_fixes(text, script_pattern_fixes)
-                    print(f"KEEP upstream {name} <- cache ({exc})")
-                else:
-                    raise SystemExit(f"upstream fetch failed for {name}: {exc}") from exc
         loaded.append((name, item.get("role", "supplement"), text))
 
+    # Never promote a supplement to primary after a network failure.
+    if not loaded or (any(m.get("role") == "primary" for m in modules)
+                      and not any(row[1] == "primary" for row in loaded)):
+        print(f"::warning::No usable primary for {output_path.name}, leaving previous output intact")
+        return
     primary = next((x for x in loaded if x[1] == "primary"), loaded[0])
     supplements = [
         (n, t) for n, role, t in loaded if (n, role, t) != primary and role != "skip"

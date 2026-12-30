@@ -48,6 +48,8 @@ def is_valid_script(data: bytes) -> bool:
 
 def list_repo_js(repo: str) -> list[tuple[str, str]]:
     payload = json.loads(fetch_bytes(REPO_APIS[repo]))
+    if not payload.get("tree"):
+        raise ValueError("empty repository tree")
     items: list[tuple[str, str]] = []
     for entry in payload.get("tree", []):
         path = entry.get("path", "")
@@ -66,14 +68,14 @@ def script_paths_from_modules() -> set[str]:
     if supplement.exists():
         module_sources.append(f"file://{supplement}")
     for source in module_sources:
-        try:
-            if source.startswith("file://"):
-                text = Path(source[7:]).read_text(encoding="utf-8")
-            else:
+        if source.startswith("file://"):
+            text = Path(source[7:]).read_text(encoding="utf-8")
+        else:
+            try:
                 text = fetch_bytes(source).decode("utf-8", errors="replace")
-        except Exception as exc:
-            print(f"WARN module fetch {source}: {exc}")
-            continue
+            except Exception as exc:
+                print(f"::warning::SKIP module fetch {source}: {exc}")
+                continue
         for match in pattern.finditer(text):
             urls.add(match.group(1).rstrip())
     return urls
@@ -94,13 +96,13 @@ def mirror_file(url: str, dest: Path) -> str:
         data = fetch_bytes(url)
         if not is_valid_script(data):
             raise ValueError("invalid script payload")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-        return "ok"
     except Exception as exc:
         if dest.exists():
             return f"keep ({exc})"
         return f"fail ({exc})"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return "ok"
 
 
 def main() -> None:
@@ -110,7 +112,12 @@ def main() -> None:
     targets: dict[str, Path] = {}
 
     for repo in ("Rewrite", "Advertising"):
-        for rel, url in list_repo_js(repo):
+        try:
+            files = list_repo_js(repo)
+        except Exception as exc:
+            print(f"::warning::SKIP chxm1023/{repo} tree, retaining existing files: {exc}")
+            continue
+        for rel, url in files:
             dest = (
                 CHXM1023_SCRIPTS / rel
                 if repo == "Rewrite"
@@ -131,10 +138,10 @@ def main() -> None:
             ok += 1
         elif result.startswith("keep"):
             keep += 1
-            print(f"KEEP {dest.relative_to(CHXM1023_SCRIPTS.parent)} {result}")
+            print(f"::warning::KEEP {dest.relative_to(CHXM1023_SCRIPTS.parent)} {result}")
         else:
             fail += 1
-            print(f"FAIL {dest.relative_to(CHXM1023_SCRIPTS.parent)} {result}")
+            print(f"::warning::SKIP {dest.relative_to(CHXM1023_SCRIPTS.parent)} {result}")
 
     print(f"chxm1023 mirror summary ok={ok} kept={keep} fail={fail}")
     print(f"mirror base: {GITHUB_RAW_MAIN}/Scripts/chxm1023/")

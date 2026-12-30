@@ -29,7 +29,6 @@ PUBLISH_FILES = [
     "Surge.conf",
     "README.md",
     "Icons.md",
-    "Surge/Conf/Spec/Surge-CN-Plus.conf",
 ]
 
 PUBLISH_MODULE_FILES = [
@@ -227,10 +226,8 @@ def copy_file(rel: str, *, src_root: Path, dest_root: Path, preserved: dict[str,
 def copy_rules(*, src_root: Path, dest_root: Path, preserved: dict[str, str]) -> None:
     rules_src = src_root / "Rules"
     rules_dst = dest_root / "Rules"
-    if rules_dst.exists():
-        shutil.rmtree(rules_dst)
     if rules_src.is_dir():
-        shutil.copytree(rules_src, rules_dst)
+        shutil.copytree(rules_src, rules_dst, dirs_exist_ok=True)
         print("copy Rules/")
     else:
         rules_dst.mkdir(parents=True, exist_ok=True)
@@ -382,7 +379,6 @@ def merge_surge_conf(*, src: Path, dest: Path, preserved_text: str | None) -> No
 
 
 def main() -> None:
-    sync_cn_plus_alias(SURGE_SRC)
     if not (SURGE_SRC / "Surge.conf").is_file():
         raise SystemExit(f"missing {SURGE_SRC / 'Surge.conf'}; run export + place conf first")
     if not (SURGE_SRC / "Rules").is_dir():
@@ -426,15 +422,8 @@ def main() -> None:
 
     preserved = snapshot_tree(WORKTREE)
 
-    if has_remote:
-        for child in list(WORKTREE.iterdir()):
-            if child.name == ".git":
-                continue
-            if child.is_dir():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
-
+    # Overlay the managed files. Keep branch-only resources and cached files
+    # missing from this run, including binary assets and user-added modules.
     for name in PUBLISH_FILES:
         if name == "Surge.conf":
             merge_surge_conf(
@@ -450,6 +439,9 @@ def main() -> None:
         shutil.copy2(src, WORKTREE / name)
         print(f"copy {name}")
 
+    # The selected config can differ from the sync source after protection checks.
+    sync_cn_plus_alias(WORKTREE)
+
     for rel in PUBLISH_MODULE_FILES:
         copy_file(rel, src_root=SURGE_SRC, dest_root=WORKTREE, preserved=preserved)
 
@@ -458,7 +450,7 @@ def main() -> None:
 
     # The Script Hub mirror includes helper scripts, binary assets and licenses.
     mirror = Path("Scripts/ScriptHub")
-    shutil.copytree(SURGE_SRC / mirror, WORKTREE / mirror)
+    shutil.copytree(SURGE_SRC / mirror, WORKTREE / mirror, dirs_exist_ok=True)
 
     copy_rules(src_root=SURGE_SRC, dest_root=WORKTREE, preserved=preserved)
 

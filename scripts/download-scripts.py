@@ -56,27 +56,26 @@ def main() -> None:
     ok = fail = skip = 0
     for item in data.get("scripts", []):
         out = SIGNIN_SCRIPTS / item["file"]
+        src = SIGNIN_SCRIPTS / item["mirror_from"] if item.get("mirror_from") else None
+        local = src.read_bytes() if src and src.is_file() else None
         try:
-            if item.get("mirror_from"):
-                src = SIGNIN_SCRIPTS / item["mirror_from"]
-                if not src.exists():
-                    raise FileNotFoundError(f"mirror missing {src}")
-                data_bytes = src.read_bytes()
-            else:
-                data_bytes = fetch(item["upstream"])
+            if src is not None and local is None:
+                raise FileNotFoundError(f"mirror missing {src}")
+            data_bytes = local if src else fetch(item["upstream"])
             if not is_valid_script(data_bytes):
                 raise ValueError("upstream returned empty or HTML instead of script")
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(data_bytes)
-            print(f"OK script {item['file']} ({len(data_bytes)} bytes)")
-            ok += 1
         except Exception as exc:
             if out.exists():
-                print(f"KEEP script {item['file']}: {exc} (retaining local copy)")
+                print(f"::warning::KEEP script {item['file']}: {exc} (retaining local copy)")
                 skip += 1
             else:
-                print(f"FAIL script {item['file']}: {exc}")
+                print(f"::warning::SKIP script {item['file']}: {exc}")
                 fail += 1
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data_bytes)
+        print(f"OK script {item['file']} ({len(data_bytes)} bytes)")
+        ok += 1
 
     print(f"summary ok={ok} kept={skip} fail={fail}")
 

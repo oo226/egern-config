@@ -77,8 +77,8 @@ def count_entries(sets: dict[str, set[str]]) -> int:
 
 
 def merge() -> tuple[dict[str, set[str]], dict[str, set[str]], set[str], set[str], int]:
-    repcz = parse_repcz(REPCZ)
-    skk_domains, skk_suffixes = parse_skk(SKK)
+    repcz = parse_repcz(REPCZ) if REPCZ.is_file() else {k: set() for k in SET_KEYS}
+    skk_domains, skk_suffixes = parse_skk(SKK) if SKK.is_file() else (set(), set())
 
     merged: dict[str, set[str]] = {k: set(repcz[k]) for k in SET_KEYS}
     merged["domain_set"].update(skk_domains)
@@ -147,11 +147,15 @@ def write_output(
 
 
 def main() -> None:
-    if not REPCZ.exists():
-        raise SystemExit(f"missing {REPCZ}")
-    if not SKK.exists():
-        raise SystemExit(f"missing {SKK}")
     merged, repcz, skk_domains, skk_suffixes, overlap = merge()
+    if not count_entries(repcz) or not (skk_domains or skk_suffixes):
+        if OUTPUT.is_file() and OUTPUT.stat().st_size:
+            print(f"::warning::incomplete reject sources, keeping {OUTPUT.name}")
+            return
+        if not count_entries(merged):
+            print("::warning::no reject sources, skipping merge")
+            return
+        print("::warning::no previous reject list, using available sources")
     write_output(merged, repcz, skk_domains, skk_suffixes, overlap)
 
 

@@ -141,7 +141,11 @@ def write_output(
 def main() -> None:
     merged, source_stats, raw_total = merge_sources()
     if not source_stats:
-        raise SystemExit("no AI rule sources found")
+        print("::warning::no AI rule sources, skipping merge")
+        return
+    if OUTPUT.is_file() and all(name == "local" for name, _ in source_stats):
+        print(f"::warning::no upstream AI rules, keeping {OUTPUT.name}")
+        return
     write_output(merged, source_stats, raw_total)
 
 

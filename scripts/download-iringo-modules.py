@@ -38,7 +38,7 @@ def harden_iringo_scripts(text: str) -> str:
     return text
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import MODULES
+from paths import MODULES, UPSTREAM_CACHE
 
 try:
     import yaml
@@ -77,16 +77,30 @@ def latest_asset_url(repo: str, asset_name: str) -> str:
     raise RuntimeError(f"asset {asset_name} not found in latest release of {repo}")
 
 
-def download_module(repo: str, asset: str, dest: Path) -> None:
-    url = latest_asset_url(repo, asset)
-    data = fetch_bytes(url)
-    head = data[:256].lstrip()
-    if head.startswith(b"<!DOCTYPE") or head.startswith(b"<html"):
-        raise ValueError(f"invalid payload from {url}")
-    text = data.decode("utf-8", errors="replace")
-    text = harden_iringo_scripts(_merge.mirror_script_paths(text))
-    dest.write_text(text, encoding="utf-8")
-    print(f"OK {dest.name} <- {repo} ({len(data)} bytes)")
+def download_module(item: dict, dest: Path, *, standalone: bool = False) -> str | None:
+    """Refresh one source. A failed fetch never replaces a working file."""
+    repo, asset = item["repo"], item["asset"]
+    try:
+        url = latest_asset_url(repo, asset)
+        text = fetch_bytes(url).decode("utf-8-sig")
+        if (not text.strip() or text.lstrip().lower().startswith(("<!doctype", "<html"))
+                or not re.search(r"(?m)^\[[^\]\n]+\]\s*$", text)):
+            raise ValueError("invalid or empty Surge module")
+    except Exception as exc:
+        if dest.is_file() and dest.stat().st_size:
+            print(f"::warning::KEEP {repo}/{asset} from {dest.name}: {exc}")
+            return dest.read_text(encoding="utf-8")
+        print(f"::warning::SKIP {repo}/{asset}: {exc}")
+        return None
+
+    if standalone:
+        text = harden_iringo_scripts(_merge.mirror_script_paths(text))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(dest)
+    print(f"OK {dest.name} <- {repo}")
+    return text
 
 
 _merge_spec = importlib.util.spec_from_file_location(
@@ -121,27 +135,19 @@ def main() -> None:
     MODULES.mkdir(parents=True, exist_ok=True)
 
     for item in data.get("standalone", []):
-        dest = MODULES / item["output"]
-        try:
-            download_module(item["repo"], item["asset"], dest)
-        except Exception as exc:
-            if dest.exists():
-                dest.write_text(
-                    harden_iringo_scripts(dest.read_text(encoding="utf-8")),
-                    encoding="utf-8",
-                )
-                print(f"KEEP {dest.name}: {exc}")
-            else:
-                raise
+        download_module(item, MODULES / item["output"], standalone=True)
 
     others = data.get("others_merge") or {}
     loaded: list[tuple[str, str]] = []
     for item in others.get("repos", []):
-        url = latest_asset_url(item["repo"], item["asset"])
-        text = fetch_bytes(url).decode("utf-8", errors="replace")
-        loaded.append((item["repo"].split("/")[-1], text))
+        cache = UPSTREAM_CACHE / "iringo" / item["asset"]
+        text = download_module(item, cache)
+        if text:
+            loaded.append((item["repo"].split("/")[-1], text))
     if loaded:
         merge_others(loaded, others.get("title", "iRingo others"), MODULES / others["output"])
+    elif others:
+        print("::warning::No usable iRingo components, keeping previous merged module")
 
 
 if __name__ == "__main__":

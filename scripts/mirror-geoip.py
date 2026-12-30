@@ -42,15 +42,15 @@ def mirror_file(name: str, url: str) -> str:
     dest = ASSETS / name
     try:
         data = fetch_bytes(url)
-        if len(data) < 1024:
-            raise ValueError("payload too small")
-        ASSETS.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-        return "ok"
+        if len(data) < 1024 or data[:512].lstrip().lower().startswith((b"<!doctype", b"<html")):
+            raise ValueError("invalid database payload")
     except Exception as exc:
         if dest.is_file() and dest.stat().st_size > 1024:
             return f"keep ({exc})"
         return f"fail ({exc})"
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return "ok"
 
 
 def main() -> None:
@@ -63,10 +63,9 @@ def main() -> None:
             keep += 1
         else:
             fail += 1
-        print(f"{status}: {name}")
+        prefix = "" if status == "ok" else "::warning::"
+        print(f"{prefix}{status}: {name}")
     print(f"geoip summary ok={ok} keep={keep} fail={fail}")
-    if fail:
-        raise SystemExit(1)
 
 
 if __name__ == "__main__":

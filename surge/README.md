@@ -39,6 +39,20 @@ https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Rules/
 
 `skip-proxy` **不**含 `100.64/10` 与 `*.ts.net`；`dns-server` **不**含 `system`（防运营商 DNS 泄漏）。
 
+
+## 日常更新
+
+去广告一般 **只更新大合集模块**，不必重下整份 `Surge.conf`：
+
+```
+https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Modules/adblock-collection.module
+
+解锁合集（天气/地图）若使用 main：
+https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/unlock-collection.module
+```
+
+动卡空间 / 得力 e+ 开屏已并进上份大合集（`szcdn` 图片脚本 + TopOn/Taku）。大合集已含动卡 scene-info 置顶 `- reject`（与 `/adv` 同机制）并去掉得力狂跑脚本。更新后名称应显示「广告合集 · 动卡scene v3」。短模块可选。
+
 ## 分流怎么给 Surge 用？
 
 手册（[Rule Sets](https://manual.nssurge.com/rules/ruleset.html)）：
@@ -69,7 +83,7 @@ https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Modules/ad
 
 对照 QingRex：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/皮皮虾去广告.sgmodule
 
-其它 unlock / pingme / iringo 等仍可装 `main` 的模块。皮皮虾短模块一般不必再开（已并进上份大合集）。
+天气 / 地图已并进 **解锁合集**（`Modules/unlock-collection.module`）；短模块 `iringo-weather` / `iringo-maps` 可选。其它 unlock / pingme 等仍可装。皮皮虾短模块一般不必再开（已并进上份大合集）。
 
 `skip-proxy` / `always-real-ip` **只写在本分支 `Surge.conf`**。去广告/解锁合集已剥离这两项，勿再叠装 Fries `General.sgmodule` 或 `skip-proxy-collection`（会截断 + 费内存）。
 
