@@ -1,0 +1,212 @@
+{
+  "name": "安卓精选 · 开源工具",
+  "nameEn": "Android Open Tools",
+  "identifier": "community.android.opentools.selection",
+  "subtitle": "应用商店、更新管理与常用工具 · 非官方",
+  "subtitleEn": "Unofficial selection of open source apps",
+  "description": "APK 由 F-Droid 提供，未经过 ALink 真机适配测试。",
+  "iconURL": "https://f-droid.org/repo/icons/icon.png",
+  "website": "https://f-droid.org/",
+  "tintColor": "#207978",
+  "apps": [
+    {
+      "packageName": "com.looker.droidify",
+      "bundleIdentifier": "com.looker.droidify",
+      "name": "Droid-ify",
+      "subtitle": "浏览开源应用和管理 F-Droid 软件源",
+      "localizedDescription": "浏览开源应用和管理 F-Droid 软件源",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/com.looker.droidify/en-US/icon_lApsnfhrMqGkCaW-IdnYwx86CUjdTutncPvXPJythaM=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "0.7.8",
+          "versionCode": 780,
+          "date": "2026-10-12",
+          "downloadURL": "https://f-droid.org/repo/com.looker.droidify_780.apk",
+          "size": 5997579,
+          "sha256": "bb23d12e8b82a5cba906e61def49dc39c11468d2333633a72e107ca422e8f879",
+          "abi": "universal",
+          "localizedDescription": "浏览开源应用和管理 F-Droid 软件源"
+        }
+      ]
+    },
+    {
+      "packageName": "com.aurora.store",
+      "bundleIdentifier": "com.aurora.store",
+      "name": "Aurora Store",
+      "subtitle": "第三方 Google Play 客户端，支持匿名登录",
+      "localizedDescription": "第三方 Google Play 客户端，支持匿名登录",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/com.aurora.store/en-US/icon_tbAhwq51NNd0liZcTg0cQNNvazxrWlj7bPCe_1TkCV8=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "4.8.4",
+          "versionCode": 76,
+          "date": "2026-07-31",
+          "downloadURL": "https://f-droid.org/repo/com.aurora.store_76.apk",
+          "size": 9360088,
+          "sha256": "fd9c75d90d0f4a7c132b9b4a5a2cf1992a45e03b8d8ff988b7dcfbc0db2c4d11",
+          "abi": "universal",
+          "localizedDescription": "第三方 Google Play 客户端，支持匿名登录"
+        }
+      ]
+    },
+    {
+      "packageName": "org.fdroid.fdroid",
+      "bundleIdentifier": "org.fdroid.fdroid",
+      "name": "F-Droid",
+      "subtitle": "开源安卓应用商店",
+      "localizedDescription": "开源安卓应用商店",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.fdroid.fdroid/en-US/icon_0slNR8J9edqDZDoyWABFZrqQONU9EyiNVwM6B3Jui_Q=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2.0.3",
+          "versionCode": 2000053,
+          "date": "2026-11-06",
+          "downloadURL": "https://f-droid.org/repo/org.fdroid.fdroid_2000053.apk",
+          "size": 12774751,
+          "sha256": "dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959",
+          "abi": "universal",
+          "localizedDescription": "开源安卓应用商店"
+        }
+      ]
+    },
+    {
+      "packageName": "dev.imranr.obtainium.fdroid",
+      "bundleIdentifier": "dev.imranr.obtainium.fdroid",
+      "name": "Obtainium",
+      "subtitle": "跟踪 GitHub 等平台的应用更新",
+      "localizedDescription": "跟踪 GitHub 等平台的应用更新",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/dev.imranr.obtainium.fdroid/en-US/icon_8o6Dm3kPEr-C-8U1QdRd9B6DrkXPqLJQ7or0KN7ut_4=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.7.4",
+          "versionCode": 23623,
+          "date": "2026-11-04",
+          "downloadURL": "https://f-droid.org/repo/dev.imranr.obtainium.fdroid_23623.apk",
+          "size": 34609838,
+          "sha256": "fe6fdfec826f50cd565e5480ae051cc5883fc65ab2ec89f3b6fd949f2e8d6e1f",
+          "abi": "arm64-v8a",
+          "localizedDescription": "跟踪 GitHub 等平台的应用更新"
+        }
+      ]
+    },
+    {
+      "packageName": "org.fossify.filemanager",
+      "bundleIdentifier": "org.fossify.filemanager",
+      "name": "Fossify 文件管理器",
+      "subtitle": "管理本地文件和文件夹",
+      "localizedDescription": "管理本地文件和文件夹",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.fossify.filemanager/en-US/icon_IjcgJgPCk3zYIJ99OnzDV7ERXk0Ghdq5aBNEeeZwrEU=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.6.5",
+          "versionCode": 17,
+          "date": "2026-11-25",
+          "downloadURL": "https://f-droid.org/repo/org.fossify.filemanager_17.apk",
+          "size": 10033818,
+          "sha256": "ba653eade09420992b7d0168febf2bf2b7c0b5392c0c1199a5c2a752d20dc9f4",
+          "abi": "universal",
+          "localizedDescription": "管理本地文件和文件夹"
+        }
+      ]
+    },
+    {
+      "packageName": "net.gsantner.markor",
+      "bundleIdentifier": "net.gsantner.markor",
+      "name": "Markor",
+      "subtitle": "Markdown 笔记与文本编辑",
+      "localizedDescription": "Markdown 笔记与文本编辑",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/net.gsantner.markor/en-US/icon_jm7Yt2QTE4iuxQp_T98o-PSJ4m6GPzmawSrx99KYiE8=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2026.10.0",
+          "versionCode": 164,
+          "date": "2026-10-29",
+          "downloadURL": "https://f-droid.org/repo/net.gsantner.markor_164.apk",
+          "size": 11849016,
+          "sha256": "c29412e02d03e4f0511746a1bcef48c6b73fc1f70c1024fbf04903b0b3f4c485",
+          "abi": "universal",
+          "localizedDescription": "Markdown 笔记与文本编辑"
+        }
+      ]
+    },
+    {
+      "packageName": "org.tasks",
+      "bundleIdentifier": "org.tasks",
+      "name": "Tasks.org",
+      "subtitle": "待办事项和任务清单",
+      "localizedDescription": "待办事项和任务清单",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.tasks/en-US/icon_hj4Uw7qW4b2sruhcSPVU6kuNoHV4QGWgIXjyUqJ36KA=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "15.15",
+          "versionCode": 151504,
+          "date": "2026-12-26",
+          "downloadURL": "https://f-droid.org/repo/org.tasks_151504.apk",
+          "size": 26245701,
+          "sha256": "58d911ef0020e336fd9b8d5ca09f0f3fd3e4ef0e25b5cf754a4187e6f255a6db",
+          "abi": "universal",
+          "localizedDescription": "待办事项和任务清单"
+        }
+      ]
+    },
+    {
+      "packageName": "org.schabi.newpipe",
+      "bundleIdentifier": "org.schabi.newpipe",
+      "name": "NewPipe",
+      "subtitle": "轻量视频客户端",
+      "localizedDescription": "轻量视频客户端",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.schabi.newpipe/en-US/icon_OHy4y1W-fJCNhHHOBCM9V_cxZNJJgbcNkB-x7UDTY9Q=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "0.29.3",
+          "versionCode": 1017,
+          "date": "2026-11-13",
+          "downloadURL": "https://f-droid.org/repo/org.schabi.newpipe_1017.apk",
+          "size": 16980865,
+          "sha256": "576228432fd261ab3d34b30ea9d5a23b3d53022e18c98f5b5e2e18b885988f05",
+          "abi": "universal",
+          "localizedDescription": "轻量视频客户端"
+        }
+      ]
+    },
+    {
+      "packageName": "org.localsend.localsend_app",
+      "bundleIdentifier": "org.localsend.localsend_app",
+      "name": "LocalSend",
+      "subtitle": "局域网文件传输",
+      "localizedDescription": "局域网文件传输",
+      "category": "utilities",
+      "iconURL": "https://f-droid.org/repo/org.localsend.localsend_app/en-US/icon_dWMGq3-j8OMRJVh9FIZdNi18jl9qo_z2pjjXR-l_oaI=.png",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.19.1",
+          "versionCode": 663,
+          "date": "2026-12-16",
+          "downloadURL": "https://f-droid.org/repo/org.localsend.localsend_app_663.apk",
+          "size": 46890169,
+          "sha256": "9e392521bab55d38a893b506da66700a5712b874fea63182932ed0b8aa8ccf2d",
+          "abi": "arm64-v8a",
+          "localizedDescription": "局域网文件传输"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
