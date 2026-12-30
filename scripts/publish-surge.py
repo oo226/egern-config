@@ -168,7 +168,7 @@ def snapshot_tree(base: Path) -> dict[str, str]:
         if not path.is_file() or path.name == ".git":
             continue
         rel = path.relative_to(base).as_posix()
-        if rel.startswith(".git/"):
+        if rel.startswith((".git/", "Scripts/ScriptHub/")):
             continue
         text = read_text(path)
         if text is not None:
@@ -455,6 +455,10 @@ def main() -> None:
 
     for rel in PUBLISH_SCRIPT_FILES:
         copy_file(rel, src_root=SURGE_SRC, dest_root=WORKTREE, preserved=preserved)
+
+    # The Script Hub mirror includes helper scripts, binary assets and licenses.
+    mirror = Path("Scripts/ScriptHub")
+    shutil.copytree(SURGE_SRC / mirror, WORKTREE / mirror)
 
     copy_rules(src_root=SURGE_SRC, dest_root=WORKTREE, preserved=preserved)
 
