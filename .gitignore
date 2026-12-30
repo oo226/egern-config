@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 _upstream/
 Routing/_upstream/
-Modules/_upstream/
+# The daily publish manifest includes the module mirror.
+!Modules/_upstream/
 *.p12
 .DS_Store
