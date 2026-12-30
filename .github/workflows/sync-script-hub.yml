@@ -1,0 +1,41 @@
+name: Sync Script Hub
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-script-hub.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: script-hub-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check stable Script Hub revision
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest=$(git ls-remote --exit-code https://github.com/Script-Hub-Org/Script-Hub.git refs/heads/main | cut -f1)
+          current=$(curl --retry 2 --max-time 20 -fsSL https://raw.githubusercontent.com/oo226/egern-config/refs/heads/surge/Scripts/ScriptHub/UPSTREAM || true)
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$current" == "$latest" ]]; then
+            echo "Script Hub is current ($latest)"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
+        with:
+          ref: sync
+      - name: Validate and publish Script Hub
+        if: steps.check.outputs.skip != 'true'
+        run: bash scripts/publish-script-hub.sh
