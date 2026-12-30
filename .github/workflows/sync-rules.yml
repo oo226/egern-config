@@ -4,6 +4,9 @@ name: Sync Egern Rules
 # main branch: curated publish only — see publish/manifest.yaml
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-rules.yml']
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
@@ -41,30 +44,47 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml
 
+      - name: Restore previous upstream rules
+        uses: actions/cache@v4
+        with:
+          path: Routing/_upstream
+          key: routing-upstream-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            routing-upstream-v1-
+
       - name: Download upstream rules
         run: |
           set -euo pipefail
           mkdir -p Routing/_upstream/skk Routing/Foreign
 
+          valid_rule() {
+            [[ -s "$2" ]] || return 1
+            if head -c 512 "$2" | grep -Eiq '^[[:space:]]*(<!doctype|<html|404: not found)'; then
+              return 1
+            fi
+            if [[ "$1" == *.yaml ]]; then
+              python3 -c 'import sys,yaml; data=yaml.safe_load(open(sys.argv[1], encoding="utf-8-sig")); sys.exit(not (isinstance(data, dict) and any(isinstance(v, list) and v for v in data.values())))' "$2"
+            fi
+          }
+
           curl_try() {
             local out="$1"; shift
-            local url
+            local url tmp
+            tmp=$(mktemp "$out.tmp.XXXXXX")
             for url in "$@"; do
-              for attempt in 1 2 3; do
-                if curl -fsSL --connect-timeout 30 --max-time 180 --retry 2 --retry-delay 5 "$url" -o "$out"; then
-                  echo "OK $out <- $url"
-                  return 0
-                fi
-                echo "attempt $attempt failed: $url"
-                sleep 3
-              done
+              if curl -fsSL --connect-timeout 15 --max-time 90 --retry 2 --retry-delay 3 "$url" -o "$tmp" && valid_rule "$out" "$tmp"; then
+                mv -f "$tmp" "$out"
+                echo "OK $out <- $url"
+                return 0
+              fi
             done
+            rm -f "$tmp"
             if [[ -s "$out" ]]; then
-              echo "WARN: all mirrors failed, keeping cached $out"
-              return 0
+              echo "::warning::KEEP $out (all mirrors failed)"
+            else
+              echo "::warning::SKIP $out (all mirrors failed, no cache)"
             fi
-            echo "ERROR: could not fetch $out and no cache exists"
-            return 1
+            return 0
           }
 
           MERGE=(
@@ -80,12 +100,10 @@ jobs:
           MIRROR="https://ghproxy.net/https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules"
           for name in "${MERGE[@]}"; do
             curl_try "Routing/_upstream/${name}.yaml" "${BASE}/${name}.yaml" "${MIRROR}/${name}.yaml"
-            echo "synced upstream ${name}.yaml"
           done
           curl_try "Routing/Lan.yaml" "${BASE}/Lan.yaml" "${MIRROR}/Lan.yaml"
           for name in "${FOREIGN[@]}"; do
             curl_try "Routing/Foreign/${name}.yaml" "${BASE}/${name}.yaml" "${MIRROR}/${name}.yaml"
-            echo "synced foreign ${name}.yaml"
           done
           curl_try "Routing/_upstream/skk/reject.conf" \
             "https://ruleset.skk.moe/List/domainset/reject.conf" \
