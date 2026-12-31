@@ -4,11 +4,11 @@
 #
 # Sources:
 #   Repcz-AI     — Repcz/Tool — AI.yaml (62 entries)
-#   VPSDance     — VPSDance/ai-proxy-rules — egern/all.yaml (838 entries)
+#   VPSDance     — VPSDance/ai-proxy-rules — egern/all.yaml (874 entries)
 #   Sukka-ai     — Sukka ruleset.skk.moe — non_ip/ai.conf (60 entries)
 #   local        — oo226/egern-config — AI-supplement.yaml (94 entries)
 # Overlap removed: 149
-# Total unique entries: 905
+# Total unique entries: 941
 
 no_resolve: true
 domain_set:
@@ -80,6 +80,7 @@ domain_set:
   - ark-content-generation-v2-cn-beijing.tos-cn-beijing.volces.com
   - ark.ap-southeast.bytepluses.com
   - ark.cn-beijing.volces.com
+  - arpeggi-prod-public.s3.us-west-2.amazonaws.com
   - asia-northeast1-texttospeech.googleapis.com
   - asia-southeast1-texttospeech.googleapis.com
   - assets.msn.com
@@ -131,6 +132,10 @@ domain_set:
   - copilot.microsoft.com
   - copilotprodattachments.blob.core.windows.net
   - cueme-api.quark.cn
+  - d-id-animations-prod.s3.us-west-2.amazonaws.com
+  - d-id-clips-prod.s3.us-west-2.amazonaws.com
+  - d-id-public-bucket.s3.us-west-2.amazonaws.com
+  - d-id-talks-prod.s3.us-west-2.amazonaws.com
   - daily-cloudcode-pa.googleapis.com
   - daily-cloudcode-pa.sandbox.googleapis.com
   - dashscope-a717.oss-accelerate.aliyuncs.com
@@ -264,6 +269,11 @@ domain_set:
   - qianfan.baidubce.com
   - qncdn-file.zhaomi.cn
   - qodercn-jb.oss-cn-hangzhou.aliyuncs.com
+  - rh-canvas-files.xiaoyaoyou.com
+  - rh-canvas-static.xiaoyaoyou.com
+  - rh-hk-canvas-files.xiaoyaoyou.com
+  - rh-hk-images.xiaoyaoyou.com
+  - rh-images.xiaoyaoyou.com
   - robinfrontend-pa.googleapis.com
   - rum.browser-intake-datadoghq.com
   - runway-static-assets.s3.amazonaws.com
@@ -329,6 +339,7 @@ domain_set:
   - tts.sa-saopaulo.tencentcloudapi.com
   - tts.tencentcloudapi.com
   - txcdn.peiyinapp.com
+  - updream.bilibili.com
   - us-central1-speechifymobile.cloudfunctions.net
   - us-central1-texttospeech.googleapis.com
   - us-texttospeech.googleapis.com
@@ -358,6 +369,7 @@ domain_set:
   - vrs.tencentcloudapi.com
   - wanx.biz.aliyun.com
   - wanxiang.aliyun.com
+  - weave.figma.com
   - web-9gikcbug35bad3a8-1304825656.tcloudbaseapp.com
   - webchannel-alkalimakersuite-pa.clients.google.com
   - webchannel-alkalimakersuite-pa.clients6.google.com
@@ -371,6 +383,7 @@ domain_set:
 domain_suffix_set:
   - 302.ai
   - abtestvm-sg.bytedance.com
+  - acestudio.ai
   - agentclientprotocol.com
   - ai-indeed.com
   - ai.cloudflare.com
@@ -384,6 +397,7 @@ domain_suffix_set:
   - aisandbox-pa.googleapis.com
   - aistudio.google.com
   - aiva.ai
+  - akool.com
   - ampcode.com
   - ampworkers.com
   - ant.dev
@@ -402,7 +416,9 @@ domain_suffix_set:
   - ap-southeast-1.maas.aliyuncs.com
   - api-building.fun
   - appmiaoda.com
+  - arcads.ai
   - arena.ai
+  - arpeggi.io
   - artificialanalysis.ai
   - askdiandian.com
   - atmeta.com
@@ -416,12 +432,15 @@ domain_suffix_set:
   - bfl.ai
   - bigmodel.cn
   - bolt.new
+  - boomy.com
   - building.fun
   - butterfly-static.cn
   - butterflyai.cn
   - bytegate-sg.byteintlapi.com
   - byteintlapi.com
   - byteoversea.com
+  - captions-cdn.xyz
+  - captions.ai
   - cartesia.ai
   - cdn-luma.com
   - cerebras.ai
@@ -496,6 +515,7 @@ domain_suffix_set:
   - cozetest.cn
   - cozetest2.cn
   - cozetest3.cn
+  - creatify.ai
   - crewai.com
   - crixet.com
   - cueme.cn
@@ -505,6 +525,7 @@ domain_suffix_set:
   - cursorapi.com
   - cursorvm.com
   - customvoice.api.speech.microsoft.com
+  - d-id.com
   - dbbuilding.fun
   - deepgram.com
   - deepinfra.com
@@ -556,6 +577,8 @@ domain_suffix_set:
   - firefly.adobe.io
   - fireworks.ai
   - fish.audio
+  - flora.ai
+  - florafauna.ai
   - flova.ai
   - flow.google
   - flow.google.com
@@ -593,6 +616,7 @@ domain_suffix_set:
   - happyshrimp.cn
   - happywan.cn
   - happywan.com
+  - hedra.com
   - hermes-agent.nousresearch.com
   - heygen.ai
   - heygen.com
@@ -625,6 +649,8 @@ domain_suffix_set:
   - kimi.com
   - kimi.moonshot.cn
   - kiro.dev
+  - kits.ai
+  - kitsstorage.com
   - kling-ai.com
   - kling.ai
   - klingai.com
@@ -635,7 +661,6 @@ domain_suffix_set:
   - lcicat.org
   - lcicollections.org
   - leonardo.ai
-  - lf3-static.bytednsdoc.com
   - liblib.art
   - liblib.tv
   - libtv.com
@@ -683,6 +708,7 @@ domain_suffix_set:
   - minimax.cn
   - minimax.io
   - minimaxi.com
+  - mirage.app
   - mistral.ai
   - modelcontextprotocol.com
   - modelcontextprotocol.io
@@ -694,6 +720,7 @@ domain_suffix_set:
   - moonshot.cn
   - moyin.com
   - mozilla.ai
+  - mubert.com
   - mureka.ai
   - mureka.cn
   - murf.ai
@@ -740,6 +767,7 @@ domain_suffix_set:
   - opencode.ai
   - openrouter.ai
   - openspec.dev
+  - opus.pro
   - otter.ai
   - oystermercury.top
   - peiyine.com
@@ -756,6 +784,7 @@ domain_suffix_set:
   - plannotator.ai
   - poe.com
   - poecdn.net
+  - pollo.ai
   - ppio.cn
   - ppio.com
   - pplx.ai
@@ -783,6 +812,8 @@ domain_suffix_set:
   - replit.com
   - replit.dev
   - riffusion.com
+  - runninghub.ai
+  - runninghub.cn
   - runway.com
   - runwayml.com
   - rwkv.cn
@@ -821,12 +852,13 @@ domain_suffix_set:
   - sso.amazonaws.com
   - stability.ai
   - stableaudio.com
-  - starling.zijieapi.com
   - statsigapi.net
   - stepfun.ai
   - stepfun.com
   - stitch.google.com
   - stitch.withgoogle.com
+  - submagic.co
+  - submagic.pro
   - suno.ai
   - suno.com
   - synthesia.io
@@ -839,6 +871,7 @@ domain_suffix_set:
   - tapnow.plus
   - tapnow.top
   - tcwqqdy.guru
+  - tdacestudio.com
   - tencentmusic.com
   - tiangong.cn
   - tianyin.163.com
@@ -853,6 +886,7 @@ domain_suffix_set:
   - trae.cn
   - trae.com.cn
   - trae.guru
+  - traecdn.ai
   - treblo.com
   - tripo3d.ai
   - tron-sg.bytelemon.com
@@ -867,6 +901,7 @@ domain_suffix_set:
   - udio.com
   - undetectable.ai
   - unisound.com
+  - updream.cn
   - us-east-1.maas.aliyuncs.com
   - v0.app
   - v0.dev
@@ -882,6 +917,7 @@ domain_suffix_set:
   - voyageai.com
   - wan.video
   - wavespeed.ai
+  - weavy.ai
   - windsurf.build
   - windsurf.com
   - workbuddy.ai
