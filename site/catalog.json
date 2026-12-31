@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:44:57Z",
+  "generated_at": "2026-12-31T10:01:06Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -161,16 +161,36 @@
       "date": "2026-12-30"
     },
     "summary": [
-      "分流规则 更新 10 个文件",
-      "模块 更新 72 个文件",
-      "脚本 更新 71 个文件",
-      "模块站 更新 2 个文件",
-      "主配置 更新 1 个文件",
-      "国内直连 126434 条"
+      "国内直连 126448 条"
     ],
-    "files_changed": 184
+    "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "08c981a",
+      "subject": "Add standalone ALink catalog for Uptodown, Aptoide and Google Play Store",
+      "date": "2026-12-31"
+    },
+    {
+      "hash": "36bdbf3",
+      "subject": "Add separate ALink direct-install catalog for 17 F-Droid apps",
+      "date": "2026-12-31"
+    },
+    {
+      "hash": "b1d02d7",
+      "subject": "Add standalone ALink Android test catalog with nine F-Droid apps",
+      "date": "2026-12-30"
+    },
+    {
+      "hash": "1a593b2",
+      "subject": "fix(publish): include the configured module mirror in main and keep routing caches ignored",
+      "date": "2026-12-30"
+    },
+    {
+      "hash": "3e35806",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2026-12-30"
+    },
     {
       "hash": "e81b849",
       "subject": "chore: publish curated snapshot from sync",
@@ -185,31 +205,6 @@
       "hash": "f663e6d",
       "subject": "ci: start one upstream refresh with per-file fallback",
       "date": "2026-12-30"
-    },
-    {
-      "hash": "71e09e5",
-      "subject": "ci: 每小时检查 Script Hub 正式版并保留原合集订阅地址",
-      "date": "2026-12-30"
-    },
-    {
-      "hash": "8235491",
-      "subject": "Merge pull request #178 from oo226/cursor/hub-cname-mi6-f611",
-      "date": "2026-12-22"
-    },
-    {
-      "hash": "6f1c6e4",
-      "subject": "feat(pages): 模块中心自定义域名 mi6.loc.cc",
-      "date": "2026-12-22"
-    },
-    {
-      "hash": "243f475",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-10"
-    },
-    {
-      "hash": "712c193",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-09"
     }
   ],
   "local_health": {
