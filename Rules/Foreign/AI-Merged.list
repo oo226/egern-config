@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Foreign/AI-Merged.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 902
+# Total entries: 938
 
 DOMAIN,accountcapabilities-pa.googleapis.com,extended-matching
 DOMAIN,agent.xfyun.cn,extended-matching
@@ -71,6 +71,7 @@ DOMAIN,ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com,ex
 DOMAIN,ark-content-generation-v2-cn-beijing.tos-cn-beijing.volces.com,extended-matching
 DOMAIN,ark.ap-southeast.bytepluses.com,extended-matching
 DOMAIN,ark.cn-beijing.volces.com,extended-matching
+DOMAIN,arpeggi-prod-public.s3.us-west-2.amazonaws.com,extended-matching
 DOMAIN,asia-northeast1-texttospeech.googleapis.com,extended-matching
 DOMAIN,asia-southeast1-texttospeech.googleapis.com,extended-matching
 DOMAIN,assets.msn.com,extended-matching
@@ -122,6 +123,10 @@ DOMAIN,copilot-workspace.githubnext.com,extended-matching
 DOMAIN,copilot.microsoft.com,extended-matching
 DOMAIN,copilotprodattachments.blob.core.windows.net,extended-matching
 DOMAIN,cueme-api.quark.cn,extended-matching
+DOMAIN,d-id-animations-prod.s3.us-west-2.amazonaws.com,extended-matching
+DOMAIN,d-id-clips-prod.s3.us-west-2.amazonaws.com,extended-matching
+DOMAIN,d-id-public-bucket.s3.us-west-2.amazonaws.com,extended-matching
+DOMAIN,d-id-talks-prod.s3.us-west-2.amazonaws.com,extended-matching
 DOMAIN,daily-cloudcode-pa.googleapis.com,extended-matching
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com,extended-matching
 DOMAIN,dashscope-a717.oss-accelerate.aliyuncs.com,extended-matching
@@ -255,6 +260,11 @@ DOMAIN,qcdn.zhaomi.cn,extended-matching
 DOMAIN,qianfan.baidubce.com,extended-matching
 DOMAIN,qncdn-file.zhaomi.cn,extended-matching
 DOMAIN,qodercn-jb.oss-cn-hangzhou.aliyuncs.com,extended-matching
+DOMAIN,rh-canvas-files.xiaoyaoyou.com,extended-matching
+DOMAIN,rh-canvas-static.xiaoyaoyou.com,extended-matching
+DOMAIN,rh-hk-canvas-files.xiaoyaoyou.com,extended-matching
+DOMAIN,rh-hk-images.xiaoyaoyou.com,extended-matching
+DOMAIN,rh-images.xiaoyaoyou.com,extended-matching
 DOMAIN,robinfrontend-pa.googleapis.com,extended-matching
 DOMAIN,rum.browser-intake-datadoghq.com,extended-matching
 DOMAIN,runway-static-assets.s3.amazonaws.com,extended-matching
@@ -320,6 +330,7 @@ DOMAIN,tts.na-siliconvalley.tencentcloudapi.com,extended-matching
 DOMAIN,tts.sa-saopaulo.tencentcloudapi.com,extended-matching
 DOMAIN,tts.tencentcloudapi.com,extended-matching
 DOMAIN,txcdn.peiyinapp.com,extended-matching
+DOMAIN,updream.bilibili.com,extended-matching
 DOMAIN,us-central1-speechifymobile.cloudfunctions.net,extended-matching
 DOMAIN,us-central1-texttospeech.googleapis.com,extended-matching
 DOMAIN,us-texttospeech.googleapis.com,extended-matching
@@ -349,6 +360,7 @@ DOMAIN,vrs.sa-saopaulo.tencentcloudapi.com,extended-matching
 DOMAIN,vrs.tencentcloudapi.com,extended-matching
 DOMAIN,wanx.biz.aliyun.com,extended-matching
 DOMAIN,wanxiang.aliyun.com,extended-matching
+DOMAIN,weave.figma.com,extended-matching
 DOMAIN,web-9gikcbug35bad3a8-1304825656.tcloudbaseapp.com,extended-matching
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com,extended-matching
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com,extended-matching
@@ -361,6 +373,7 @@ DOMAIN,xinghuo.xfyun.cn,extended-matching
 DOMAIN,yiyan.baidu.com,extended-matching
 DOMAIN-SUFFIX,302.ai,extended-matching
 DOMAIN-SUFFIX,abtestvm-sg.bytedance.com,extended-matching
+DOMAIN-SUFFIX,acestudio.ai,extended-matching
 DOMAIN-SUFFIX,agentclientprotocol.com,extended-matching
 DOMAIN-SUFFIX,ai-indeed.com,extended-matching
 DOMAIN-SUFFIX,ai.cloudflare.com,extended-matching
@@ -374,6 +387,7 @@ DOMAIN-SUFFIX,aihubmix.com,extended-matching
 DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,extended-matching
 DOMAIN-SUFFIX,aistudio.google.com,extended-matching
 DOMAIN-SUFFIX,aiva.ai,extended-matching
+DOMAIN-SUFFIX,akool.com,extended-matching
 DOMAIN-SUFFIX,ampcode.com,extended-matching
 DOMAIN-SUFFIX,ampworkers.com,extended-matching
 DOMAIN-SUFFIX,ant.dev,extended-matching
@@ -392,7 +406,9 @@ DOMAIN-SUFFIX,ap-northeast-1.maas.aliyuncs.com,extended-matching
 DOMAIN-SUFFIX,ap-southeast-1.maas.aliyuncs.com,extended-matching
 DOMAIN-SUFFIX,api-building.fun,extended-matching
 DOMAIN-SUFFIX,appmiaoda.com,extended-matching
+DOMAIN-SUFFIX,arcads.ai,extended-matching
 DOMAIN-SUFFIX,arena.ai,extended-matching
+DOMAIN-SUFFIX,arpeggi.io,extended-matching
 DOMAIN-SUFFIX,artificialanalysis.ai,extended-matching
 DOMAIN-SUFFIX,askdiandian.com,extended-matching
 DOMAIN-SUFFIX,atmeta.com,extended-matching
@@ -406,12 +422,15 @@ DOMAIN-SUFFIX,beatoven.ai,extended-matching
 DOMAIN-SUFFIX,bfl.ai,extended-matching
 DOMAIN-SUFFIX,bigmodel.cn,extended-matching
 DOMAIN-SUFFIX,bolt.new,extended-matching
+DOMAIN-SUFFIX,boomy.com,extended-matching
 DOMAIN-SUFFIX,building.fun,extended-matching
 DOMAIN-SUFFIX,butterfly-static.cn,extended-matching
 DOMAIN-SUFFIX,butterflyai.cn,extended-matching
 DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com,extended-matching
 DOMAIN-SUFFIX,byteintlapi.com,extended-matching
 DOMAIN-SUFFIX,byteoversea.com,extended-matching
+DOMAIN-SUFFIX,captions-cdn.xyz,extended-matching
+DOMAIN-SUFFIX,captions.ai,extended-matching
 DOMAIN-SUFFIX,cartesia.ai,extended-matching
 DOMAIN-SUFFIX,cdn-luma.com,extended-matching
 DOMAIN-SUFFIX,cerebras.ai,extended-matching
@@ -486,6 +505,7 @@ DOMAIN-SUFFIX,cozesdk.com,extended-matching
 DOMAIN-SUFFIX,cozetest.cn,extended-matching
 DOMAIN-SUFFIX,cozetest2.cn,extended-matching
 DOMAIN-SUFFIX,cozetest3.cn,extended-matching
+DOMAIN-SUFFIX,creatify.ai,extended-matching
 DOMAIN-SUFFIX,crewai.com,extended-matching
 DOMAIN-SUFFIX,crixet.com,extended-matching
 DOMAIN-SUFFIX,cueme.cn,extended-matching
@@ -495,6 +515,7 @@ DOMAIN-SUFFIX,cursor.sh,extended-matching
 DOMAIN-SUFFIX,cursorapi.com,extended-matching
 DOMAIN-SUFFIX,cursorvm.com,extended-matching
 DOMAIN-SUFFIX,customvoice.api.speech.microsoft.com,extended-matching
+DOMAIN-SUFFIX,d-id.com,extended-matching
 DOMAIN-SUFFIX,dbbuilding.fun,extended-matching
 DOMAIN-SUFFIX,deepgram.com,extended-matching
 DOMAIN-SUFFIX,deepinfra.com,extended-matching
@@ -546,6 +567,8 @@ DOMAIN-SUFFIX,firefly.adobe.com,extended-matching
 DOMAIN-SUFFIX,firefly.adobe.io,extended-matching
 DOMAIN-SUFFIX,fireworks.ai,extended-matching
 DOMAIN-SUFFIX,fish.audio,extended-matching
+DOMAIN-SUFFIX,flora.ai,extended-matching
+DOMAIN-SUFFIX,florafauna.ai,extended-matching
 DOMAIN-SUFFIX,flova.ai,extended-matching
 DOMAIN-SUFFIX,flow.google,extended-matching
 DOMAIN-SUFFIX,flow.google.com,extended-matching
@@ -583,6 +606,7 @@ DOMAIN-SUFFIX,happyhorse.com,extended-matching
 DOMAIN-SUFFIX,happyshrimp.cn,extended-matching
 DOMAIN-SUFFIX,happywan.cn,extended-matching
 DOMAIN-SUFFIX,happywan.com,extended-matching
+DOMAIN-SUFFIX,hedra.com,extended-matching
 DOMAIN-SUFFIX,hermes-agent.nousresearch.com,extended-matching
 DOMAIN-SUFFIX,heygen.ai,extended-matching
 DOMAIN-SUFFIX,heygen.com,extended-matching
@@ -615,6 +639,8 @@ DOMAIN-SUFFIX,kimi.ai,extended-matching
 DOMAIN-SUFFIX,kimi.com,extended-matching
 DOMAIN-SUFFIX,kimi.moonshot.cn,extended-matching
 DOMAIN-SUFFIX,kiro.dev,extended-matching
+DOMAIN-SUFFIX,kits.ai,extended-matching
+DOMAIN-SUFFIX,kitsstorage.com,extended-matching
 DOMAIN-SUFFIX,kling-ai.com,extended-matching
 DOMAIN-SUFFIX,kling.ai,extended-matching
 DOMAIN-SUFFIX,klingai.com,extended-matching
@@ -625,7 +651,6 @@ DOMAIN-SUFFIX,langchain.com,extended-matching
 DOMAIN-SUFFIX,lcicat.org,extended-matching
 DOMAIN-SUFFIX,lcicollections.org,extended-matching
 DOMAIN-SUFFIX,leonardo.ai,extended-matching
-DOMAIN-SUFFIX,lf3-static.bytednsdoc.com,extended-matching
 DOMAIN-SUFFIX,liblib.art,extended-matching
 DOMAIN-SUFFIX,liblib.tv,extended-matching
 DOMAIN-SUFFIX,libtv.com,extended-matching
@@ -673,6 +698,7 @@ DOMAIN-SUFFIX,mimo.xiaomi.com,extended-matching
 DOMAIN-SUFFIX,minimax.cn,extended-matching
 DOMAIN-SUFFIX,minimax.io,extended-matching
 DOMAIN-SUFFIX,minimaxi.com,extended-matching
+DOMAIN-SUFFIX,mirage.app,extended-matching
 DOMAIN-SUFFIX,mistral.ai,extended-matching
 DOMAIN-SUFFIX,modelcontextprotocol.com,extended-matching
 DOMAIN-SUFFIX,modelcontextprotocol.io,extended-matching
@@ -684,6 +710,7 @@ DOMAIN-SUFFIX,moonshot.ai,extended-matching
 DOMAIN-SUFFIX,moonshot.cn,extended-matching
 DOMAIN-SUFFIX,moyin.com,extended-matching
 DOMAIN-SUFFIX,mozilla.ai,extended-matching
+DOMAIN-SUFFIX,mubert.com,extended-matching
 DOMAIN-SUFFIX,mureka.ai,extended-matching
 DOMAIN-SUFFIX,mureka.cn,extended-matching
 DOMAIN-SUFFIX,murf.ai,extended-matching
@@ -730,6 +757,7 @@ DOMAIN-SUFFIX,openclaw.ai,extended-matching
 DOMAIN-SUFFIX,opencode.ai,extended-matching
 DOMAIN-SUFFIX,openrouter.ai,extended-matching
 DOMAIN-SUFFIX,openspec.dev,extended-matching
+DOMAIN-SUFFIX,opus.pro,extended-matching
 DOMAIN-SUFFIX,otter.ai,extended-matching
 DOMAIN-SUFFIX,oystermercury.top,extended-matching
 DOMAIN-SUFFIX,peiyine.com,extended-matching
@@ -746,6 +774,7 @@ DOMAIN-SUFFIX,pixverse.ai,extended-matching
 DOMAIN-SUFFIX,plannotator.ai,extended-matching
 DOMAIN-SUFFIX,poe.com,extended-matching
 DOMAIN-SUFFIX,poecdn.net,extended-matching
+DOMAIN-SUFFIX,pollo.ai,extended-matching
 DOMAIN-SUFFIX,ppio.cn,extended-matching
 DOMAIN-SUFFIX,ppio.com,extended-matching
 DOMAIN-SUFFIX,pplx.ai,extended-matching
@@ -773,6 +802,8 @@ DOMAIN-SUFFIX,replit.app,extended-matching
 DOMAIN-SUFFIX,replit.com,extended-matching
 DOMAIN-SUFFIX,replit.dev,extended-matching
 DOMAIN-SUFFIX,riffusion.com,extended-matching
+DOMAIN-SUFFIX,runninghub.ai,extended-matching
+DOMAIN-SUFFIX,runninghub.cn,extended-matching
 DOMAIN-SUFFIX,runway.com,extended-matching
 DOMAIN-SUFFIX,runwayml.com,extended-matching
 DOMAIN-SUFFIX,rwkv.cn,extended-matching
@@ -811,12 +842,13 @@ DOMAIN-SUFFIX,spicywriter.com,extended-matching
 DOMAIN-SUFFIX,sso.amazonaws.com,extended-matching
 DOMAIN-SUFFIX,stability.ai,extended-matching
 DOMAIN-SUFFIX,stableaudio.com,extended-matching
-DOMAIN-SUFFIX,starling.zijieapi.com,extended-matching
 DOMAIN-SUFFIX,statsigapi.net,extended-matching
 DOMAIN-SUFFIX,stepfun.ai,extended-matching
 DOMAIN-SUFFIX,stepfun.com,extended-matching
 DOMAIN-SUFFIX,stitch.google.com,extended-matching
 DOMAIN-SUFFIX,stitch.withgoogle.com,extended-matching
+DOMAIN-SUFFIX,submagic.co,extended-matching
+DOMAIN-SUFFIX,submagic.pro,extended-matching
 DOMAIN-SUFFIX,suno.ai,extended-matching
 DOMAIN-SUFFIX,suno.com,extended-matching
 DOMAIN-SUFFIX,synthesia.io,extended-matching
@@ -829,6 +861,7 @@ DOMAIN-SUFFIX,tapnow.ai,extended-matching
 DOMAIN-SUFFIX,tapnow.plus,extended-matching
 DOMAIN-SUFFIX,tapnow.top,extended-matching
 DOMAIN-SUFFIX,tcwqqdy.guru,extended-matching
+DOMAIN-SUFFIX,tdacestudio.com,extended-matching
 DOMAIN-SUFFIX,tencentmusic.com,extended-matching
 DOMAIN-SUFFIX,tiangong.cn,extended-matching
 DOMAIN-SUFFIX,tianyin.163.com,extended-matching
@@ -843,6 +876,7 @@ DOMAIN-SUFFIX,trae.ai,extended-matching
 DOMAIN-SUFFIX,trae.cn,extended-matching
 DOMAIN-SUFFIX,trae.com.cn,extended-matching
 DOMAIN-SUFFIX,trae.guru,extended-matching
+DOMAIN-SUFFIX,traecdn.ai,extended-matching
 DOMAIN-SUFFIX,treblo.com,extended-matching
 DOMAIN-SUFFIX,tripo3d.ai,extended-matching
 DOMAIN-SUFFIX,tron-sg.bytelemon.com,extended-matching
@@ -857,6 +891,7 @@ DOMAIN-SUFFIX,typesafe.ai,extended-matching
 DOMAIN-SUFFIX,udio.com,extended-matching
 DOMAIN-SUFFIX,undetectable.ai,extended-matching
 DOMAIN-SUFFIX,unisound.com,extended-matching
+DOMAIN-SUFFIX,updream.cn,extended-matching
 DOMAIN-SUFFIX,us-east-1.maas.aliyuncs.com,extended-matching
 DOMAIN-SUFFIX,v0.app,extended-matching
 DOMAIN-SUFFIX,v0.dev,extended-matching
@@ -872,6 +907,7 @@ DOMAIN-SUFFIX,volcengine.com,extended-matching
 DOMAIN-SUFFIX,voyageai.com,extended-matching
 DOMAIN-SUFFIX,wan.video,extended-matching
 DOMAIN-SUFFIX,wavespeed.ai,extended-matching
+DOMAIN-SUFFIX,weavy.ai,extended-matching
 DOMAIN-SUFFIX,windsurf.build,extended-matching
 DOMAIN-SUFFIX,windsurf.com,extended-matching
 DOMAIN-SUFFIX,workbuddy.ai,extended-matching
