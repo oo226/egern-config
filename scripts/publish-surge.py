@@ -47,6 +47,7 @@ PUBLISH_MODULE_FILES = [
     "Modules/app-heat.sgmodule",
     "Modules/IP-Rewrite-Hairpin.sgmodule",
     "Modules/WG-Loopback.sgmodule",
+    "Modules/WG-Loopback-Auto.sgmodule",
 ]
 
 PUBLISH_SCRIPT_FILES = [
@@ -55,6 +56,7 @@ PUBLISH_SCRIPT_FILES = [
     "Scripts/pangolin-fake-log.js",
     "Scripts/oil-price.js",
     "Scripts/netunlock.js",
+    "Scripts/WG-Loopback-Auto.js",
 ]
 
 # Never downgrade these when surge branch has a higher heat marker.

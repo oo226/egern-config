@@ -1,0 +1,17 @@
+#!name=双 WG 自动版 · oo226
+#!desc=Surge iOS 6.1+。先复制并选用本地可编辑配置，停用其他回环。启用模块后，在策略页点「双 WG · 启用 / 检查」的刷新按钮。无需填密钥。\n本机生成两对密钥并以明文存入当前配置。请勿分享或同步该副本。服务端监听 UDP 51920。退出时先点「双 WG · 停用」的刷新按钮，再禁用模块。仅关闭模块不会撤销写入。
+#!system=ios
+#!category=Surge-Plus
+#!requirement=CORE_VERSION>=6013000
+
+# 保留既有路由及 IPv6 设置。只把回环目标额外送进 VIF。
+[General]
+tun-included-routes = %INSERT% 10.7.0.1/32
+
+# 没有定时执行。每个面板显示上次操作结果，实时状态请点「启用 / 检查」核对。
+[Panel]
+OO226-WG-Start = title="双 WG · 启用 / 检查",content="点刷新，在本地副本生成密钥并启用回环",style=info,script-name=oo226-wg-local
+OO226-WG-Stop = title="双 WG · 停用",content="退出前点刷新，关闭监听并撤回自动规则和策略",style=info,script-name=oo226-wg-local
+
+[Script]
+oo226-wg-local = type=generic,engine=webview,timeout=45,script-path=https://raw.githubusercontent.com/oo226/egern-config/ba28bca0c330bf64a9b7910c953a6bf843053f8f/Scripts/WG-Loopback-Auto.js
