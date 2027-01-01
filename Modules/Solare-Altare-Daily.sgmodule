@@ -1,0 +1,10 @@
+#!name=Solare 与 Altare 自动签到
+#!desc=每天 20:00 提交 Solare，20:01 提交 Altare。未配置的站点跳过。会话到期需更新，遇到验证即停止。Altare 明禁自动领奖，Solare 禁止机器人滥领奖励，可能封号或停服。签到不保证续期。
+#!category=签到
+#!system=ios
+#!arguments=solare_sid:"-",altare_session:"-",AltareToken:"-",AltareTeam:"auto"
+#!arguments-desc=仅填写自己有权使用的会话，保留 - 表示不填。参数会明文回显，可能随配置同步，请勿分享配置或截图。不可填写密码。\nsolare_sid 和 altare_session 分别填写对应站点同名登录 Cookie 的单个值。AltareToken 填本人网页登录的 Bearer 令牌，仅可与同账号的会话配合。AltareTeam 默认查找唯一自有团队，多团队填本人团队 ID。\n仅在获准自动化时启用。每站每天最多提交一次，未确认成功请查看官网。
+
+[Script]
+Solare自动签到 = type=cron,cronexp="0 20 * * *",wake-system=true,argument="solare|{{{solare_sid}}}",script-path=https://raw.githubusercontent.com/oo226/egern-config/199386672ea18e16744abc2d0ba5b29c69200f34/Scripts/Solare-Altare-Daily.js,timeout=45
+Altare自动签到 = type=cron,cronexp="1 20 * * *",wake-system=true,argument="altare|{{{altare_session}}}|{{{AltareToken}}}|{{{AltareTeam}}}",script-path=https://raw.githubusercontent.com/oo226/egern-config/199386672ea18e16744abc2d0ba5b29c69200f34/Scripts/Solare-Altare-Daily.js,timeout=45
