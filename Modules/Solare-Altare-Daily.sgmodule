@@ -1,10 +1,10 @@
 #!name=Solare 与 Altare 自动签到
-#!desc=每天 20:00 提交 Solare，20:01 提交 Altare。未配置的站点跳过。会话到期需更新，遇到验证即停止。Altare 明禁自动领奖，Solare 禁止机器人滥领奖励，可能封号或停服。签到不保证续期。
+#!desc=本机时间，默认 Solare 20:00、Altare 20:01。可分别定时或每天随机选一个时间。未配置的站点跳过，遇验证即停止。Altare 明禁自动领奖，Solare 禁止机器人滥领奖励，可能封号或停服。签到不保证续期。
 #!category=签到
 #!system=ios
-#!arguments=solare_sid:"-",altare_session:"-",AltareToken:"-",AltareTeam:"auto"
-#!arguments-desc=仅填写自己有权使用的会话，保留 - 表示不填。参数会明文回显，可能随配置同步，请勿分享配置或截图。不可填写密码。\nsolare_sid 和 altare_session 分别填写对应站点同名登录 Cookie 的单个值。AltareToken 填本人网页登录的 Bearer 令牌，仅可与同账号的会话配合。AltareTeam 默认查找唯一自有团队，多团队填本人团队 ID。\n仅在获准自动化时启用。每站每天最多提交一次，未确认成功请查看官网。
+#!arguments=solare_sid:"-",altare_session:"-",AltareToken:"-",AltareTeam:"auto",SolareHour:20,SolareMinute:0,AltareHour:20,AltareMinute:1
+#!arguments-desc=Hour 设小时，Minute 设分钟，按手机时间，数字无需补零。例：9 和 15 表示每天 09:15。\n随机示例：Hour 填 9，Minute 填 */15，每天从 09:00、09:15、09:30、09:45 中选一次。也可填 9-11 和 15，从 09:15、10:15、11:15 中选一次。小时范围不跨午夜，分钟步长支持 */15、*/20、*/30。\n仅填写自己有权使用的会话，保留 - 表示不填。参数会明文回显，可能随配置同步，请勿分享配置或截图。不可填写密码。\nsolare_sid 和 altare_session 分别填写对应站点同名登录 Cookie 的单个值。AltareToken 填本人网页登录的 Bearer 令牌，仅可与同账号的会话配合。AltareTeam 默认查找唯一自有团队，多团队填本人团队 ID。\n仅在获准自动化时启用。每站每天最多提交一次，未确认成功请查看官网。
 
 [Script]
-Solare自动签到 = type=cron,cronexp="0 20 * * *",wake-system=true,argument="solare|{{{solare_sid}}}",script-path=https://raw.githubusercontent.com/oo226/egern-config/199386672ea18e16744abc2d0ba5b29c69200f34/Scripts/Solare-Altare-Daily.js,timeout=45
-Altare自动签到 = type=cron,cronexp="1 20 * * *",wake-system=true,argument="altare|{{{altare_session}}}|{{{AltareToken}}}|{{{AltareTeam}}}",script-path=https://raw.githubusercontent.com/oo226/egern-config/199386672ea18e16744abc2d0ba5b29c69200f34/Scripts/Solare-Altare-Daily.js,timeout=45
+Solare自动签到 = type=cron,cronexp="{{{SolareMinute}}} {{{SolareHour}}} * * *",wake-system=true,engine=jsc,argument="solare|{{{solare_sid}}}",script-path=https://raw.githubusercontent.com/oo226/egern-config/2f84a011de56481da8b11cb4ad081ad22b946653/Scripts/Solare-Altare-Daily.js,timeout=45
+Altare自动签到 = type=cron,cronexp="{{{AltareMinute}}} {{{AltareHour}}} * * *",wake-system=true,engine=jsc,argument="altare|{{{altare_session}}}|{{{AltareToken}}}|{{{AltareTeam}}}",script-path=https://raw.githubusercontent.com/oo226/egern-config/2f84a011de56481da8b11cb4ad081ad22b946653/Scripts/Solare-Altare-Daily.js,timeout=45
