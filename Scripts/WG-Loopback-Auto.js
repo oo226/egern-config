@@ -29,7 +29,7 @@
 (function () {
 'use strict';
 
-const START = 'OO226-WG-Start', STOP = 'OO226-WG-Stop';
+const START = 'OO226-WG-Start-v2', STOP = 'OO226-WG-Stop-v2';
 const A = 'WireGuard oo226-auto-a', B = 'WireGuard oo226-auto-b';
 const marker = '# oo226 WG auto v1';
 const proxy = [
@@ -43,8 +43,7 @@ const rules = [
   'IP-CIDR,10.7.0.1/32,WG-Auto-A,no-resolve'
 ].join('\n');
 const blocked = '配置已变化或有同名内容，已停止。请检查副本。';
-const locked = '请切换到可编辑的本地副本。不要使用托管或分离的代理、规则段。';
-const retry = '写入未确认。请勿切换配置，重试同一按钮，或切回原配置。';
+const retry = 'E99 操作未确认。请保留配置并重试同一按钮。';
 class Notice extends Error {}
 function check(ok, msg = blocked) { if (!ok) throw new Notice(msg); }
 const clean = s => s.replace(/\r\n/g, '\n').replace(/\n+$/, '');
@@ -102,31 +101,89 @@ function api(path, body, msg = '无法读取配置，请检查 Surge 版本及�
     });
   });
 }
-async function index() {
-  const rows = (await api('/v1/profiles/sections')).sections;
-  check(Array.isArray(rows), locked);
-  const map = new Map();
-  for (const name of ['General', 'Proxy', 'Rule', A, B]) {
-    const hits = rows.filter(r => String(r.name).toLowerCase() === name.toLowerCase());
-    check(hits.length < 2);
-    if (hits.length) {
-      const r = hits[0];
-      check(r.name === name && r.editable === true && r.file, locked);
-      map.set(name, r);
+// The list may be less detailed than the individual section. Neither a
+// missing filename nor a read-only General establishes that a target is locked.
+const targets = ['Proxy', 'Rule', A, B];
+const sectionName = n => n === A ? 'WG-A' : n === B ? 'WG-B' : n;
+const changed = 'E09 当前配置或文件已变，已中止。请确认当前配置后重试。';
+const label = n => '[' + sectionName(n) + ']';
+const str = x => typeof x === 'string' ? x.trim() : '';
+const revision = r => str(r.revision) || (Number.isSafeInteger(r.revision) ? String(r.revision) : '');
+const yes = x => /^(true|1)$/i.test(String(x));
+const no = x => /^(false|0)$/i.test(String(x));
+function access(row, name) {
+  check(!no(row.editable) && !yes(row.readOnly) && !yes(row.readonly),
+    'E02 ' + label(name) + ' 只读。请让该段保存在本地，不随托管配置同步。');
+  check(!/^https?:\/\//i.test(str(row.file)), 'E03 ' + label(name) + ' 来自远程文件，请使用本地段。');
+}
+function fileCheck(ctx, name, value) {
+  const file = str(value);
+  if (!file) return;
+  check(!ctx.file || ctx.file === file,
+    'E04 ' + label(name) + ' 文件不一致。请将代理和规则放在同一本地配置。');
+  ctx.file = file;
+}
+async function index(previous) {
+  const data = await api('/v1/profiles/sections', null, 'E01 无法读取分段列表，请检查 Surge 版本。');
+  const raw = data.sections || data;
+  const list = Array.isArray(raw) ? raw : Object.keys(raw).map(key => {
+    const r = raw[key];
+    return r && typeof r === 'object' ? {name:key, ...r} : {name:key};
+  });
+  const rows = list.map(r => typeof r === 'string' ? {name:r} : r)
+    .filter(r => r && str(r.name)).map(r => ({...r, name:str(r.name).replace(/^\[(.+)\]$/, '$1')}));
+  const ctx = { sections:new Map(), id:str(data.path), file:'' };
+  for (const name of targets) {
+    const hits = rows.filter(r => r.name.toLowerCase() === name.toLowerCase());
+    check(hits.length < 2, 'E05 ' + label(name) + ' 重复，未覆盖。');
+    if (!hits.length) {
+      check(name === A || name === B, 'E01 未识别 ' + label(name) + '，请检查配置分段。');
+      continue;
+    }
+    const r = hits[0];
+    if (name === A || name === B) {
+      check(r.name.slice(10) === name.slice(10), 'E05 ' + label(name) + ' 存在近似名称，未覆盖。');
+    }
+    access(r, name);
+    fileCheck(ctx, name, r.file);
+    ctx.sections.set(name, r);
+  }
+  // Prefer the profile's path. Some builds expose only a file on the
+  // proxy/rule rows. A final fallback uses the unchanged sections as a guard.
+  if (!ctx.id) {
+    const file = str(ctx.sections.get('Proxy').file) || str(ctx.sections.get('Rule').file);
+    if (file) ctx.id = 'file:' + file;
+    else {
+      const p = await api('/v1/profiles/current?sensitive=0');
+      const stable = rows.filter(r => !targets.some(t => r.name.toLowerCase() === t.toLowerCase()) &&
+        revision(r)).map(r => [r.name, revision(r)]).sort();
+      const handle = str(p.path) || str(p.name) || str(p.profileName);
+      check(handle || stable.length, 'E06 无法核对当前配置身份，已中止。');
+      ctx.id = handle ? 'profile:' + handle : 'sections:' + JSON.stringify(stable);
     }
   }
-  const file = map.get('General') && map.get('General').file;
-  check(file && map.has('Proxy') && map.has('Rule') &&
-        Array.from(map.values()).every(r => r.file === file), locked);
-  return map;
+  if (previous) {
+    check(ctx.id === previous.id, changed);
+    check(!ctx.file || !previous.file || previous.file === ctx.file, changed);
+    if (!ctx.file) ctx.file = previous.file;
+  }
+  return ctx;
 }
-async function read(map, name) {
-  if (!map.has(name)) return null;
-  const r = await api('/v1/profiles/section?name=' + encodeURIComponent(name));
-  check(r.exists !== false && r.editable !== false && (!r.file || r.file === map.get(name).file) &&
-        typeof r.content === 'string' && r.revision, locked);
-  check(!/^[ \t]*(?:#!include\b|\[.+\]\s*$)|<masked>|\bmasked,\s*1234\b/im.test(r.content), locked);
-  return { content: r.content, revision: r.revision };
+async function read(ctx, name) {
+  const row = ctx.sections.get(name);
+  if (!row) return null;
+  const tag = label(name);
+  const r = await api('/v1/profiles/section?name=' + encodeURIComponent(row.name), null,
+    'E07 无法读取 ' + tag + '，请检查该段是否关联远程配置。');
+  access(r, name);
+  check(yes(row.editable) || yes(r.editable), 'E08 无法确认 ' + tag + ' 是否可写，已中止。');
+  fileCheck(ctx, name, r.file);
+  check(!no(r.exists) && typeof r.content === 'string', 'E07 ' + tag + ' 内容不可读。');
+  check(revision(r), 'E10 ' + tag + ' 缺少版本号，已阻止覆盖。');
+  check(!/^[ \t]*#!include\b/im.test(r.content), 'E03 ' + tag + ' 含外部引用，请使用本地段。');
+  check(!/^[ \t]*\[.+\]\s*$/m.test(r.content), 'E11 ' + tag + ' 含其他分段，已中止。');
+  check(!/<masked>|\bmasked,\s*1234\b/i.test(r.content), 'E12 ' + tag + ' 内容已脱敏，已阻止覆盖。');
+  return {content:r.content, revision:r.revision};
 }
 
 // Keep the original bytes of every user line. Only remove our own intact block.
@@ -156,7 +213,7 @@ function activeLines(s) {
   return s.split(/\r?\n/).map(l => l.trim())
     .filter(l => l && !/^(?:#(?!\!REQUIREMENT)|;|\/\/)/i.test(l)).join('\n');
 }
-async function compatible(ruleText) {
+async function compatible(ruleText, initial) {
   const mods = await api('/v1/modules');
   const names = (mods.enabled || []).concat((mods.modules || []).filter(m => m.enabled)
     .map(m => m.header && m.header.name || m.name));
@@ -171,6 +228,18 @@ async function compatible(ruleText) {
   const p = await api('/v1/profiles/current?sensitive=0');
   const view = p.profile || p.originalProfile;
   check(typeof view === 'string' && view.length);
+  // A missing index entry must never authorize replacement of an existing
+  // section. Check the unexpanded headers as well before creating either one.
+  const original = p.originalProfile || view;
+  check(!/^\s*#!MANAGED-CONFIG\b/im.test(original), 'E02 当前为托管配置，需使用本地可编辑配置。');
+  for (const part of original.split(/^\s*\[/m)) {
+    const end = part.indexOf(']');
+    if (end < 0) continue;
+    const target = targets.find(n => n.toLowerCase() === part.slice(0, end).trim().toLowerCase());
+    if (!target) continue;
+    check(initial.sections.has(target), 'E05 ' + label(target) + ' 已存在，未覆盖。');
+    check(!/^[ \t]*#!include\b/im.test(part), 'E03 ' + label(target) + ' 关联外部文件，请使用本地段。');
+  }
   const raw = activeLines(view);
   check(!/^\s*WG-Auto-[AB]\s*=\s*(?!\s*wireguard\b)\S/im.test(raw));
   check(!/\binclude-all-proxies\s*=\s*(?:1|true)\b/i.test(raw),
@@ -196,7 +265,7 @@ async function run(start) {
   check($environment.system === 'iOS' && ver && (+ver[1] > 6 || (+ver[1] === 6 && +ver[2] >= 1)),
         '需要 Surge iOS 6.1 或更高版本。');
   const initial = await index();
-  const file = initial.get('General').file;
+
   const before = new Map();
   for (const name of [A, B, 'Proxy', 'Rule']) {
     const item = await read(initial, name);
@@ -206,24 +275,22 @@ async function run(start) {
   const proxies = managed('Proxy', before.get('Proxy'), proxy);
   const routing = managed('Rule', before.get('Rule'), rules);
   if (a && b) verifyPair(a, b);
-  if (start) await compatible(routing.off);
+  if (start) await compatible(routing.off, initial);
 
   // Each POST validates and reloads the profile. Re-check the file and section
   // immediately before each write and compare the actual saved text afterwards.
   const saved = new Map(before);
   async function write(name, value) {
     if (saved.get(name) === value) return;
-    const rows = await index();
-    check(rows.get('General').file === file);
+    const rows = await index(initial);
     const old = await read(rows, name);
     check((old ? old.content : null) === saved.get(name));
-    const req = { name, content: value };
+    const req = { name: old ? rows.sections.get(name).name : name, content: value };
     if (old) req.revision = old.revision;
-    await api('/v1/profiles/section', req, retry);
-    const after = await index();
-    check(after.get('General').file === file, retry);
+    await api('/v1/profiles/section', req, 'E13 ' + label(name) + ' 未写入。请确认可编辑、配置校验通过后重试。');
+    const after = await index(initial);
     const now = await read(after, name);
-    check(now && clean(now.content) === clean(value), retry);
+    check(now && clean(now.content) === clean(value), 'E14 ' + label(name) + ' 写入后未核实，请重试。');
     saved.set(name, now.content);
   }
   if (!start) {
@@ -231,7 +298,7 @@ async function run(start) {
     if (b && b.live) await write(B, tunnel(B, b.secret, b.peer, false));
     await write('Rule', routing.off);
     await write('Proxy', proxies.off);
-    return '已停用监听并撤下自动规则和策略。密钥留在副本。请再关闭本模块。';
+    return '已停用监听和自动规则、策略。已生成的密钥保留在配置中。可关闭模块。';
   }
   if (!a || !b) {
     // A lone client can remain after a reload or an interrupted first install.
@@ -251,8 +318,7 @@ async function run(start) {
   // Verify all four sections after intervening profile reloads. Do not
   // activate a tunnel if the peer, rule or policy has changed meanwhile.
   async function confirm() {
-    const rows = await index();
-    check(rows.get('General').file === file);
+    const rows = await index(initial);
     for (const name of saved.keys()) {
       const item = await read(rows, name);
       check(item && item.content === saved.get(name));
@@ -270,21 +336,20 @@ async function run(start) {
       try {
         // A reload can interrupt the response to a successful commit. If
         // B might be listening, keep the matching policies until rechecked.
-        const rows = await index();
-        check(rows.get('General').file === file);
+        const rows = await index(initial);
         const state = await read(rows, B);
         check(state && state.content === beforePassive);
         await write('Rule', before.get('Rule'));
         await write('Proxy', before.get('Proxy'));
       } catch (_) { /* a live user edit or reload wins */ }
     }
-    throw new Notice(retry);
+    throw e instanceof Notice ? e : new Notice(retry);
   }
   return '配置已写入。重连 Surge，在 Wi-Fi 下测速 WG-Auto-A，再试续签和 JIT。';
 }
 
 function finish(content, failed) {
-  $done({ title: failed ? '双 WG · 需检查' : '双 WG · ' + (start ? '启用 / 检查' : '停用'),
+  $done({ title: '双 WG v2 · ' + (start ? '启用 / 检查' : '停用') + (failed ? ' · 需检查' : ''),
           content: content, style: 'info' });
 }
 const tapped = typeof $trigger !== 'undefined' && $trigger === 'button' &&
