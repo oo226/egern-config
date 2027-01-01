@@ -42,7 +42,7 @@ const rules = [
   'AND,((SRC-IP,10.7.0.2/32),(IP-CIDR,10.7.0.1/32,no-resolve)),DIRECT',
   'IP-CIDR,10.7.0.1/32,WG-Auto-A,no-resolve'
 ].join('\n');
-const blocked = '配置已变化或有同名内容，已停止。请检查副本。';
+const blocked = 'E17 配置已变化或有同名内容，已停止。请检查当前配置。';
 const retry = 'E99 操作未确认。请保留配置并重试同一按钮。';
 class Notice extends Error {}
 function check(ok, msg = blocked) { if (!ok) throw new Notice(msg); }
@@ -96,7 +96,12 @@ function verifyPair(a, b) {
 function api(path, body, msg = '无法读取配置，请检查 Surge 版本及本地配置。') {
   return new Promise((resolve, reject) => {
     $httpAPI(body ? 'POST' : 'GET', path, body || null, r => {
-      if (!r || r.error || typeof r !== 'object') reject(new Notice(msg));
+      r = decodeResult(r);
+      if (r && !r.error && !no(r.success) && r.data && !r.sections && !r.profile && !('content' in Object(r))) {
+        const payload = decodeResult(r.data);
+        if (payload && typeof payload === 'object') r = payload;
+      }
+      if (!r || r.error || no(r.success) || typeof r !== 'object') reject(new Notice(msg));
       else resolve(r);
     });
   });
@@ -123,23 +128,59 @@ function fileCheck(ctx, name, value) {
     'E04 ' + label(name) + ' 文件不一致。请将代理和规则放在同一本地配置。');
   ctx.file = file;
 }
+// A section index is useful for conflicts and identity, not for deciding
+// whether a section exists. GET each named section including both WG peers.
+const currentPath = '/v1/profiles/current?sensitive=0';
+const heading = value => str(value).replace(/^\[(.+)\]$/, '$1').trim();
+const same = (a,b) => a.toLowerCase() === b.toLowerCase();
+const proxyShell = '# 本地双 WG 的代理段，停用后可留空。';
+function decodeResult(value) {
+  if (typeof value !== 'string') return value;
+  try { return JSON.parse(value); } catch (_) { return null; }
+}
+async function snapshot(ctx) {
+  if (ctx.snapshot) return ctx.snapshot;
+  const p = await api(currentPath, null, 'E06 无法核实当前配置，已中止。');
+  const original = p.originalProfile || p.profile;
+  check(typeof original === 'string' && /^\s*\[[^\]\r\n]+\]/m.test(original),
+        'E06 无法核实配置分段，未覆盖。');
+  check(!/^\s*#!MANAGED-CONFIG\b/im.test(original), 'E02 当前为托管配置，需使用本地可编辑配置。');
+  // Use only headings for existence checks. Never feed masked text to POST.
+  const names = new Set(), all = new Set(), stable = [];
+  for (const part of original.split(/^[ \t]*(?=\[[^\]\r\n]+\])/m)) {
+    const match = part.match(/^\[([^\]\r\n]+)\]/);
+    const name = match && targets.find(n => same(n, match[1].trim()));
+    if (!name) { stable.push(part); continue; }
+    check(!names.has(name), 'E05 ' + label(name) + ' 重复，已中止。');
+    check(!/^[ \t]*#!include\b/im.test(part), 'E03 ' + label(name) + ' 关联外部文件，请使用本地段。');
+    names.add(name);
+    all.add(name);
+  }
+  if (typeof p.profile === 'string') {
+    for (const line of p.profile.split(/\r?\n/)) {
+      const match = line.trim().match(/^\[([^\]]+)\]/);
+      const name = match && targets.find(n => same(n, match[1].trim()));
+      if (name) all.add(name);
+    }
+  }
+  const handle = str(p.path) || str(p.name) || str(p.profileName);
+  ctx.snapshot = {names, all, handle, stable:stable.map(clean).join('\n'), view:p.profile || original};
+  return ctx.snapshot;
+}
 async function index(previous) {
-  const data = await api('/v1/profiles/sections', null, 'E01 无法读取分段列表，请检查 Surge 版本。');
+  const data = await api('/v1/profiles/sections', null, 'E01 无法读取配置索引，请检查 Surge 版本。');
   const raw = data.sections || data;
   const list = Array.isArray(raw) ? raw : Object.keys(raw).map(key => {
     const r = raw[key];
     return r && typeof r === 'object' ? {name:key, ...r} : {name:key};
   });
   const rows = list.map(r => typeof r === 'string' ? {name:r} : r)
-    .filter(r => r && str(r.name)).map(r => ({...r, name:str(r.name).replace(/^\[(.+)\]$/, '$1')}));
-  const ctx = { sections:new Map(), id:str(data.path), file:'' };
+    .filter(Boolean).map(r => ({...r, name:heading(r.name || r.section || r.sectionName || r.title)}));
+  const ctx = {sections:new Map(), id:str(data.path), path:str(data.path), file:''};
   for (const name of targets) {
-    const hits = rows.filter(r => r.name.toLowerCase() === name.toLowerCase());
+    const hits = rows.filter(r => same(r.name, name));
     check(hits.length < 2, 'E05 ' + label(name) + ' 重复，未覆盖。');
-    if (!hits.length) {
-      check(name === A || name === B, 'E01 未识别 ' + label(name) + '，请检查配置分段。');
-      continue;
-    }
+    if (!hits.length) continue;
     const r = hits[0];
     if (name === A || name === B) {
       check(r.name.slice(10) === name.slice(10), 'E05 ' + label(name) + ' 存在近似名称，未覆盖。');
@@ -148,18 +189,14 @@ async function index(previous) {
     fileCheck(ctx, name, r.file);
     ctx.sections.set(name, r);
   }
-  // Prefer the profile's path. Some builds expose only a file on the
-  // proxy/rule rows. A final fallback uses the unchanged sections as a guard.
   if (!ctx.id) {
-    const file = str(ctx.sections.get('Proxy').file) || str(ctx.sections.get('Rule').file);
-    if (file) ctx.id = 'file:' + file;
+    // Keep the same anchor across reloads even when the list is incomplete.
+    const file = str((ctx.sections.get('Rule') || {}).file) || str((ctx.sections.get('Proxy') || {}).file);
+    if (file && (!previous || previous.id.startsWith('file:'))) ctx.id = 'file:' + file;
     else {
-      const p = await api('/v1/profiles/current?sensitive=0');
-      const stable = rows.filter(r => !targets.some(t => r.name.toLowerCase() === t.toLowerCase()) &&
-        revision(r)).map(r => [r.name, revision(r)]).sort();
-      const handle = str(p.path) || str(p.name) || str(p.profileName);
-      check(handle || stable.length, 'E06 无法核对当前配置身份，已中止。');
-      ctx.id = handle ? 'profile:' + handle : 'sections:' + JSON.stringify(stable);
+      const s = await snapshot(ctx);
+      check(s.handle || /^\s*\[[^\]]+\]/m.test(s.stable), 'E06 缺少可核实的配置标识。');
+      ctx.id = s.handle ? 'profile:' + s.handle : 'sections:' + s.stable;
     }
   }
   if (previous) {
@@ -170,19 +207,35 @@ async function index(previous) {
   return ctx;
 }
 async function read(ctx, name) {
-  const row = ctx.sections.get(name);
-  if (!row) return null;
+  const row = ctx.sections.get(name) || {};
   const tag = label(name);
-  const r = await api('/v1/profiles/section?name=' + encodeURIComponent(row.name), null,
-    'E07 无法读取 ' + tag + '，请检查该段是否关联远程配置。');
+  const r = await api('/v1/profiles/section?name=' + encodeURIComponent(name), null,
+    'E07 无法读取 ' + tag + '，请检查关联配置。');
+  const returned = heading(r.name || r.sectionName);
+  check(!returned || same(returned, name), 'E11 ' + tag + ' 返回分段不匹配，已中止。');
   access(r, name);
-  check(yes(row.editable) || yes(r.editable), 'E08 无法确认 ' + tag + ' 是否可写，已中止。');
   fileCheck(ctx, name, r.file);
-  check(!no(r.exists) && typeof r.content === 'string', 'E07 ' + tag + ' 内容不可读。');
+  if (no(r.exists)) {
+    check(name !== 'Rule', 'E16 未找到 [Rule]，请切换到带分流规则的本地配置。');
+    const s = await snapshot(ctx);
+    check(!s.all.has(name) && (!row.name || no(row.exists)) &&
+          (r.content == null || (typeof r.content === 'string' && !r.content.trim())),
+          'E15 ' + tag + ' 的存在状态不一致，未覆盖。');
+    return null;
+  }
+  check(!no(row.exists) && typeof r.content === 'string', 'E07 ' + tag + ' 内容不可读。');
   check(revision(r), 'E10 ' + tag + ' 缺少版本号，已阻止覆盖。');
   check(!/^[ \t]*#!include\b/im.test(r.content), 'E03 ' + tag + ' 含外部引用，请使用本地段。');
   check(!/^[ \t]*\[.+\]\s*$/m.test(r.content), 'E11 ' + tag + ' 含其他分段，已中止。');
   check(!/<masked>|\bmasked,\s*1234\b/i.test(r.content), 'E12 ' + tag + ' 内容已脱敏，已阻止覆盖。');
+  if (!yes(row.editable) && !yes(r.editable)) {
+    // Some clients only return content + revision. Require a local inline
+    // section in that case. Explicit read-only flags always win above.
+    const s = await snapshot(ctx);
+    check(row.editable == null && r.editable == null && s.names.has(name) && !!(ctx.file || ctx.path),
+          'E08 无法确认 ' + tag + ' 是否可写，已中止。');
+  }
+  ctx.sections.set(name, {...row, name, file:r.file || row.file});
   return {content:r.content, revision:r.revision};
 }
 
@@ -225,21 +278,7 @@ async function compatible(ruleText, initial) {
   });
   check(!conflicts, why);
   // Only use the sanitized view for conflict checks. Never write this view back.
-  const p = await api('/v1/profiles/current?sensitive=0');
-  const view = p.profile || p.originalProfile;
-  check(typeof view === 'string' && view.length);
-  // A missing index entry must never authorize replacement of an existing
-  // section. Check the unexpanded headers as well before creating either one.
-  const original = p.originalProfile || view;
-  check(!/^\s*#!MANAGED-CONFIG\b/im.test(original), 'E02 当前为托管配置，需使用本地可编辑配置。');
-  for (const part of original.split(/^\s*\[/m)) {
-    const end = part.indexOf(']');
-    if (end < 0) continue;
-    const target = targets.find(n => n.toLowerCase() === part.slice(0, end).trim().toLowerCase());
-    if (!target) continue;
-    check(initial.sections.has(target), 'E05 ' + label(target) + ' 已存在，未覆盖。');
-    check(!/^[ \t]*#!include\b/im.test(part), 'E03 ' + label(target) + ' 关联外部文件，请使用本地段。');
-  }
+  const { view } = await snapshot(initial);
   const raw = activeLines(view);
   check(!/^\s*WG-Auto-[AB]\s*=\s*(?!\s*wireguard\b)\S/im.test(raw));
   check(!/\binclude-all-proxies\s*=\s*(?:1|true)\b/i.test(raw),
@@ -267,12 +306,16 @@ async function run(start) {
   const initial = await index();
 
   const before = new Map();
-  for (const name of [A, B, 'Proxy', 'Rule']) {
+  for (const name of targets) {
     const item = await read(initial, name);
     before.set(name, item ? item.content : null);
   }
   const a = inspect(A, before.get(A)), b = inspect(B, before.get(B));
-  const proxies = managed('Proxy', before.get('Proxy'), proxy);
+  // A profile may have subscription groups but no local proxies. Create a
+  // section only on Start after matching an explicit exists=false against both
+  // profile views. Leave an inert comment on Stop if we supplied the section.
+  const baseProxy = before.get('Proxy') || proxyShell;
+  const proxies = managed('Proxy', baseProxy, proxy);
   const routing = managed('Rule', before.get('Rule'), rules);
   if (a && b) verifyPair(a, b);
   if (start) await compatible(routing.off, initial);
@@ -297,7 +340,7 @@ async function run(start) {
     // Stop the listener before detaching the route. Keep the two keys for reuse.
     if (b && b.live) await write(B, tunnel(B, b.secret, b.peer, false));
     await write('Rule', routing.off);
-    await write('Proxy', proxies.off);
+    if (proxies.found) await write('Proxy', proxies.off);
     return '已停用监听和自动规则、策略。已生成的密钥保留在配置中。可关闭模块。';
   }
   if (!a || !b) {
@@ -340,7 +383,7 @@ async function run(start) {
         const state = await read(rows, B);
         check(state && state.content === beforePassive);
         await write('Rule', before.get('Rule'));
-        await write('Proxy', before.get('Proxy'));
+        if (saved.get('Proxy') != null) await write('Proxy', baseProxy);
       } catch (_) { /* a live user edit or reload wins */ }
     }
     throw e instanceof Notice ? e : new Notice(retry);
@@ -349,7 +392,7 @@ async function run(start) {
 }
 
 function finish(content, failed) {
-  $done({ title: '双 WG v2 · ' + (start ? '启用 / 检查' : '停用') + (failed ? ' · 需检查' : ''),
+  $done({ title: '双 WG v3 · ' + (start ? '启用 / 检查' : '停用') + (failed ? ' · 需检查' : ''),
           content: content, style: 'info' });
 }
 const tapped = typeof $trigger !== 'undefined' && $trigger === 'button' &&
