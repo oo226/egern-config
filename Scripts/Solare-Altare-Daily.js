@@ -4,6 +4,8 @@
 // https://altare.gg/en/terms https://altare.gg/en/privacy
 // Unofficial web contracts, cross-checked against Crack22/loon-plugins,
 // Felixgmail/daily-checkin and btpp03/solare-daily-checkin. No imported code.
+// Schedule reference: 許諾 (Crack22/loon-plugins, f3079452), loon-solare
+// and loon-altare. This standalone variant uses native Surge schedules.
 (function () {
   "use strict";
   const args = (typeof $argument === "string" ? $argument : "").split("|")
@@ -41,6 +43,52 @@
   }
   function object(v) { return v && typeof v === "object" && !Array.isArray(v); }
   function positive(n) { return Number.isFinite(n) && n > 0; }
+
+  // Surge schedules the candidate times. Choose locally before making any
+  // HTTP request, without a long timer or an all-day polling job.
+  function isDue() {
+    if (typeof $cronexp !== "string" || !$cronexp.trim()) return true; // manual run
+    const parts = $cronexp.trim().split(/\s+/);
+    if (parts.length === 6 && parts[0] === "0") parts.shift();
+    const [minute, hour] = parts;
+    const range = /^(\d{1,2})(?:-(\d{1,2}))?$/.exec(hour);
+    const step = /^\*\/(15|20|30)$/.exec(minute);
+    const first = range ? Number(range[1]) : NaN;
+    const last = range && range[2] ? Number(range[2]) : first;
+    if (!range || last < first || last > 23 || parts.slice(2).join(" ") !== "* * *" ||
+        !(step || /^[0-5]?\d$/.test(minute))) {
+      stop("请检查时间。小时填 0–23 或 9-11，分钟填 0–59 或 */15。");
+    }
+
+    const key = mark + ".schedule";
+    const state = $persistentStore.read(key);
+    const ran = day + "|done";
+    if (state === ran || $persistentStore.read(mark) === day) return false;
+    if (first === last && !step) return true; // a single daily cron
+    const currentHour = now.getHours();
+    if (currentHour < first || currentHour > last) return false;
+    const current = currentHour * 60 + now.getMinutes();
+    const slots = [];
+    for (let h = first; h <= last; h++) {
+      if (!step) slots.push(h * 60 + Number(minute));
+      else for (let m = 0; m < 60; m += Number(step[1])) slots.push(h * 60 + m);
+    }
+    if (current < slots[0]) return false;
+    const prefix = day + "|" + hour + "|" + minute + "|";
+    let target = state && state.startsWith(prefix) ? Number(state.slice(prefix.length)) : -1;
+    if (!slots.includes(target)) {
+      // If enabled midway through the window, include the current tick and future slots.
+      const start = slots.filter(t => t <= current).length - 1;
+      target = slots[start + Math.floor(Math.random() * (slots.length - start))];
+    }
+    // A later scheduled wake can cover a missed tick. Once started, never
+    // retry later in the window, including on a rejection or login failure.
+    const due = current >= target;
+    const next = due ? ran : prefix + target;
+    if (next !== state && (!$persistentStore.write(next, key) || $persistentStore.read(key) !== next))
+      stop("保存本地时间失败，未提交。");
+    return due;
+  }
 
   function call(path, extra) {
     const post = extra !== undefined;
@@ -148,7 +196,10 @@
     return "已领取 " + (result.totalRewardCents / 100).toFixed(2) + " Bolts";
   }
 
-  (sol ? solare() : altare()).then(notify, e => {
+  async function run() {
+    if (isDue()) notify(await (sol ? solare() : altare()));
+  }
+  run().catch(e => {
     notify(e instanceof LocalError ? e.message : "执行异常，未确认领取。");
   }).then(() => $done(), () => $done());
 })();
