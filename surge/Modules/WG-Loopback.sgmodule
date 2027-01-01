@@ -1,0 +1,30 @@
+#!name=本机回环 · 双 WireGuard
+#!desc=适用于 Surge iOS 6.1+ 和含 WG-Local-A、WG-Local-B 的主配置。停用其他回环，开启后重连 Surge。仅接管 10.7.0.1，关闭 IPv6 虚拟网卡。
+#!system=ios
+#!requirement=CORE_VERSION>=6013000
+#!arguments=A_private,A_public,B_private,B_public
+#!arguments-desc=按顺序填第一组私钥、公钥，第二组私钥、公钥。无需交叉填写。请新生成两对本机专用密钥。参数会保存并可回看，勿分享或复用其他 VPN 密钥。
+
+# 手机本机回环方案参考 https://github.com/iLuxb/Remote-Loopback
+[General]
+ipv6-vif = disabled
+tun-included-routes = %INSERT% 10.7.0.1/32
+
+[Rule]
+AND,((SRC-IP,10.7.0.2/32),(IP-CIDR,10.7.0.1/32,no-resolve)),DIRECT
+IP-CIDR,10.7.0.1/32,WG-Local-A,no-resolve
+
+[WireGuard oo226-loop-a]
+private-key = {{{A_private}}}
+self-ip = 10.7.0.2
+mtu = 1280
+peer = (public-key = {{{B_public}}}, allowed-ips = 10.7.0.1/32, endpoint = 127.0.0.1:51920)
+
+[WireGuard oo226-loop-b]
+private-key = {{{B_private}}}
+self-ip = 10.7.0.1
+listen-port = 51920
+allow-peer-access = true
+peer-passthrough-ports = 49152-65535
+mtu = 1280
+peer = (public-key = {{{A_public}}}, allowed-ips = 10.7.0.2/32)

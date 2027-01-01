@@ -46,6 +46,7 @@ PUBLISH_MODULE_FILES = [
     "Modules/tg-mitm-heat.sgmodule",
     "Modules/app-heat.sgmodule",
     "Modules/IP-Rewrite-Hairpin.sgmodule",
+    "Modules/WG-Loopback.sgmodule",
 ]
 
 PUBLISH_SCRIPT_FILES = [
