@@ -31,6 +31,24 @@
       "qr_url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Egern.yaml"
     },
     {
+      "id": "up-adblock-collection",
+      "name": "去广告合集 · adblock-collection.module",
+      "desc": "微信CDN精准三域名+Map Local+NBPro墨鱼脚本·强制更新本模块 ⚠️ 体积大易抬内存，建议改挑单条自组。",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Fadblock-collection.module",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/adblock-collection.module",
+      "kind": "module",
+      "qr_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Fadblock-collection.module"
+    },
+    {
+      "id": "up-unlock-collection",
+      "name": "解锁合集 · unlock-collection.module",
+      "desc": "更新：2026-12-02 09:53 · Script Hub 正式版 https://script.hub/ ⚠️ 体积大易抬内存，建议改挑单条自组。",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Funlock-collection.module",
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/unlock-collection.module",
+      "kind": "module",
+      "qr_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Funlock-collection.module"
+    },
+    {
       "id": "ibl3nd-plugin-hub",
       "name": "插件模块跳转",
       "desc": "IBL3ND — Loon/Surge 插件中心一键跳转 Egern（镜像自 IBL3ND/module）",
@@ -106,15 +124,19 @@
       "desc": "先 MITM，再按需开地图/天气/定位/其他；复制 YAML 可整段粘贴到 Egern.yaml modules 段。",
       "item_ids": [
         "iringo-mitm",
-        "iringo-maps",
-        "iringo-weather",
-        "iringo-location",
-        "iringo-others"
+        "up-iringo-maps",
+        "up-iringo-weather",
+        "up-iringo-location",
+        "up-iringo-others"
       ],
       "add_urls": [
-        "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Firingo-mitm.yaml"
+        "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Firingo-mitm.yaml",
+        "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Firingo-maps.sgmodule",
+        "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Firingo-weather.sgmodule",
+        "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Firingo-location.sgmodule",
+        "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Firingo-others.sgmodule"
       ],
-      "modules_yaml": "# 粘贴到 Egern.yaml 的 modules 段\nmodules:\n  - name: \" iRingo MITM 域名\"\n    url: https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/iringo-mitm.yaml\n    enabled: false\n"
+      "modules_yaml": "# 粘贴到 Egern.yaml 的 modules 段\nmodules:\n  - name: \" iRingo MITM 域名\"\n    url: https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/iringo-mitm.yaml\n    enabled: false\n  - name: \" iRingo: 🗺️ Maps · iringo-maps.sgmodule\"\n    url: https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/iringo-maps.sgmodule\n    update_interval: 86400\n    enabled: false\n  - name: \" iRingo: 🌤 WeatherKit · iringo-weather.sgmodule\"\n    url: https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/iringo-weather.sgmodule\n    update_interval: 86400\n    enabled: false\n  - name: \" iRingo: 📍 LocationService · iringo-location.sgmodule\"\n    url: https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/iringo-location.sgmodule\n    update_interval: 86400\n    enabled: false\n  - name: \" iRingo: 📺 TVKit · iringo-others.sgmodule\"\n    url: https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/iringo-others.sgmodule\n    update_interval: 86400\n    enabled: false\n"
     }
   ],
   "signin_bundle": {
@@ -143,8 +165,8 @@
       "step": 2,
       "title": "确认默认模块",
       "desc": "去广告合集 + 解锁合集 + 插件跳转（Egern.yaml 里默认已开）",
-      "url": "",
-      "add_url": ""
+      "url": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main/Modules/adblock-collection.module",
+      "add_url": "egern:///modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Foo226%2Fegern-config%2Frefs%2Fheads%2Fmain%2FModules%2Fadblock-collection.module"
     },
     {
       "step": 3,
@@ -26206,7 +26228,7 @@
       "health": "ok"
     },
     {
-      "id": "up-_upstream-fmz200-blockAds",
+      "id": "up-_upstream-fmz200-blockAds-12282e8738db40c0",
       "kind": "module",
       "category": "upstream",
       "group": "fmz200-blockAds.module",
@@ -26236,7 +26258,7 @@
         "Egern"
       ],
       "hint": "适用：Surge / Egern。按需添加，勿一次全开。",
-      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-blockAds",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-fmz200-blockAds-12282e8738db40c0",
       "health": "ok"
     },
     {
@@ -29999,7 +30021,7 @@
       "health": "ok"
     },
     {
-      "id": "up-_upstream-limbopro-Adblock4limbo",
+      "id": "up-_upstream-limbopro-Adblock4limbo-f0cdb20b8225ff0c",
       "kind": "module",
       "category": "upstream",
       "group": "limbopro",
@@ -30031,7 +30053,7 @@
         "Shadowrocket"
       ],
       "hint": "适用：Surge / Egern / Shadowrocket。按需添加，勿一次全开。",
-      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-limbopro-Adblock4limbo",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-limbopro-Adblock4limbo-f0cdb20b8225ff0c",
       "health": "ok"
     },
     {
@@ -30359,7 +30381,7 @@
       "health": "ok"
     },
     {
-      "id": "up-_upstream-limbopro-YouTubeAds",
+      "id": "up-_upstream-limbopro-YouTubeAds-a41b29bfeb9e1310",
       "kind": "module",
       "category": "upstream",
       "group": "limbopro",
@@ -30391,11 +30413,11 @@
         "Shadowrocket"
       ],
       "hint": "适用：Surge / Egern / Shadowrocket。按需添加，勿一次全开。",
-      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-limbopro-YouTubeAds",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-limbopro-YouTubeAds-a41b29bfeb9e1310",
       "health": "ok"
     },
     {
-      "id": "up-_upstream-limbopro-Adblock4limbo",
+      "id": "up-_upstream-limbopro-Adblock4limbo-2f7a60accce5a003",
       "kind": "module",
       "category": "upstream",
       "group": "limbopro-Adblock4limbo.sgmodule",
@@ -30427,7 +30449,7 @@
         "Shadowrocket"
       ],
       "hint": "适用：Surge / Egern / Shadowrocket。按需添加，勿一次全开。",
-      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-limbopro-Adblock4limbo",
+      "share_url": "https://oo226.github.io/egern-config/#id=up-_upstream-limbopro-Adblock4limbo-2f7a60accce5a003",
       "health": "ok"
     },
     {
@@ -54718,9 +54740,9 @@
       "default_enabled": false,
       "usage_tier": "optional",
       "requires": [
-        "iringo-maps",
-        "iringo-weather",
-        "iringo-location"
+        "up-iringo-maps",
+        "up-iringo-weather",
+        "up-iringo-location"
       ],
       "hint": "与地图 / 天气 / 定位模块配套；启用 iRingo 时建议同时开启。",
       "tags": [

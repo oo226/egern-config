@@ -41,6 +41,9 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml
 
+      - name: Test catalog generation and health checks
+        run: python3 -B -m unittest discover -s scripts/tests -v
+
       - name: Restore previous upstream rules
         uses: actions/cache@v4
         with:
@@ -192,6 +195,7 @@ jobs:
       - name: Regenerate catalog and check link health
         id: health
         run: |
+          set -o pipefail
           python3 scripts/generate-catalog.py
           python3 scripts/check-catalog-health.py --strict --report | tee health-report.txt
 
@@ -234,6 +238,7 @@ jobs:
       # publish 后再刷一遍 catalog：编码中文路径 + 用本地文件判定健康，避免「刚发布却告警」
       - name: Refresh catalog health and re-publish site if needed
         run: |
+          set -o pipefail
           python3 scripts/generate-catalog.py
           python3 scripts/check-catalog-health.py --strict --report | tee health-report-final.txt
           python3 scripts/publish-main.py

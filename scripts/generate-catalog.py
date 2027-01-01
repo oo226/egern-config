@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -542,6 +543,48 @@ def detect_clients(rel: str, path: Path, text: str) -> list[str]:
     return [c for c in order if c in found]
 
 
+def path_qualified_id(base: str, path: str) -> str:
+    # Include the extension and directory boundaries, even when base is truncated.
+    digest = hashlib.sha256(path.encode("utf-8")).hexdigest()[:16]
+    return f"{base[:103]}-{digest}"
+
+
+def index_items(items: list[dict]) -> dict[str, dict]:
+    """Keep legacy share targets and disambiguate other upstream paths before indexing."""
+    groups: dict[str, list[dict]] = {}
+    for item in items:
+        groups.setdefault(item["id"], []).append(item)
+
+    for base, group in groups.items():
+        if len(group) == 1:
+            continue
+        # Match the scanner's sorted Path order (the hub focuses the first card).
+        paths = [item.get("path") for item in group]
+        if (
+            not all(item.get("upstream") for item in group)
+            or not all(paths)
+            or len(set(paths)) != len(paths)
+        ):
+            raise ValueError(f"duplicate item id {base}: {paths}")
+        for item in sorted(group, key=lambda i: Path(i["path"]).parts)[1:]:
+            item["id"] = path_qualified_id(base, item["path"])
+
+    index = {}
+    for item in items:
+        iid = item["id"]
+        if not isinstance(iid, str) or not iid.strip() or iid in index:
+            raise ValueError(f"empty or duplicate item id: {iid!r}")
+        index[iid] = item
+    return index
+
+
+def resolve_id(ref: str, index: dict[str, dict]) -> str:
+    """Metadata may refer to a local module by its pre-deduplication ID."""
+    if ref not in index and not ref.startswith("up-") and f"up-{ref}" in index:
+        return f"up-{ref}"
+    return ref
+
+
 def _catalog_module_entry(
     *,
     rel: str,
@@ -587,7 +630,7 @@ def _catalog_module_entry(
     url = raw_url(f"Modules/{rel}")
     item_id = "up-" + "-".join(Path(rel).with_suffix("").parts)
     if len(item_id) > 120:
-        item_id = item_id[:100] + "-" + str(abs(hash(rel)) % 10_000_000)
+        item_id = path_qualified_id(item_id, rel)
     tools = " / ".join(client_names) if client_names else "未知"
     if is_mega:
         hint = f"适用：{tools}。巨集合集慎开，挑单条更稳。"
@@ -916,10 +959,8 @@ def apply_health_checks(items: list[dict]) -> None:
 def build_modules_yaml_bundle(item_ids: list[str], items_by_id: dict[str, dict]) -> str:
     lines = ["# 粘贴到 Egern.yaml 的 modules 段", "modules:"]
     for iid in item_ids:
-        item = items_by_id.get(iid)
-        if not item:
-            continue
-        lines.append(f"  - name: \"{item['name']}\"")
+        item = items_by_id[iid]
+        lines.append(f"  - name: {json.dumps(item['name'], ensure_ascii=False)}")
         lines.append(f"    url: {item['url']}")
         if item.get("kind") == "module" and not item["id"].endswith("-mitm"):
             lines.append("    update_interval: 86400")
@@ -982,7 +1023,8 @@ def attach_share_urls(items: list[dict]) -> None:
 
 def build_quick_start(meta_cfg: dict, items_by_id: dict[str, dict]) -> list[dict]:
     out: list[dict] = []
-    for iid in meta_cfg.get("quick_start") or []:
+    for ref in meta_cfg.get("quick_start") or []:
+        iid = resolve_id(ref, items_by_id)
         item = items_by_id.get(iid)
         if item:
             out.append(
@@ -1087,7 +1129,7 @@ def build_onboarding(meta_cfg: dict, items_by_id: dict[str, dict]) -> list[dict]
     out: list[dict] = []
     for i, step in enumerate(meta_cfg.get("onboarding") or [], start=1):
         ref = step.get("ref")
-        item = items_by_id.get(ref) if ref else None
+        item = items_by_id.get(resolve_id(ref, items_by_id)) if ref else None
         out.append(
             {
                 "step": i,
@@ -1103,15 +1145,20 @@ def build_onboarding(meta_cfg: dict, items_by_id: dict[str, dict]) -> list[dict]
 def build_bundles(meta_cfg: dict, items_by_id: dict[str, dict]) -> list[dict]:
     bundles: list[dict] = []
     for b in meta_cfg.get("bundles") or []:
-        ids = b.get("item_ids") or []
-        add_urls = [items_by_id[i]["add_url"] for i in ids if i in items_by_id and items_by_id[i].get("add_url")]
+        ids = [resolve_id(ref, items_by_id) for ref in b.get("item_ids") or []]
+        if not ids or len(ids) != len(set(ids)):
+            raise ValueError(f"bundle {b['id']}: empty or repeated item_ids: {ids}")
+        for iid in ids:
+            item = items_by_id.get(iid)
+            if not item or item.get("kind") != "module" or not item.get("url") or not item.get("add_url"):
+                raise ValueError(f"bundle {b['id']}: missing or non-importable module {iid}")
         bundles.append(
             {
                 "id": b["id"],
                 "name": b["name"],
                 "desc": b.get("desc", ""),
                 "item_ids": ids,
-                "add_urls": add_urls,
+                "add_urls": [items_by_id[i]["add_url"] for i in ids],
                 "modules_yaml": build_modules_yaml_bundle(ids, items_by_id),
             }
         )
@@ -1160,8 +1207,11 @@ def build_catalog() -> dict:
             continue
         deduped.append(item)
     items = deduped
+    items_by_id = index_items(items)
+    for item in items:
+        if item.get("requires"):
+            item["requires"] = [resolve_id(ref, items_by_id) for ref in item["requires"]]
     mark_featured(meta_cfg, items)
-    items_by_id = {i["id"]: i for i in items}
     attach_share_urls(items)
     apply_health_checks(items)
     upstream_health = check_upstream_script_urls()
