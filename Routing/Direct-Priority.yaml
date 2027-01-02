@@ -2,7 +2,7 @@
 # 类型: 分流规则 — 国内/系统服务优先直连（须在 Proxy 类规则之前匹配）
 # Do not edit manually. Updated by GitHub Actions after upstream sync.
 # Merged: WeChat.yaml, Microsoft.yaml, AppleServers.yaml, TestFlight.yaml + Tesla/BMW(EXTRA)
-# Total unique entries: 747
+# Total unique entries: 751
 
 no_resolve: true
 domain_set:
@@ -753,6 +753,11 @@ domain_keyword_set:
   - testflight
 ip_cidr_set:
   - 17.0.0.0/8
+ip_cidr6_set:
+  - "2403:300:a42::/48"
+  - "2403:300:a51::/48"
+  - "2620:149:a44::/48"
+  - "2a01:b740:a42::/48"
 asn_set:
   - 132203,no-resolve
 user_agent_set:

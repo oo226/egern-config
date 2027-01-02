@@ -8,14 +8,14 @@
 #   Bilibili       — Repcz/Tool — 哔哩哔哩 (21 entries)
 #   AppleCN        — Repcz/Tool — 苹果中国 (167 entries)
 #   ChinaDomain    — Repcz/Tool — 国内域名 (14663 entries)
-#   ChinaIP        — Repcz/Tool — 国内 IP (5170 entries)
+#   ChinaIP        — Repcz/Tool — 国内 IP (5163 entries)
 #   ChinaASN       — Repcz/Tool — 国内 ASN (5076 entries)
 #   Rabbit-China   — Rabbit-Spec — China.list (108623 entries)
 #   Rabbit-CIDR    — Rabbit-Spec — ChinaCIDR.list (5431 entries)
 #   ResourceSite   — eulac-dev/Proxy — 视频资源站 (21 entries)
 #   PanVod         — eulac-dev/Proxy — 网盘点播 (52 entries)
-# Overlap removed: 13114
-# Total unique entries: 126485
+# Overlap removed: 13115
+# Total unique entries: 126477
 
 no_resolve: true
 domain_set:
@@ -115827,6 +115827,7 @@ ip_cidr_set:
   - 103.31.200.0/22
   - 103.31.48.0/22
   - 103.35.104.0/22
+  - 103.35.254.0/24
   - 103.36.132.0/22
   - 103.36.136.0/22
   - 103.36.164.0/22
@@ -121259,15 +121260,6 @@ ip_cidr6_set:
   - "240a:a080::/25"
   - "240a:a100::/24"
   - "240a:a200::/23"
-  - "240a:a200::/24"
-  - "240a:a300::/26"
-  - "240a:a340::/31"
-  - "240a:a342::/32"
-  - "240a:a344::/30"
-  - "240a:a348::/29"
-  - "240a:a350::/28"
-  - "240a:a360::/27"
-  - "240a:a380::/25"
   - "240a:a400::/22"
   - "240a:a800::/31"
   - "240a:a804::/31"
