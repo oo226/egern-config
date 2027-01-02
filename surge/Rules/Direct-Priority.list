@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Direct-Priority.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 747
+# Total entries: 751
 
 DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,extended-matching
 DOMAIN,beta.apple.com,extended-matching
@@ -747,6 +747,10 @@ DOMAIN-SUFFIX,yammerusercontent.com,extended-matching
 DOMAIN-SUFFIX,yun-hl.3g.qq.com,extended-matching
 DOMAIN-KEYWORD,testflight,extended-matching
 IP-CIDR,17.0.0.0/8
+IP-CIDR6,2403:300:a42::/48
+IP-CIDR6,2403:300:a51::/48
+IP-CIDR6,2620:149:a44::/48
+IP-CIDR6,2a01:b740:a42::/48
 IP-ASN,132203
 USER-AGENT,MicroMessenger*
 USER-AGENT,WeChat*

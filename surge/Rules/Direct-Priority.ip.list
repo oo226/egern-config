@@ -1,6 +1,10 @@
 # AUTO-EXPORTED from Routing/Direct-Priority.yaml
 # Format: Surge RULE-SET — IP / ASN only. Place after domain rules.
-# Total entries: 2
+# Total entries: 6
 
 IP-CIDR,17.0.0.0/8
+IP-CIDR6,2403:300:a42::/48
+IP-CIDR6,2403:300:a51::/48
+IP-CIDR6,2620:149:a44::/48
+IP-CIDR6,2a01:b740:a42::/48
 IP-ASN,132203

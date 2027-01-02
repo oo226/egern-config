@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:26:43Z",
+  "generated_at": "2027-01-02T09:50:14Z",
   "branch": "main",
   "repo": "oo226/egern-config",
   "raw_base": "https://raw.githubusercontent.com/oo226/egern-config/refs/heads/main",
@@ -156,16 +156,26 @@
   ],
   "sync_digest": {
     "commit": {
-      "hash": "8a2dd4d",
-      "subject": "Keep the stable dual-WG module and its E01 fix in Surge publishing",
+      "hash": "9752546",
+      "subject": "chore: sync upstream on sync branch",
       "date": "2027-01-01"
     },
     "summary": [
-      "国内直连 126485 条"
+      "国内直连 126477 条"
     ],
     "files_changed": 0
   },
   "changelog": [
+    {
+      "hash": "b7ff934",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2027-01-01"
+    },
+    {
+      "hash": "eafcad5",
+      "subject": "chore: publish curated snapshot from sync",
+      "date": "2027-01-01"
+    },
     {
       "hash": "c92b688",
       "subject": "chore: publish curated snapshot from sync",
@@ -194,16 +204,6 @@
     {
       "hash": "1a593b2",
       "subject": "fix(publish): include the configured module mirror in main and keep routing caches ignored",
-      "date": "2026-12-30"
-    },
-    {
-      "hash": "3e35806",
-      "subject": "chore: publish curated snapshot from sync",
-      "date": "2026-12-30"
-    },
-    {
-      "hash": "e81b849",
-      "subject": "chore: publish curated snapshot from sync",
       "date": "2026-12-30"
     }
   ],
