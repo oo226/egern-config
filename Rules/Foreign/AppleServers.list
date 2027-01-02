@@ -1,7 +1,7 @@
 # AUTO-EXPORTED from Routing/Foreign/AppleServers.yaml
 # Format: Surge RULE-SET (no policy). scripts/export-surge-rulesets.py
 # Domain lines include extended-matching (SNI hit under always-real-ip / VIF).
-# Total entries: 17
+# Total entries: 21
 
 DOMAIN-SUFFIX,aaplimg.com,extended-matching
 DOMAIN-SUFFIX,apple-cloudkit.com,extended-matching
@@ -20,3 +20,7 @@ DOMAIN-SUFFIX,me.com,extended-matching
 DOMAIN-SUFFIX,organicfruitapps.com,extended-matching
 DOMAIN-SUFFIX,push-apple.com.akadns.net,extended-matching
 IP-CIDR,17.0.0.0/8
+IP-CIDR6,2403:300:a42::/48
+IP-CIDR6,2403:300:a51::/48
+IP-CIDR6,2620:149:a44::/48
+IP-CIDR6,2a01:b740:a42::/48
